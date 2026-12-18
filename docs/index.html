@@ -202,6 +202,60 @@
     </div>
   </div>
   <p class="status" id="status-4" aria-live="polite"></p>
+  <p class="proxima"><a href="#api">Extra: por trás dos testes, minha API <span aria-hidden="true">→</span></a></p>
+</section>
+
+<!-- ============ EXTRA: API ============ -->
+<section class="missao extra-api" id="api" data-num="API" aria-labelledby="t-api">
+  <div class="cabeca">
+    <p class="rotulo">Extra · código público</p>
+    <h2 id="t-api">Por trás dos testes: <em>explore minha API</em></h2>
+    <p class="lead">Um projeto pequeno e público, feito para mostrar como construo uma API Node.js e como a testo com Playwright e Gherkin.</p>
+  </div>
+
+  <div class="api-grade">
+    <div class="api-bloco">
+      <h3>O que a API faz</h3>
+      <p>API REST <strong>fictícia</strong> de agendamentos (Node.js, TypeScript, Fastify), com dados em memória e sem login. Regra central: o mesmo profissional não pode ter dois agendamentos confirmados no mesmo horário.</p>
+      <ul class="api-endpoints" aria-label="Endpoints">
+        <li><code><b>POST</b> /api/v1/agendamentos</code><span>cria · 201, 400, 409, 422</span></li>
+        <li><code><b>GET</b> /api/v1/agendamentos/{id}</code><span>consulta · 200, 400, 404</span></li>
+        <li><code><b>POST</b> /api/v1/agendamentos/{id}/cancelamento</code><span>cancela · 200, 400, 404, 409</span></li>
+        <li><code><b>GET</b> /api/v1/saude</code><span>API no ar · 200</span></li>
+      </ul>
+    </div>
+    <div class="api-bloco">
+      <h3>Fluxo de uma execução</h3>
+      <ol class="api-fluxo">
+        <li><b>Feature</b> o cenário em português</li>
+        <li><b>Steps</b> uma função por frase</li>
+        <li><b>Cliente da API</b> monta a requisição</li>
+        <li><b>API</b> rota, controller, service, repository</li>
+        <li><b>Resposta</b> status e corpo</li>
+        <li><b>Asserção</b> o <code>expect</code> do teste</li>
+        <li><b>Evidência</b> anexo no relatório HTML</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="api-simulador">
+    <h3>Os três cenários automatizados</h3>
+    <p class="api-aviso"><strong>Simulação no navegador.</strong> Os botões abaixo não chamam a API real: as mesmas regras foram reescritas em JavaScript nesta página para você ver cada passo. Os testes de verdade rodam no GitHub Actions.</p>
+    <div class="api-botoes" role="group" aria-label="Escolha um cenário para simular">
+      <button type="button" class="botao-fantasma" data-cenario="CT-001" aria-pressed="false">CT-001 · Criar agendamento</button>
+      <button type="button" class="botao-fantasma" data-cenario="CT-002" aria-pressed="false">CT-002 · Impedir conflito de horário</button>
+      <button type="button" class="botao-fantasma" data-cenario="CT-003" aria-pressed="false">CT-003 · Cancelar agendamento</button>
+    </div>
+    <pre class="api-saida" id="api-saida" aria-live="polite" tabindex="0" aria-label="Passos da simulação">Escolha um cenário para ver o passo a passo.</pre>
+  </div>
+
+  <p class="links">
+    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright">Código no GitHub</a>
+    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml">Resultados reais do GitHub Actions</a>
+    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/APRENDENDO-API-E-TESTES.md">Guia de aprendizado</a>
+    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json">Contrato OpenAPI</a>
+  </p>
+  <p class="api-nota">O relatório HTML do Playwright fica como artefato de cada execução no Actions (baixar exige entrar no GitHub). O Swagger interativo abre ao rodar a API localmente em <code>/docs</code>.</p>
   <p class="proxima"><a href="#perfil">Ver conquistas e contatos <span aria-hidden="true">→</span></a></p>
 </section>
 
@@ -230,5 +284,6 @@
 <footer class="rodape">Os dados do exercício da missão 01 e os exemplos da missão 03 são fictícios. Capturas de tela de materiais públicos. Nenhum código privado é exibido aqui. Sem rastreamento: o progresso fica só neste navegador.</footer>
 <script src="ceu.js"></script>
 <script src="jogo.js"></script>
+<script src="api-simulada.js"></script>
 </body>
 </html>

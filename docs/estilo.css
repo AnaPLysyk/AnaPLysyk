@@ -375,3 +375,28 @@ h1 span{display:block}
   .orbe-camada,.flutuantes li,.moldura{transform:none !important}
   .rolar span{animation:none}
 }
+
+/* ---------- Extra: API por trás dos testes ---------- */
+.extra-api .lead{max-width:44rem;color:var(--suave)}
+.api-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.2rem;margin-bottom:2.2rem}
+.api-bloco{background:var(--vidro);border:1px solid var(--linha);border-radius:var(--raio);padding:1.3rem 1.5rem;backdrop-filter:blur(8px)}
+.api-bloco h3,.api-simulador h3{font:600 1.15rem var(--titulo);margin:0 0 .7rem}
+.api-endpoints{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
+.api-endpoints code{display:block;font-size:.82rem;color:var(--azul-2);overflow-wrap:anywhere}
+.api-endpoints b{color:var(--rosa-2);font-weight:500}
+.api-endpoints span{display:block;color:var(--suave);font-size:.9rem}
+.api-fluxo{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;counter-reset:passo}
+.api-fluxo li{counter-increment:passo;display:flex;gap:.8rem;align-items:baseline;color:var(--suave)}
+.api-fluxo li::before{content:counter(passo);font:500 .8rem var(--mono);color:var(--rosa-2);min-width:1.2rem}
+.api-fluxo b{color:var(--texto);font-family:var(--titulo);min-width:7.5rem;font-weight:600}
+.api-aviso{border-left:3px solid var(--rosa);padding:.4rem 0 .4rem 1rem;color:var(--suave);max-width:48rem}
+.api-aviso strong{color:var(--rosa-2)}
+.api-botoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
+.api-botoes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--rosa);background:rgba(255,63,158,.1)}
+.api-saida{margin:0;min-height:7rem;padding:1rem 1.2rem;border:1px solid var(--linha);border-radius:14px;background:rgba(5,7,13,.8);font-size:.82rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--suave)}
+.api-saida .l-titulo{color:var(--rosa-2)}
+.api-saida .l-passo{color:var(--texto);font-weight:500;display:block;margin-top:.5rem}
+.api-saida .l-req{color:var(--mudo)}
+.api-saida .l-ok{color:#7be0a8}
+.api-saida .l-falha{color:var(--rosa-2)}
+.api-nota{margin-top:1.4rem;color:var(--mudo);font-size:.9rem;max-width:48rem}
