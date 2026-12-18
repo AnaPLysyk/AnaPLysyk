@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-escuro.svg">
-  <img src="assets/banner-claro.svg" alt="Ana Paula Lysyk — QA Engineer, automação de testes e quality engineering. Marca Prumo." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-escuro.svg?v=bb75cbf">
+  <img src="assets/banner-claro.svg?v=bb75cbf" alt="Ana Paula Lysyk — QA Engineer, automação de testes e quality engineering. Marca Prumo." width="100%">
 </picture>
 
 # Ana Paula Lysyk
