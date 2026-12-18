@@ -17,7 +17,7 @@
     tela.width = largura * escala;
     tela.height = altura * escala;
     ctx.setTransform(escala, 0, 0, escala, 0, 0);
-    var quantidade = Math.round(Math.min(110, (largura * altura) / (largura < 720 ? 14000 : 15000)));
+    var quantidade = Math.round(Math.min(190, (largura * altura) / (largura < 720 ? 9000 : 9500)));
     pontos = [];
     for (var i = 0; i < quantidade; i++) {
       var profundidade = Math.random();
@@ -25,8 +25,8 @@
         x: Math.random() * largura, y: Math.random() * altura,
         vx: (Math.random() - .5) * .12 * (.4 + profundidade),
         vy: (Math.random() - .5) * .12 * (.4 + profundidade),
-        r: .4 + profundidade * 1.3, p: profundidade,
-        cor: Math.random() < .14 ? "255,122,185" : "156,196,255",
+        r: .45 + profundidade * 1.5, p: profundidade,
+        cor: Math.random() < .14 ? "255,122,185" : "175,210,255",
         fase: Math.random() * 6.28
       });
     }
@@ -42,17 +42,23 @@
         if (a.x < -10) a.x = largura + 10; else if (a.x > largura + 10) a.x = -10;
         if (a.y < -10) a.y = altura + 10; else if (a.y > altura + 10) a.y = -10;
       }
-      var brilho = .35 + .35 * Math.sin(t / 1400 + a.fase) * a.p + a.p * .3;
+      var brilho = .5 + .35 * Math.sin(t / 1400 + a.fase) * a.p + a.p * .3;
       ctx.beginPath();
       ctx.fillStyle = "rgba(" + a.cor + "," + brilho.toFixed(2) + ")";
       ctx.arc(a.x, a.y, a.r, 0, 6.283);
       ctx.fill();
+      if (a.p > .88) { // estrelas maiores ganham um halo suave
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(" + a.cor + "," + (brilho * .12).toFixed(3) + ")";
+        ctx.arc(a.x, a.y, a.r * 5, 0, 6.283);
+        ctx.fill();
+      }
       for (j = i + 1; j < pontos.length; j++) {
         b = pontos[j];
         dx = a.x - b.x; dy = a.y - b.y;
         d = dx * dx + dy * dy;
-        if (d < 8100) {
-          ctx.strokeStyle = "rgba(110,168,255," + ((1 - d / 8100) * .13).toFixed(3) + ")";
+        if (d < 11000) {
+          ctx.strokeStyle = "rgba(110,168,255," + ((1 - d / 11000) * .16).toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
@@ -67,9 +73,28 @@
     }
   }
 
+  // Estrela cadente rara: uma a cada ~9 s, só com movimento permitido.
+  var cadente = null, proximaCadente = 4000;
+  function desenharCadente(t) {
+    if (!cadente && t > proximaCadente) {
+      cadente = { x: Math.random() * largura * .8, y: Math.random() * altura * .4, vida: 0 };
+      proximaCadente = t + 8000 + Math.random() * 6000;
+    }
+    if (!cadente) return;
+    cadente.vida += 1; cadente.x += 7; cadente.y += 3.2;
+    var alfa = Math.max(0, 1 - cadente.vida / 46);
+    var g = ctx.createLinearGradient(cadente.x, cadente.y, cadente.x - 90, cadente.y - 42);
+    g.addColorStop(0, "rgba(220,235,255," + (alfa * .9).toFixed(2) + ")");
+    g.addColorStop(1, "rgba(120,170,255,0)");
+    ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(cadente.x, cadente.y); ctx.lineTo(cadente.x - 90, cadente.y - 42); ctx.stroke();
+    if (cadente.vida >= 46) cadente = null;
+  }
+
   function quadro(t) {
     if (!rodando) return;
     desenhar(t);
+    desenharCadente(t);
     requestAnimationFrame(quadro);
   }
   function iniciar() {
