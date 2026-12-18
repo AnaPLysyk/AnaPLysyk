@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" role="img" aria-label="Prumo QA: Gestão local de testes, do ticket à evidência">
+  <rect x="1" y="1" width="1198" height="148" rx="16" fill="#070c18" stroke="#22345a"/>
+  <rect x="1" y="30" width="5" height="96" rx="2.5" fill="#6ea8ff"/>
+  <text x="40" y="32" fill="#6ea8ff" font-size="13" letter-spacing="3" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">01</text>
+  <text x="40" y="68" fill="#edf3fb" font-size="30" font-weight="700" letter-spacing="-.5" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Prumo QA</text>
+  <text x="1160" y="32" text-anchor="end" fill="#7d92b3" font-size="13" letter-spacing="2" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">DESKTOP</text>
+  <text x="40" y="94" fill="#aab9d0" font-size="17" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Gestão local de testes, do ticket à evidência</text>
+  <rect x="40" y="108" width="93" height="28" rx="14" fill="#0d1730" stroke="#2a4170"/><text x="87" y="127" text-anchor="middle" fill="#b9cdf2" font-size="13" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">Electron</text><rect x="143.2" y="108" width="110" height="28" rx="14" fill="#0d1730" stroke="#2a4170"/><text x="198" y="127" text-anchor="middle" fill="#b9cdf2" font-size="13" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">TypeScript</text><rect x="263.2" y="108" width="51" height="28" rx="14" fill="#0d1730" stroke="#2a4170"/><text x="289" y="127" text-anchor="middle" fill="#b9cdf2" font-size="13" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">MCP</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 70" role="img" aria-label="Arquitetura, automação e qualidade">
+  <rect x="0" y="22" width="26" height="2" fill="#6ea8ff"/>
+  <text x="38" y="28" fill="#6ea8ff" font-size="14" letter-spacing="4" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">ABORDAGEM</text>
+  <text x="0" y="62" fill="#edf3fb" font-size="30" font-weight="700" letter-spacing="-.5" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Arquitetura, automação e qualidade</text>
+  <rect x="0" y="68" width="1200" height="1" fill="#22345a"/>
+</svg>
