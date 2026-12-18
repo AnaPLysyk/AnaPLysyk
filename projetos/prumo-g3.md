@@ -24,7 +24,7 @@ flowchart LR
 ## Testes
 
 - Tipos separados: unitário, integração, API, E2E, segurança e carga.
-- Mais de 100 features em Gherkin (português), com cerca de 800 cenários identificados por `@CT-`.
+- 112 arquivos de feature em Gherkin (português) e 828 cenários identificados por `@CT-`. Desses arquivos, 11 já rodam como Gherkin no Playwright; os demais documentam testes que continuam escritos em código.
 - Playwright com `playwright-bdd`; Page Objects apenas para UI; banco isolado por execução.
 - Testes adversariais de autenticação e de sanitização; carga de leitura pública e de reserva concorrente.
 - Inventário de testes e de operações da API geradores de documentação, conferidos por `--check`.

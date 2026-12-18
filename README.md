@@ -6,13 +6,13 @@
 # Ana Paula Lysyk
 **QA Engineer · Automação de Testes · Quality Engineering**
 
-Sou analista de testes, com foco em qualidade de software, automação e investigação de problemas.
+Sou analista de testes. Faço testes funcionais, regressivos, de API e automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.
 
-Gosto de entender como um sistema funciona, da interface às APIs e ao banco de dados. Trabalho com testes funcionais, regressivos e automatizados, buscando encontrar falhas, entender suas causas e deixar as entregas mais confiáveis.
+No dia a dia uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.
 
-Também desenvolvo meus próprios projetos, como o **Prumo QA** e o **Prumo G3**, nos quais aplico e aprofundo meus conhecimentos em desenvolvimento, testes e integração de sistemas.
+Também desenvolvo projetos próprios, como o **Prumo QA** e o **Prumo G3**, para aplicar o que sei na prática.
 
-Atualmente busco oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
+Procuro oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-competencias-escuro.svg"><img src="assets/secao-competencias-claro.svg" alt="Competências" width="100%"></picture>
 
