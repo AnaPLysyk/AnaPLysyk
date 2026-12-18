@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore o universo da Ana — Ana Paula Lysyk, QA Engineer</title>
+<meta name="description" content="Conheça a Ana Paula Lysyk, QA Engineer, por quatro missões curtas: encontre o bug, conheça os projetos Prumo QA e Prumo G3, veja como ela trabalha e a trajetória.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#perfil">Pular para o perfil técnico</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><span class="esfera" aria-hidden="true"></span>Ana Lysyk</a>
+  <nav aria-label="Progresso das missões">
+    <ol class="trilha" id="trilha">
+      <li><a href="#missao-1" data-passo="1"><span>01</span> Bug</a></li>
+      <li><a href="#missao-2" data-passo="2"><span>02</span> Projetos</a></li>
+      <li><a href="#missao-3" data-passo="3"><span>03</span> Método</a></li>
+      <li><a href="#missao-4" data-passo="4"><span>04</span> Trajetória</a></li>
+    </ol>
+  </nav>
+  <a class="botao-discreto" href="#perfil">Perfil direto</a>
+</header>
+
+<main>
+<section class="heroi" id="inicio">
+  <p class="rotulo">QA Engineer · Automação de Testes · Quality Engineering</p>
+  <h1>Explore o universo da Ana</h1>
+  <p class="lead">Em vez de ler uma lista de competências, descubra como eu penso: quatro missões curtas, uns dois minutos no total.</p>
+  <div class="acoes">
+    <a class="botao" href="#missao-1">Começar a missão 01</a>
+    <a class="botao-discreto" href="#perfil">Prefiro o perfil técnico</a>
+  </div>
+  <noscript><p class="aviso">As missões precisam de JavaScript. Sem ele, o perfil completo está no <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README</a>.</p></noscript>
+</section>
+
+<section class="missao" id="missao-1" aria-labelledby="t1">
+  <p class="rotulo">Missão 01</p>
+  <h2 id="t1">Encontre o bug</h2>
+  <p>Cenário fictício, dados inventados para o exercício. Leia o requisito e escolha o comportamento que é um defeito.</p>
+  <div id="rodadas"></div>
+</section>
+
+<section class="missao" id="missao-2" aria-labelledby="t2">
+  <p class="rotulo">Missão 02</p>
+  <h2 id="t2">Conheça meus projetos</h2>
+  <p>O código-fonte é privado; aqui só entra o que já é público.</p>
+  <div class="abas" role="tablist" aria-label="Projetos">
+    <button role="tab" id="aba-qa" aria-controls="painel-qa" aria-selected="true">Prumo QA</button>
+    <button role="tab" id="aba-g3" aria-controls="painel-g3" aria-selected="false" tabindex="-1">Prumo G3</button>
+    <button role="tab" id="aba-orq" aria-controls="painel-orq" aria-selected="false" tabindex="-1">QA Orchestrator <small>(complementar)</small></button>
+  </div>
+
+  <div role="tabpanel" id="painel-qa" aria-labelledby="aba-qa" class="painel">
+    <h3>Prumo QA <small>gestão e automação de testes</small></h3>
+    <p>Aplicativo desktop para gestão local de testes, do ticket até a evidência: projetos, casos, planos, runs, evidências e agendamentos, com integração a Jira, Qase e GitHub.</p>
+    <dl class="detalhes">
+      <div><dt>Desafio técnico</dt><dd>Quem faz QA espalha o trabalho entre Jira, planilhas, Qase e terminais. O app junta tudo em um lugar, com os dados no computador da pessoa.</dd></div>
+      <div><dt>Como é construído</dt><dd>Uma pasta por tela, no front e no back, para achar a origem de uma regressão sem atravessar o sistema. Canais IPC validam remetente e argumentos com Zod. CLI e servidor MCP ficam fora da janela; a ponte MCP remota é somente leitura.</dd></div>
+      <div><dt>Como é testado</dt><dd>Um laboratório fictício, com defeitos conhecidos (Prumo QA Lab), mede onde o Prumo acerta e onde falha, com resultados gravados por versão.</dd></div>
+      <div><dt>Tecnologias</dt><dd>Electron, TypeScript, JavaScript, Zod, MCP, GitHub Actions, electron-builder.</dd></div>
+    </dl>
+    <p class="links"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/prumo-qa.md">Apresentação técnica</a><a href="https://prumo-qa-docs.onrender.com/">Site</a><a href="https://github.com/AnaPLysyk/Prumo-QA-Releases">Instaladores</a></p>
+  </div>
+
+  <div role="tabpanel" id="painel-g3" aria-labelledby="aba-g3" class="painel" hidden>
+    <h3>Prumo G3 <small>desenvolvimento e publicação de sites</small></h3>
+    <p>Plataforma multiusuário para criar, editar e publicar sites de negócios. Cada conta tem os próprios sites, sessão e endereço público. Há editor visual com prévia em computador e celular, componentes para o negócio (agendamento, cardápio com pedido, missões, assistente do site), galeria pública e assinatura com Pix.</p>
+    <dl class="detalhes">
+      <div><dt>Desafio técnico</dt><dd>Isolar os dados de cada conta e manter as regras fora das rotas: <em>routes</em> cuidam do HTTP, <em>services</em> das regras, <em>repositories</em> da persistência.</dd></div>
+      <div><dt>Como é construído</dt><dd>React + TypeScript no front, Fastify no back, PostgreSQL (Neon) com migrations versionadas e contrato OpenAPI gerado do código e conferido no build. Autenticação com JWT, sessões e recuperação de senha.</dd></div>
+      <div><dt>Como é testado</dt><dd>Testes separados por tipo (unitário, integração, API, E2E, segurança e carga) em Playwright. São 112 arquivos de feature em Gherkin e 828 cenários identificados; 11 desses arquivos já rodam como Gherkin no Playwright e os demais documentam testes escritos em código.</dd></div>
+      <div><dt>Tecnologias</dt><dd>React, TypeScript, Vite, Node.js, Fastify, OpenAPI, JWT, PostgreSQL, Playwright, GitHub Actions, Cloudflare R2, Render.</dd></div>
+    </dl>
+    <p class="links"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/prumo-g3.md">Apresentação técnica</a><a href="https://prumog3.onrender.com">Site no ar</a></p>
+  </div>
+
+  <div role="tabpanel" id="painel-orq" aria-labelledby="aba-orq" class="painel" hidden>
+    <h3>QA Orchestrator <small>projeto complementar</small></h3>
+    <p>Agente pessoal de QA que roda sozinho em Docker. Automatiza a rotina de descobrir o que mudou, escolher o que testar, rodar a suíte certa, guardar evidência e explicar a falha, sem virar um shell remoto.</p>
+    <dl class="detalhes">
+      <div><dt>Desafio técnico</dt><dd>Só executa o que o próprio projeto declarou em <code>qa.project.json</code>; qualquer outro pedido é recusado com motivo.</dd></div>
+      <div><dt>Resultado de cada execução</dt><dd>PASS, FAIL ou BLOCKED, com JSON + Markdown de motivo e evidência. A IA é opcional e não decide nada sozinha.</dd></div>
+      <div><dt>Tecnologias</dt><dd>Node.js, Docker, Ruby/RSpec, GitHub Actions, Jira, Qase, GitHub API.</dd></div>
+    </dl>
+    <p class="links"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/qa-orchestrator.md">Apresentação técnica</a></p>
+  </div>
+  <p class="status" id="status-2" aria-live="polite"></p>
+</section>
+
+<section class="missao" id="missao-3" aria-labelledby="t3">
+  <p class="rotulo">Missão 03</p>
+  <h2 id="t3">Como eu trabalho</h2>
+  <p>Um requisito vira evidência em oito etapas. Escolha uma etapa para ver o que eu faço nela.</p>
+  <ol class="fluxo" id="fluxo"></ol>
+  <div class="painel" id="etapa" aria-live="polite"><p>Selecione uma etapa.</p></div>
+  <p class="status" id="status-3" aria-live="polite"></p>
+</section>
+
+<section class="missao" id="missao-4" aria-labelledby="t4">
+  <p class="rotulo">Missão 04</p>
+  <h2 id="t4">Minha trajetória</h2>
+  <p>Sou analista de testes: faço testes funcionais, regressivos, de API e automação, e gosto de investigar o que acontece além da tela, da interface às APIs e ao banco de dados. Uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.</p>
+  <p>Para aplicar o que sei na prática, desenvolvo projetos próprios: Prumo QA, Prumo G3 e QA Orchestrator. Hoje procuro oportunidades como <strong>QA Pleno / QA Automation</strong>, inclusive remotas. Cargos, empresas e datas estão no <a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>.</p>
+  <div class="competencias" id="competencias">
+    <details><summary>Automação E2E e de interface</summary><p>Playwright, TypeScript, Page Object Model, cenários em Gherkin (BDD).</p></details>
+    <details><summary>Testes de API e contratos</summary><p>Playwright API, validação de contrato OpenAPI/Swagger.</p></details>
+    <details><summary>Dados</summary><p>PostgreSQL, SQL, migrations versionadas, isolamento de dados de teste.</p></details>
+    <details><summary>Testes funcionais, regressivos e E2E</summary><p>Planejamento por requisito, suítes por tipo e módulo, regressão antes de cada entrega.</p></details>
+    <details><summary>CI/CD</summary><p>Git, GitHub Actions, Docker, SonarCloud.</p></details>
+    <details><summary>Rastreabilidade e defeitos</summary><p>Jira e Qase, identificadores de cenário, reprodução mínima e análise de causa-raiz.</p></details>
+  </div>
+  <p class="status" id="status-4" aria-live="polite"></p>
+</section>
+
+<section class="perfil" id="perfil" aria-labelledby="t5" tabindex="-1">
+  <p class="rotulo">Perfil técnico</p>
+  <h2 id="t5">Ana Paula Lysyk</h2>
+  <p>QA Engineer · Automação de Testes · Quality Engineering</p>
+  <p class="links grande">
+    <a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>
+    <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README no GitHub</a>
+    <a href="https://prumog3.onrender.com">Prumo G3</a>
+    <a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a>
+  </p>
+  <h3>Conquistas</h3>
+  <ul class="conquistas" id="conquistas" aria-live="polite"></ul>
+  <button class="botao-discreto" id="reiniciar" type="button">Reiniciar missões</button>
+</section>
+</main>
+
+<footer class="rodape">Dados do exercício da missão 01 são fictícios. Nenhum código privado é exibido aqui.</footer>
+<script src="jogo.js"></script>
+</body>
+</html>

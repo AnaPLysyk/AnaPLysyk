@@ -14,6 +14,8 @@ Também desenvolvo projetos próprios, como o **Prumo QA** e o **Prumo G3**, par
 
 Procuro oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
 
+**[▶ Explore o universo da Ana](https://anaplysyk.github.io/AnaPLysyk/)**: quatro missões curtas (encontre o bug, projetos, método e trajetória), em cerca de dois minutos.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-competencias-escuro.svg"><img src="assets/secao-competencias-claro.svg" alt="Competências" width="100%"></picture>
 
 
