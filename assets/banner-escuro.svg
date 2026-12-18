@@ -34,15 +34,15 @@
     <text x="504" y="312" fill="#8393a9" font-size="13">Do requisito à evidência</text>
   </g>
 
-  <g transform="translate(940 160)" fill="none" stroke-width="2.2" stroke-linecap="round">
+  <g transform="translate(962 172) scale(1.1)" fill="none" stroke-width="2.2" stroke-linecap="round">
     <g transform="rotate(-5.7)"><ellipse rx="190" ry="46" stroke="#6ea8ff" stroke-opacity=".3"/>
       <ellipse rx="190" ry="46" stroke="#6ea8ff" pathLength="100" stroke-dasharray="26 74"><animate attributeName="stroke-dashoffset" values="0;-100" dur="9s" repeatCount="indefinite"/></ellipse></g>
     <g transform="rotate(-59)"><ellipse rx="153" ry="73" stroke="#edf3fb" stroke-opacity=".35"/>
       <ellipse rx="153" ry="73" stroke="#edf3fb" pathLength="100" stroke-dasharray="22 78"><animate attributeName="stroke-dashoffset" values="0;-100" dur="12s" repeatCount="indefinite"/></ellipse></g>
     <g transform="rotate(47)"><ellipse rx="169" ry="58" stroke="#ff3b4e" stroke-opacity=".3"/>
       <ellipse rx="169" ry="58" stroke="#ff3b4e" pathLength="100" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" values="0;-100" dur="15s" repeatCount="indefinite"/></ellipse></g>
-    <circle r="42" fill="url(#esfera)" stroke="none"/><circle r="42" fill="url(#brilho)" stroke="none"/>
-    <path d="M-18 4 -9 -5 0 4" stroke="#fff" stroke-width="4.6" stroke-linejoin="round"/><path d="M10 3h12" stroke="#fff" stroke-width="4.6"/>
+    <circle r="58" fill="url(#esfera)" stroke="none"/><circle r="58" fill="url(#brilho)" stroke="none"/>
+    <g transform="scale(1.45)"><path d="M-18 4 -9 -5 0 4" stroke="#fff" stroke-width="4.6" stroke-linejoin="round"/><path d="M10 3h12" stroke="#fff" stroke-width="4.6"/></g>
   </g>
-  <text x="940" y="342" text-anchor="middle" fill="#edf3fb" font-size="17" font-weight="600" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Prumo</text>
+  <text x="962" y="350" text-anchor="middle" fill="#edf3fb" font-size="17" font-weight="600" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Prumo</text>
 </svg>
