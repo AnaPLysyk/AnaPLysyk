@@ -1,0 +1,5 @@
+Fontes hospedadas nesta pasta, todas sob a SIL Open Font License 1.1 (https://openfontlicense.org):
+- Space Grotesk (Florian Karsten)
+- Inter (Rasmus Andersson)
+- JetBrains Mono (JetBrains)
+Subconjunto latino, sem modificação de desenho.

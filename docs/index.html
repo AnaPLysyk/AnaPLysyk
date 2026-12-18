@@ -3,134 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Explore o universo da Ana — Ana Paula Lysyk, QA Engineer</title>
-<meta name="description" content="Conheça a Ana Paula Lysyk, QA Engineer, por quatro missões curtas: encontre o bug, conheça os projetos Prumo QA e Prumo G3, veja como ela trabalha e a trajetória.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<title>Ana Paula Lysyk — QA Engineer · Explore o universo da Ana</title>
+<meta name="description" content="Ana Paula Lysyk, QA Engineer: quatro missões curtas para conhecer como ela pensa. Encontre o bug, explore o Prumo QA e o Prumo G3, veja o método de trabalho e a trajetória.">
+<link rel="canonical" href="https://anaplysyk.github.io/AnaPLysyk/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ana Paula Lysyk — QA Engineer">
+<meta property="og:description" content="Quatro missões curtas para conhecer como a Ana testa, automatiza e investiga. Marca Prumo.">
+<meta property="og:url" content="https://anaplysyk.github.io/AnaPLysyk/">
+<meta property="og:image" content="https://anaplysyk.github.io/AnaPLysyk/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ana Paula Lysyk","jobTitle":"QA Engineer","url":"https://anaplysyk.github.io/AnaPLysyk/","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}
+</script>
 </head>
 <body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div class="nebulosa" aria-hidden="true"></div>
+
+<!-- Símbolos reutilizados: a esfera do Prumo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-esfera" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#34406a"/><stop offset=".55" stop-color="#0b1020"/><stop offset="1" stop-color="#04060f"/></radialGradient>
+    <radialGradient id="g-brilho" cx="18%" cy="88%" r="62%"><stop offset="0" stop-color="#ff3f9e" stop-opacity=".95"/><stop offset="1" stop-color="#ff3f9e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4d9bff" stop-opacity=".55"/><stop offset=".5" stop-color="#8a4dff" stop-opacity=".18"/><stop offset="1" stop-color="#4d9bff" stop-opacity="0"/></radialGradient>
+    <symbol id="esfera-mini" viewBox="-32 -32 64 64"><circle r="30" fill="url(#g-esfera)"/><circle r="30" fill="url(#g-brilho)"/><path d="M-11 3.5-5.5-2 0 3.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 3h8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
 <a class="pular" href="#perfil">Pular para o perfil técnico</a>
 
-<header class="topo">
-  <a class="marca" href="#inicio"><span class="esfera" aria-hidden="true"></span>Ana Lysyk</a>
-  <nav aria-label="Progresso das missões">
-    <ol class="trilha" id="trilha">
-      <li><a href="#missao-1" data-passo="1"><span>01</span> Bug</a></li>
-      <li><a href="#missao-2" data-passo="2"><span>02</span> Projetos</a></li>
-      <li><a href="#missao-3" data-passo="3"><span>03</span> Método</a></li>
-      <li><a href="#missao-4" data-passo="4"><span>04</span> Trajetória</a></li>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><svg class="marca-esfera" aria-hidden="true"><use href="#esfera-mini"/></svg><span>Ana Lysyk</span></a>
+  <nav class="progresso" aria-label="Missões e progresso">
+    <ol class="trilha" id="trilha" style="--pct:0">
+      <li><a href="#missao-1" data-passo="1"><i aria-hidden="true">01</i><span>Bug</span></a></li>
+      <li><a href="#missao-2" data-passo="2"><i aria-hidden="true">02</i><span>Projetos</span></a></li>
+      <li><a href="#missao-3" data-passo="3"><i aria-hidden="true">03</i><span>Método</span></a></li>
+      <li><a href="#missao-4" data-passo="4"><i aria-hidden="true">04</i><span>Trajetória</span></a></li>
     </ol>
+    <span class="contador" id="contador" aria-live="polite"><b>0</b>/4</span>
   </nav>
-  <a class="botao-discreto" href="#perfil">Perfil direto</a>
+  <a class="botao-fantasma" href="#perfil">Perfil direto</a>
 </header>
 
 <main>
-<section class="heroi" id="inicio">
-  <p class="rotulo">QA Engineer · Automação de Testes · Quality Engineering</p>
-  <h1>Explore o universo da Ana</h1>
-  <p class="lead">Em vez de ler uma lista de competências, descubra como eu penso: quatro missões curtas, uns dois minutos no total.</p>
-  <div class="acoes">
-    <a class="botao" href="#missao-1">Começar a missão 01</a>
-    <a class="botao-discreto" href="#perfil">Prefiro o perfil técnico</a>
+<!-- ============ ABERTURA ============ -->
+<section class="heroi" id="inicio" aria-labelledby="titulo-nome">
+  <div class="heroi-texto">
+    <p class="rotulo">QA Engineer · Automação de Testes · Quality Engineering</p>
+    <h1 id="titulo-nome"><span class="nome-1">Ana Paula</span> <span class="nome-2">Lysyk</span></h1>
+    <p class="apresentacao">Sou analista de testes. Investigo o que acontece além da tela, da interface às APIs e ao banco de dados, e automatizo com Playwright e TypeScript. Procuro oportunidades como <strong>QA Pleno / QA Automation</strong>, inclusive remotas.</p>
+    <div class="acoes">
+      <a class="botao" href="#missao-1" id="iniciar">Iniciar a experiência</a>
+      <a class="botao-fantasma" href="#perfil">Ir direto ao perfil técnico</a>
+    </div>
+    <p class="nota-heroi"><span>4 missões</span><span>cerca de 2 minutos</span><span>o progresso fica só no seu navegador</span></p>
+    <noscript><p class="aviso">As missões precisam de JavaScript. Sem ele, o perfil completo está no <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README</a>.</p></noscript>
   </div>
-  <noscript><p class="aviso">As missões precisam de JavaScript. Sem ele, o perfil completo está no <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README</a>.</p></noscript>
+
+  <div class="palco-orbe" aria-hidden="true">
+    <div class="orbe-camada">
+      <svg class="orbe" viewBox="0 0 600 470" focusable="false">
+        <circle cx="300" cy="235" r="190" fill="url(#g-halo)"/>
+        <g transform="translate(300 235)" fill="none" stroke-linecap="round">
+          <g transform="rotate(-6)"><ellipse rx="272" ry="66" class="trilha-o azul"/><ellipse rx="272" ry="66" class="arco azul" pathLength="100"/></g>
+          <g transform="rotate(-59)"><ellipse rx="222" ry="106" class="trilha-o branca"/><ellipse rx="222" ry="106" class="arco branca" pathLength="100"/></g>
+          <g transform="rotate(47)"><ellipse rx="246" ry="84" class="trilha-o rosa"/><ellipse rx="246" ry="84" class="arco rosa" pathLength="100"/></g>
+        </g>
+        <g transform="translate(300 235)"><circle r="98" fill="url(#g-esfera)"/><circle r="98" fill="url(#g-brilho)"/>
+          <circle r="97" fill="none" stroke="#9cc4ff" stroke-opacity=".25"/>
+          <path d="M-38 9-19-10 0 9" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8h26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+    <ul class="flutuantes">
+      <li style="--x:2%;--y:18%;--z:1.5;--d:0s">Playwright</li>
+      <li style="--x:66%;--y:4%;--z:.8;--d:-2s">TypeScript</li>
+      <li style="--x:84%;--y:40%;--z:1.2;--d:-4s">APIs</li>
+      <li style="--x:60%;--y:86%;--z:1.6;--d:-1s">PostgreSQL</li>
+      <li style="--x:6%;--y:74%;--z:.9;--d:-3s">CI/CD</li>
+    </ul>
+  </div>
+  <a class="rolar" href="#missao-1" aria-label="Rolar para a missão 01"><span></span></a>
 </section>
 
-<section class="missao" id="missao-1" aria-labelledby="t1">
-  <p class="rotulo">Missão 01</p>
-  <h2 id="t1">Encontre o bug</h2>
-  <p>Cenário fictício, dados inventados para o exercício. Leia o requisito e escolha o comportamento que é um defeito.</p>
-  <div id="rodadas"></div>
+<!-- ============ MISSÃO 01 ============ -->
+<section class="missao" id="missao-1" data-num="01" aria-labelledby="t1">
+  <div class="cabeca">
+    <p class="rotulo">Missão 01 · investigação</p>
+    <h2 id="t1">Encontre o <em>bug</em></h2>
+    <p class="lead">Dois casos de um sistema <strong>fictício</strong>. Leia o requisito, analise as evidências e marque a que mostra o defeito.</p>
+  </div>
+  <div class="casos" id="casos" role="tablist" aria-label="Casos da investigação"></div>
+  <div id="rodadas" class="rodadas"></div>
+  <p class="proxima"><a href="#missao-2">Próxima missão: projetos <span aria-hidden="true">→</span></a></p>
 </section>
 
-<section class="missao" id="missao-2" aria-labelledby="t2">
-  <p class="rotulo">Missão 02</p>
-  <h2 id="t2">Conheça meus projetos</h2>
-  <p>O código-fonte é privado; aqui só entra o que já é público.</p>
-  <div class="abas" role="tablist" aria-label="Projetos">
-    <button role="tab" id="aba-qa" aria-controls="painel-qa" aria-selected="true">Prumo QA</button>
-    <button role="tab" id="aba-g3" aria-controls="painel-g3" aria-selected="false" tabindex="-1">Prumo G3</button>
-    <button role="tab" id="aba-orq" aria-controls="painel-orq" aria-selected="false" tabindex="-1">QA Orchestrator <small>(complementar)</small></button>
+<!-- ============ MISSÃO 02 ============ -->
+<section class="missao" id="missao-2" data-num="02" aria-labelledby="t2">
+  <div class="cabeca">
+    <p class="rotulo">Missão 02 · produtos</p>
+    <h2 id="t2">Conheça meus <em>projetos</em></h2>
+    <p class="lead">O código-fonte é privado. Aqui entram só capturas e textos que já são públicos, com dados fictícios.</p>
   </div>
 
-  <div role="tabpanel" id="painel-qa" aria-labelledby="aba-qa" class="painel">
-    <h3>Prumo QA <small>gestão e automação de testes</small></h3>
-    <p>Aplicativo desktop para gestão local de testes, do ticket até a evidência: projetos, casos, planos, runs, evidências e agendamentos, com integração a Jira, Qase e GitHub.</p>
-    <dl class="detalhes">
-      <div><dt>Desafio técnico</dt><dd>Quem faz QA espalha o trabalho entre Jira, planilhas, Qase e terminais. O app junta tudo em um lugar, com os dados no computador da pessoa.</dd></div>
-      <div><dt>Como é construído</dt><dd>Uma pasta por tela, no front e no back, para achar a origem de uma regressão sem atravessar o sistema. Canais IPC validam remetente e argumentos com Zod. CLI e servidor MCP ficam fora da janela; a ponte MCP remota é somente leitura.</dd></div>
-      <div><dt>Como é testado</dt><dd>Um laboratório fictício, com defeitos conhecidos (Prumo QA Lab), mede onde o Prumo acerta e onde falha, com resultados gravados por versão.</dd></div>
-      <div><dt>Tecnologias</dt><dd>Electron, TypeScript, JavaScript, Zod, MCP, GitHub Actions, electron-builder.</dd></div>
-    </dl>
-    <p class="links"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/prumo-qa.md">Apresentação técnica</a><a href="https://prumo-qa-docs.onrender.com/">Site</a><a href="https://github.com/AnaPLysyk/Prumo-QA-Releases">Instaladores</a></p>
-  </div>
+  <div class="vitrine" id="vitrine">
+    <div class="palco" id="palco">
+      <div class="moldura" id="moldura" data-tipo="app">
+        <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i><span id="moldura-titulo">Prumo QA</span></div>
+        <div class="moldura-tela">
+          <img id="vitrine-img" alt="" width="1280" height="800" decoding="async">
+          <div class="ilustracao-orq" id="ilustracao-orq" hidden>
+            <ol>
+              <li>Cadastro</li><li>Contrato</li><li>Gate</li><li>Pré-condições</li><li>Execução</li><li>Classificação</li><li>Histórico</li><li>Relatório</li>
+            </ol>
+            <p><span>PASS</span><span>FAIL</span><span>BLOCKED</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="legenda" id="vitrine-legenda" aria-live="polite"></p>
+      <div class="miniaturas" id="miniaturas" role="group" aria-label="Telas do projeto"></div>
+    </div>
 
-  <div role="tabpanel" id="painel-g3" aria-labelledby="aba-g3" class="painel" hidden>
-    <h3>Prumo G3 <small>desenvolvimento e publicação de sites</small></h3>
-    <p>Plataforma multiusuário para criar, editar e publicar sites de negócios. Cada conta tem os próprios sites, sessão e endereço público. Há editor visual com prévia em computador e celular, componentes para o negócio (agendamento, cardápio com pedido, missões, assistente do site), galeria pública e assinatura com Pix.</p>
-    <dl class="detalhes">
-      <div><dt>Desafio técnico</dt><dd>Isolar os dados de cada conta e manter as regras fora das rotas: <em>routes</em> cuidam do HTTP, <em>services</em> das regras, <em>repositories</em> da persistência.</dd></div>
-      <div><dt>Como é construído</dt><dd>React + TypeScript no front, Fastify no back, PostgreSQL (Neon) com migrations versionadas e contrato OpenAPI gerado do código e conferido no build. Autenticação com JWT, sessões e recuperação de senha.</dd></div>
-      <div><dt>Como é testado</dt><dd>Testes separados por tipo (unitário, integração, API, E2E, segurança e carga) em Playwright. São 112 arquivos de feature em Gherkin e 828 cenários identificados; 11 desses arquivos já rodam como Gherkin no Playwright e os demais documentam testes escritos em código.</dd></div>
-      <div><dt>Tecnologias</dt><dd>React, TypeScript, Vite, Node.js, Fastify, OpenAPI, JWT, PostgreSQL, Playwright, GitHub Actions, Cloudflare R2, Render.</dd></div>
-    </dl>
-    <p class="links"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/prumo-g3.md">Apresentação técnica</a><a href="https://prumog3.onrender.com">Site no ar</a></p>
+    <div class="info">
+      <div class="projetos" id="projetos" role="tablist" aria-label="Projetos" aria-orientation="vertical">
+        <button role="tab" id="aba-qa" aria-controls="painel-info" aria-selected="true" data-projeto="qa"><b>Prumo QA</b><span>gestão e automação de testes</span></button>
+        <button role="tab" id="aba-g3" aria-controls="painel-info" aria-selected="false" tabindex="-1" data-projeto="g3"><b>Prumo G3</b><span>criação e publicação de sites</span></button>
+        <button role="tab" id="aba-orq" aria-controls="painel-info" aria-selected="false" tabindex="-1" data-projeto="orq" class="complementar"><b>QA Orchestrator</b><span>projeto complementar</span></button>
+      </div>
+      <div class="painel-info" id="painel-info" role="tabpanel" aria-labelledby="aba-qa">
+        <p class="resumo" id="resumo"></p>
+        <div class="facetas" id="facetas" role="tablist" aria-label="Aspecto do projeto">
+          <button role="tab" aria-selected="true" data-faceta="desafio">Desafio</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-faceta="construcao">Construção</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-faceta="testes">Testes</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-faceta="tecnologias">Tecnologias</button>
+        </div>
+        <div class="faceta-texto" id="faceta-texto" aria-live="polite"></div>
+        <p class="links" id="links-projeto"></p>
+      </div>
+    </div>
   </div>
-
-  <div role="tabpanel" id="painel-orq" aria-labelledby="aba-orq" class="painel" hidden>
-    <h3>QA Orchestrator <small>projeto complementar</small></h3>
-    <p>Agente pessoal de QA que roda sozinho em Docker. Automatiza a rotina de descobrir o que mudou, escolher o que testar, rodar a suíte certa, guardar evidência e explicar a falha, sem virar um shell remoto.</p>
-    <dl class="detalhes">
-      <div><dt>Desafio técnico</dt><dd>Só executa o que o próprio projeto declarou em <code>qa.project.json</code>; qualquer outro pedido é recusado com motivo.</dd></div>
-      <div><dt>Resultado de cada execução</dt><dd>PASS, FAIL ou BLOCKED, com JSON + Markdown de motivo e evidência. A IA é opcional e não decide nada sozinha.</dd></div>
-      <div><dt>Tecnologias</dt><dd>Node.js, Docker, Ruby/RSpec, GitHub Actions, Jira, Qase, GitHub API.</dd></div>
-    </dl>
-    <p class="links"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/qa-orchestrator.md">Apresentação técnica</a></p>
-  </div>
-  <p class="status" id="status-2" aria-live="polite"></p>
+  <p class="proxima"><a href="#missao-3">Próxima missão: método <span aria-hidden="true">→</span></a></p>
 </section>
 
-<section class="missao" id="missao-3" aria-labelledby="t3">
-  <p class="rotulo">Missão 03</p>
-  <h2 id="t3">Como eu trabalho</h2>
-  <p>Um requisito vira evidência em oito etapas. Escolha uma etapa para ver o que eu faço nela.</p>
-  <ol class="fluxo" id="fluxo"></ol>
-  <div class="painel" id="etapa" aria-live="polite"><p>Selecione uma etapa.</p></div>
+<!-- ============ MISSÃO 03 ============ -->
+<section class="missao" id="missao-3" data-num="03" aria-labelledby="t3">
+  <div class="cabeca">
+    <p class="rotulo">Missão 03 · método</p>
+    <h2 id="t3">Como eu <em>trabalho</em></h2>
+    <p class="lead">Um requisito vira evidência em oito etapas. Percorra o caminho; cada parada traz um exemplo curto e <strong>fictício</strong>, sempre do mesmo cupom.</p>
+  </div>
+  <div class="rota" id="rota">
+    <svg class="rota-fio" id="rota-fio" aria-hidden="true" focusable="false"></svg>
+    <ol class="rota-nos" id="fluxo"></ol>
+  </div>
+  <div class="etapa" id="etapa" aria-live="polite"><p class="etapa-vazio">Escolha uma etapa para ver como eu aplico essa prática.</p></div>
   <p class="status" id="status-3" aria-live="polite"></p>
+  <p class="proxima"><a href="#missao-4">Próxima missão: trajetória <span aria-hidden="true">→</span></a></p>
 </section>
 
-<section class="missao" id="missao-4" aria-labelledby="t4">
-  <p class="rotulo">Missão 04</p>
-  <h2 id="t4">Minha trajetória</h2>
-  <p>Sou analista de testes: faço testes funcionais, regressivos, de API e automação, e gosto de investigar o que acontece além da tela, da interface às APIs e ao banco de dados. Uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.</p>
-  <p>Para aplicar o que sei na prática, desenvolvo projetos próprios: Prumo QA, Prumo G3 e QA Orchestrator. Hoje procuro oportunidades como <strong>QA Pleno / QA Automation</strong>, inclusive remotas. Cargos, empresas e datas estão no <a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>.</p>
-  <div class="competencias" id="competencias">
-    <details><summary>Automação E2E e de interface</summary><p>Playwright, TypeScript, Page Object Model, cenários em Gherkin (BDD).</p></details>
-    <details><summary>Testes de API e contratos</summary><p>Playwright API, validação de contrato OpenAPI/Swagger.</p></details>
-    <details><summary>Dados</summary><p>PostgreSQL, SQL, migrations versionadas, isolamento de dados de teste.</p></details>
-    <details><summary>Testes funcionais, regressivos e E2E</summary><p>Planejamento por requisito, suítes por tipo e módulo, regressão antes de cada entrega.</p></details>
-    <details><summary>CI/CD</summary><p>Git, GitHub Actions, Docker, SonarCloud.</p></details>
-    <details><summary>Rastreabilidade e defeitos</summary><p>Jira e Qase, identificadores de cenário, reprodução mínima e análise de causa-raiz.</p></details>
+<!-- ============ MISSÃO 04 ============ -->
+<section class="missao" id="missao-4" data-num="04" aria-labelledby="t4">
+  <div class="cabeca">
+    <p class="rotulo">Missão 04 · trajetória</p>
+    <h2 id="t4">Minha <em>trajetória</em></h2>
+  </div>
+  <div class="trajetoria">
+    <div class="historia">
+      <p class="destaque">Sou analista de testes e gosto de investigar o que acontece <em>além da tela</em>.</p>
+      <p>Faço testes funcionais, regressivos, de API e automação. Uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.</p>
+      <p>Para aplicar o que sei na prática, desenvolvo projetos próprios: <a href="#missao-2" data-ir-projeto="qa">Prumo QA</a>, <a href="#missao-2" data-ir-projeto="g3">Prumo G3</a> e <a href="#missao-2" data-ir-projeto="orq">QA Orchestrator</a>.</p>
+      <p class="objetivo"><span>Objetivo</span> QA Pleno / QA Automation, inclusive remoto.</p>
+      <p>Cargos, empresas e datas estão no <a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>.</p>
+    </div>
+    <div class="pilha" id="pilha">
+      <p class="pilha-dica">Toque em uma competência</p>
+      <div class="faixas">
+        <div class="faixa" style="--i:0"><span class="faixa-nome">Interface</span>
+          <button type="button" class="comp" data-comp="0">Automação E2E e de interface</button></div>
+        <div class="faixa" style="--i:1"><span class="faixa-nome">API</span>
+          <button type="button" class="comp" data-comp="1">Testes de API e contratos</button></div>
+        <div class="faixa" style="--i:2"><span class="faixa-nome">Banco de dados</span>
+          <button type="button" class="comp" data-comp="2">Dados</button></div>
+        <div class="atravessa" role="group" aria-label="Práticas que atravessam todas as camadas">
+          <span class="faixa-nome">Em todas as camadas</span>
+          <button type="button" class="comp" data-comp="3">Funcionais, regressivos e E2E</button>
+          <button type="button" class="comp" data-comp="4">CI/CD</button>
+          <button type="button" class="comp" data-comp="5">Rastreabilidade e defeitos</button>
+        </div>
+      </div>
+      <div class="leitura" id="leitura" aria-live="polite"></div>
+    </div>
   </div>
   <p class="status" id="status-4" aria-live="polite"></p>
+  <p class="proxima"><a href="#perfil">Ver conquistas e contatos <span aria-hidden="true">→</span></a></p>
 </section>
 
+<!-- ============ PERFIL ============ -->
 <section class="perfil" id="perfil" aria-labelledby="t5" tabindex="-1">
-  <p class="rotulo">Perfil técnico</p>
-  <h2 id="t5">Ana Paula Lysyk</h2>
-  <p>QA Engineer · Automação de Testes · Quality Engineering</p>
-  <p class="links grande">
-    <a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>
-    <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README no GitHub</a>
-    <a href="https://prumog3.onrender.com">Prumo G3</a>
-    <a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a>
-  </p>
-  <h3>Conquistas</h3>
-  <ul class="conquistas" id="conquistas" aria-live="polite"></ul>
-  <button class="botao-discreto" id="reiniciar" type="button">Reiniciar missões</button>
+  <div class="perfil-corpo">
+    <p class="rotulo">Perfil técnico</p>
+    <h2 id="t5">Ana Paula Lysyk</h2>
+    <p class="perfil-cargo">QA Engineer · Automação de Testes · Quality Engineering</p>
+    <p class="links grande">
+      <a class="botao" href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>
+      <a class="botao-fantasma" href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README no GitHub</a>
+      <a class="botao-fantasma" href="https://prumog3.onrender.com">Prumo G3</a>
+      <a class="botao-fantasma" href="https://prumo-qa-docs.onrender.com/">Prumo QA</a>
+    </p>
+  </div>
+  <div class="conquistas-bloco">
+    <h3 class="rotulo">Conquistas <span id="resumo-conquistas" aria-live="polite"></span></h3>
+    <ul class="conquistas" id="conquistas"></ul>
+    <button class="botao-fantasma" id="reiniciar" type="button">Reiniciar missões</button>
+  </div>
 </section>
 </main>
 
-<footer class="rodape">Dados do exercício da missão 01 são fictícios. Nenhum código privado é exibido aqui.</footer>
+<div class="aviso-missao" id="aviso-missao" role="status" aria-live="polite" hidden></div>
+<footer class="rodape">Os dados do exercício da missão 01 e os exemplos da missão 03 são fictícios. Capturas de tela de materiais públicos. Nenhum código privado é exibido aqui. Sem rastreamento: o progresso fica só neste navegador.</footer>
+<script src="ceu.js"></script>
 <script src="jogo.js"></script>
 </body>
 </html>
