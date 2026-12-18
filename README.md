@@ -6,7 +6,13 @@
 # Ana Paula Lysyk
 **QA Engineer · Automação de Testes · Quality Engineering**
 
-Trabalho com qualidade de software como engenharia: planejo testes a partir de requisitos, automatizo na camada certa (API, banco ou interface) e deixo cada resultado rastreável até a evidência. Construí os projetos abaixo, sob a marca **Prumo**, para praticar isso de ponta a ponta, da aplicação ao pipeline. Busco oportunidades de **QA Pleno / QA Automation**, inclusive remotas.
+Sou analista de testes, com foco em qualidade de software, automação e investigação de problemas.
+
+Gosto de entender como um sistema funciona, da interface às APIs e ao banco de dados. Trabalho com testes funcionais, regressivos e automatizados, buscando encontrar falhas, entender suas causas e deixar as entregas mais confiáveis.
+
+Também desenvolvo meus próprios projetos, como o **Prumo QA** e o **Prumo G3**, nos quais aplico e aprofundo meus conhecimentos em desenvolvimento, testes e integração de sistemas.
+
+Atualmente busco oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-competencias-escuro.svg"><img src="assets/secao-competencias-claro.svg" alt="Competências" width="100%"></picture>
 
@@ -29,24 +35,18 @@ O código-fonte é privado. Cada projeto tem apresentação técnica pública.
 
 Aplicativo desktop para gestão local de testes: projetos, casos, planos, runs, evidências e agendamentos, com integração a Jira, Qase e GitHub. [Apresentação](projetos/prumo-qa.md) · [Site](https://prumo-qa-docs.onrender.com/) · [Instaladores](https://github.com/AnaPLysyk/Prumo-QA-Releases)
 
-<a href="projetos/qa-orchestrator.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-qa-orchestrator-escuro.svg"><img src="assets/cartao-qa-orchestrator-claro.svg" alt="QA Orchestrator: agente de QA que executa só o contratado. Node.js, Docker, RSpec." width="100%"></picture></a>
-
-Agente de QA em Docker: executa apenas o que cada projeto declarou, classifica `PASS` / `FAIL` / `BLOCKED` e guarda histórico e evidência. [Apresentação e arquitetura](projetos/qa-orchestrator.md)
-
 <a href="projetos/prumo-g3.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-prumo-g3-escuro.svg"><img src="assets/cartao-prumo-g3-claro.svg" alt="Prumo G3: plataforma para criar e publicar sites. React, Fastify, PostgreSQL, Playwright." width="100%"></picture></a>
 
-Plataforma multiusuário para criar e publicar sites, em produção em [prumog3.onrender.com](https://prumog3.onrender.com), com mais de 100 features em Gherkin executadas com Playwright. [Apresentação](projetos/prumo-g3.md)
+Plataforma multiusuário para criar e publicar sites, em produção em [prumog3.onrender.com](https://prumog3.onrender.com), com testes automatizados em Playwright. [Apresentação](projetos/prumo-g3.md)
 
-Também mantenho o **Prumo QA Lab**, um sistema fictício com defeitos conhecidos usado para medir, com evidência, o que o Prumo QA acerta e onde falha.
+Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa só o que cada projeto declarou ([apresentação](projetos/qa-orchestrator.md)), e mantenho o **Prumo QA Lab**, um sistema fictício com defeitos conhecidos usado para medir, com evidência, o que o Prumo QA acerta e onde falha.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-qualidade-escuro.svg"><img src="assets/secao-qualidade-claro.svg" alt="Abordagem: arquitetura, automação e qualidade" width="100%"></picture>
 
 
 - **Teste na camada certa.** Regra de negócio se valida na API ou no banco; a interface fica com o fluxo do usuário.
-- **Rastreabilidade.** Requisito → cenário (`@CT-…`) → teste → evidência. O resultado vem do relatório real da execução, nunca de número escrito à mão.
-- **Organização espelhada.** Os testes seguem os mesmos módulos do código, separados em unitário, integração, API, E2E, segurança e carga.
-- **Falha intermitente é defeito de mecanismo.** Corrijo espera e isolamento; não uso `retry` nem timeout inflado para esconder instabilidade.
-- **Documentação que não mente.** O contrato OpenAPI é gerado do código e conferido no build.
+- **Tudo rastreável.** Requisito → cenário → teste → evidência, sempre com o resultado do relatório real da execução.
+- **Falha intermitente é defeito.** Corrijo a espera e o isolamento do teste; não uso `retry` nem aumento o tempo limite para esconder instabilidade.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-contato-escuro.svg"><img src="assets/secao-contato-claro.svg" alt="Contato" width="100%"></picture>
 
