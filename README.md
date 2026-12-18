@@ -19,17 +19,18 @@ O código-fonte é privado; a documentação e os instaladores públicos estão 
 ### Prumo QA
 Aplicativo desktop para gestão local de projetos, integrações, testes, agendamentos, agentes e evidências. Interface e regras de negócio separadas por tela, com backend próprio, persistência local e testes unitários; smoke, regressão e E2E rodam em repositório independente, apenas em tags de release e branches de homologação.
 **Tecnologias:** JavaScript, TypeScript, Electron, GitHub Actions.
-[Instaladores e checksums](https://github.com/AnaPLysyk/Prumo-QA-Releases) · [Site e documentação](https://prumo-qa-docs.onrender.com/)
+[Apresentação](projetos/prumo-qa.md) · [Instaladores e checksums](https://github.com/AnaPLysyk/Prumo-QA-Releases) · [Site e documentação](https://prumo-qa-docs.onrender.com/)
 
 ### QA Orchestrator
 Orquestrador de testes por linha de comando e daemon: recebe pedidos, organiza a fila, confere permissões, executa suítes de outros repositórios e registra resultados e evidências. Integra Jira, Qase e GitHub por HTTPS e traz um modelo RSpec que separa API, banco, UI e Page Objects. Execução isolada via Docker, com análise estática no SonarCloud.
 **Tecnologias:** Node.js, RSpec, Docker, GitHub Actions, SonarCloud.
+[Apresentação e arquitetura](projetos/qa-orchestrator.md)
 
 ### Prumo QA Lab
 Laboratório independente para medir a qualidade do Prumo QA: um sistema fictício com defeitos e lacunas de teste conhecidos, análise de mutantes, rubricas objetivas e comparação A/B/C com e sem a ferramenta. Responde com evidência onde o Prumo acerta e onde falha.
 
 ### Prumo G3
-Plataforma multiusuário para criar, editar e publicar sites de negócios, em produção em [prumog3.onrender.com](https://prumog3.onrender.com). Editor visual, autenticação com sessões, assinatura, publicação por endereço público e componentes como agendamento e cardápio.
+Plataforma multiusuário para criar, editar e publicar sites de negócios, em produção em [prumog3.onrender.com](https://prumog3.onrender.com). Editor visual, autenticação com sessões, assinatura, publicação por endereço público e componentes como agendamento e cardápio. [Apresentação](projetos/prumo-g3.md)
 **Engenharia que sustenta o produto:**
 - API em Fastify + TypeScript, com contrato OpenAPI mantido igual ao comportamento real;
 - PostgreSQL (Neon) com 66 migrations versionadas;
