@@ -41,8 +41,8 @@
       <ellipse rx="153" ry="73" stroke="#8fa6cf" pathLength="100" stroke-dasharray="22 78"><animate attributeName="stroke-dashoffset" values="0;-100" dur="12s" repeatCount="indefinite"/></ellipse></g>
     <g transform="rotate(47)"><ellipse rx="169" ry="58" stroke="#d9475c" stroke-opacity=".3"/>
       <ellipse rx="169" ry="58" stroke="#d9475c" pathLength="100" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" values="0;-100" dur="15s" repeatCount="indefinite"/></ellipse></g>
-    <circle r="58" fill="url(#esfera)" stroke="none"/><circle r="58" fill="url(#brilho)" stroke="none"/>
-    <g transform="scale(1.45)"><path d="M-18 4 -9 -5 0 4" stroke="#fff" stroke-width="4.6" stroke-linejoin="round"/><path d="M10 3h12" stroke="#fff" stroke-width="4.6"/></g>
+    <circle r="80" fill="url(#esfera)" stroke="none"/><circle r="80" fill="url(#brilho)" stroke="none"/>
+    <g transform="scale(2)"><path d="M-18 4 -9 -5 0 4" stroke="#fff" stroke-width="4.6" stroke-linejoin="round"/><path d="M10 3h12" stroke="#fff" stroke-width="4.6"/></g>
   </g>
   <text x="962" y="350" text-anchor="middle" fill="#14234a" font-size="17" font-weight="600" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Prumo</text>
 </svg>
