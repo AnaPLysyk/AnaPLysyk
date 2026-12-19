@@ -256,11 +256,11 @@
   var projetosVistos = {};
 
   function montarProjetos() {
-    var abas = $$("#projetos button");
+    var abas = $$("#lista-projetos button");
     abas.forEach(function (b) {
       b.addEventListener("click", function () { escolherProjeto(b.dataset.projeto, true); });
     });
-    navegarComSetas($("#projetos"), "button", function (b) { escolherProjeto(b.dataset.projeto, true); });
+    navegarComSetas($("#lista-projetos"), "button", function (b) { escolherProjeto(b.dataset.projeto, true); });
     var facetas = $$("#facetas button");
     facetas.forEach(function (b) {
       b.addEventListener("click", function () { escolherFaceta(b.dataset.faceta); });
@@ -273,7 +273,7 @@
   }
 
   function escolherProjeto(id, marcarVisto) {
-    var abas = $$("#projetos button");
+    var abas = $$("#lista-projetos button");
     if (marcarVisto) marcarProjetoVisto(projetoAtual); // o projeto que estava na tela até aqui também foi visto
     var ativo = abas.filter(function (b) { return b.dataset.projeto === id; })[0];
     marcarAba(abas, ativo);
