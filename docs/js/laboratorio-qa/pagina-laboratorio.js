@@ -10,6 +10,6 @@ export function montarLaboratorio(perfil, raiz) {
     el("h1", { id: "t-lab", texto: "Laboratório QA" }),
     el("p", { class: "lead", texto: "Onde a engenharia de testes fica visível: código aberto, relatórios reais e decisões documentadas." }),
     el("div", { class: "grade" }, suites.map(([t, d, u]) => el("article", { class: "cartao" }, [el("h2", { class: "titulo-cartao", texto: t }), el("p", { texto: d }), link("Ver repositório", u)]))),
-    el("p", {}, [link("Experimentar as missões", "missoes.html"), " · ", link("Ver o CI da API", "https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml")]),
+    el("p", {}, [link("Documentação da API — Swagger", "swagger.html"), " · ", link("Experimentar as missões", "missoes.html"), " · ", link("Ver o CI da API", "https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml")]),
   ]));
 }

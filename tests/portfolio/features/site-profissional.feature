@@ -126,3 +126,34 @@ Funcionalidade: Páginas profissionais do site
     E aciona "Compartilhar" do documento "Currículo profissional"
     Então o download de "curriculo-ana-lysyk.pdf" é iniciado
     E o aviso diz que o download foi iniciado
+
+  # O contrato vem do repositório da API. Nos testes comuns ele é simulado com uma cópia (fixtures/openapi-api.json);
+  # o cenário @integracao-real lê o arquivo publicado de verdade.
+  @PF-090
+  Cenário: O Swagger lista as 4 operações do contrato e não permite enviar requisições
+    Dado que o contrato da API está publicado com o conteúdo de teste
+    Quando a pessoa abre a página "swagger.html" do site
+    Então o Swagger mostra as operações:
+      | GET  | /api/v1/saude                                |
+      | POST | /api/v1/agendamentos                         |
+      | GET  | /api/v1/agendamentos/{id}                    |
+      | POST | /api/v1/agendamentos/{id}/cancelamento       |
+    E o Swagger não oferece o botão "Try it out"
+
+  @PF-091
+  Cenário: A página explica como testar de verdade, localmente
+    Dado que o contrato da API está publicado com o conteúdo de teste
+    Quando a pessoa abre a página "swagger.html" do site
+    Então a página mostra "npm start"
+    E a página mostra "http://127.0.0.1:3000/docs"
+
+  @PF-092
+  Cenário: Com o contrato indisponível, a página avisa em vez de ficar vazia
+    Dado que o contrato da API está indisponível
+    Quando a pessoa abre a página "swagger.html" do site
+    Então aparece o alerta "Não foi possível carregar o contrato agora"
+
+  @PF-093 @integracao-real
+  Cenário: O contrato publicado de verdade carrega no Swagger
+    Quando a pessoa abre a página "swagger.html" do site
+    Então o Swagger mostra pelo menos 4 operações

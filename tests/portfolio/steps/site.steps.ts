@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import type { DataTable } from 'playwright-bdd'
 import AxeBuilder from '@axe-core/playwright'
 import { expect } from '@playwright/test'
 import { Dado, Entao, Quando } from '../fixtures/contexto.js'
@@ -24,7 +26,7 @@ Entao('o título da página é {string}', async ({ page }, titulo: string) => {
 })
 
 Entao('a página mostra {string}', async ({ page }, texto: string) => {
-  await expect(page.locator('main')).toContainText(texto)
+  await expect(page.locator('#conteudo')).toContainText(texto)
 })
 
 Entao('o menu está {word}', async ({ page }, estado: string) => {
@@ -89,4 +91,40 @@ Entao('o link {string} aponta para um PDF existente', async ({ page }, nome: str
   const href = await page.getByRole('link', { name: nome }).getAttribute('href')
   expect(href).toMatch(/\.pdf$/)
   expect((await page.request.get(new URL(href!, page.url()).href)).status()).toBe(200)
+})
+
+// ---------- Swagger ----------
+
+const URL_DO_CONTRATO = 'https://raw.githubusercontent.com/AnaPLysyk/qa-api-node-playwright/main/docs/openapi.json'
+
+Dado('que o contrato da API está publicado com o conteúdo de teste', async ({ page }) => {
+  const corpo = readFileSync(new URL('../fixtures/openapi-api.json', import.meta.url), 'utf8')
+  await page.route(URL_DO_CONTRATO, (rota) => rota.fulfill({ status: 200, contentType: 'application/json', body: corpo }))
+})
+
+Dado('que o contrato da API está indisponível', async ({ page }) => {
+  await page.route(URL_DO_CONTRATO, (rota) => rota.abort('failed'))
+})
+
+Entao('o Swagger mostra as operações:', async ({ page }, tabela: DataTable) => {
+  const blocos = page.locator('.opblock')
+  await expect(blocos).toHaveCount(tabela.raw().length)
+  for (const [metodo, caminho] of tabela.raw()) {
+    // Texto do caminho inteiro, não só um pedaço: "/agendamentos" também aparece dentro de ".../cancelamento".
+    const exato = new RegExp(`^\\s*${caminho.replace(/[{}/]/g, '\\$&')}\\s*$`)
+    await expect(page.locator(`.opblock-${metodo.toLowerCase()}`).filter({ has: page.locator('.opblock-summary-path', { hasText: exato }) })).toHaveCount(1)
+  }
+})
+
+Entao('o Swagger não oferece o botão {string}', async ({ page }, botao: string) => {
+  await page.locator('.opblock-summary').first().click()
+  await expect(page.getByRole('button', { name: botao })).toHaveCount(0)
+})
+
+Entao('o Swagger mostra pelo menos {int} operações', async ({ page }, minimo: number) => {
+  await expect.poll(() => page.locator('.opblock').count()).toBeGreaterThanOrEqual(minimo)
+})
+
+Entao('aparece o alerta {string}', async ({ page }, texto: string) => {
+  await expect(page.getByRole('alert').filter({ hasText: texto })).toBeVisible()
 })

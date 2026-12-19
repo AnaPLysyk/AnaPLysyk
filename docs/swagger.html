@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<title>Documentação da API — Swagger · Ana Paula Lysyk, QA Engineer</title>
+<meta name="description" content="Contrato OpenAPI da API de agendamentos em Swagger UI: endpoints, parâmetros, schemas, exemplos, respostas e erros.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="design-system/componentes.css">
+<link rel="stylesheet" href="css/paginas.css">
+<link rel="stylesheet" href="swagger/vendor/swagger-ui.css">
+<link rel="stylesheet" href="css/swagger.css">
+</head>
+<body data-pagina="documentacao">
+<main id="conteudo" tabindex="-1">
+<section class="bloco" aria-labelledby="t-sw">
+  <h1 id="t-sw">Documentação da API — Swagger</h1>
+  <p class="lead">Contrato OpenAPI da API de agendamentos (fictícia, dados em memória). A página <strong>só lê</strong> o contrato: ela não envia requisições.</p>
+  <p class="aviso-info" role="note"><strong>Testes reais:</strong> não existe API hospedada publicamente. Para enviar requisições de verdade, rode a API na sua máquina e use o Swagger UI que ela mesma serve:</p>
+  <pre class="comando" tabindex="0"><code>git clone https://github.com/AnaPLysyk/qa-api-node-playwright
+cd qa-api-node-playwright
+npm ci
+npm start
+# abra http://127.0.0.1:3000/docs e use "Try it out"</code></pre>
+  <p>Regras de negócio, riscos e técnicas de teste: <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/estrategia-de-qualidade.md">estratégia de qualidade</a>. Contrato bruto: <a id="link-contrato" href="https://raw.githubusercontent.com/AnaPLysyk/qa-api-node-playwright/main/docs/openapi.json">openapi.json</a>.</p>
+</section>
+<section class="bloco" aria-label="Swagger UI">
+  <div id="swagger-ui" class="swagger-painel"><p role="status">Carregando o contrato…</p></div>
+</section>
+<noscript><p class="aviso">O Swagger UI precisa de JavaScript. Contrato: <a href="https://raw.githubusercontent.com/AnaPLysyk/qa-api-node-playwright/main/docs/openapi.json">openapi.json</a>.</p></noscript>
+</main>
+<script src="swagger/vendor/swagger-ui-bundle.js"></script>
+<script type="module" src="js/documentacao/swagger.js"></script>
+</body>
+</html>

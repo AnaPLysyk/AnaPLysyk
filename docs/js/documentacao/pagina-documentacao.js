@@ -3,6 +3,7 @@ import { cartaoDeDocumento } from "../pdf/acoes-de-documento.js";
 
 export function montarDocumentacao(perfil, raiz) {
   const docs = [
+    ["Documentação da API — Swagger", "Swagger UI do contrato OpenAPI: endpoints, parâmetros, schemas, exemplos, respostas e erros. Como testar de verdade, localmente.", "swagger.html"],
     ["Design System", "Tokens, componentes, variantes, estados e regras de acessibilidade.", "design-system.html"],
     ["Contrato OpenAPI da API", "Contrato que a API publica e que o CI confere contra a implementação.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json"],
     ["Estratégia de qualidade da API", "Técnicas de teste, riscos e rastreabilidade.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/estrategia-de-qualidade.md"],
