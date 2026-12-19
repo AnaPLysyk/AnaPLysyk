@@ -465,3 +465,4 @@ h1 span{display:block}
 
 /* Resumo rápido visível já na primeira tela (desktop) */
 @media (min-width:1101px){.heroi{min-height:calc(100svh - 11rem)}}
+.resumo-rh .o-que-e{margin:0;max-width:46rem;color:var(--suave);font:400 1rem/1.5 var(--corpo)}

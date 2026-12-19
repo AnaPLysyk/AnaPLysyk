@@ -201,7 +201,7 @@
       return "<li" + (r.camadas.indexOf(c) >= 0 ? " class=\"on\"" : "") + ">" + c + "</li>";
     }).join("");
     $(".resposta", sec).innerHTML = "<div class=\"laudo\">" +
-      "<div class=\"laudo-topo\"><h3>Laudo</h3><span class=\"selo " + (acertou ? "certo" : "outro") + "\">" +
+      "<div class=\"laudo-topo\"><h3>Resultado</h3><span class=\"selo " + (acertou ? "certo" : "outro") + "\">" +
       (acertou ? "Você encontrou" : "O defeito estava em outra evidência") + "</span><span class=\"rf\">" + r.rf + "</span></div>" +
       "<div class=\"vs\"><div class=\"esp\"><b>Esperado</b>" + r.esperado + "</div><div class=\"obs\"><b>Observado</b>" + r.observado + "</div></div>" +
       "<div class=\"bloco\"><h4>Hipótese a confirmar</h4><p>" + r.causa + "</p></div>" +
