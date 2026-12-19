@@ -57,11 +57,19 @@
     <p class="rotulo">QA Engineer · Automação de Testes · Quality Engineering</p>
     <h1 id="titulo-nome"><span class="nome-1">Ana Paula</span> <span class="nome-2">Lysyk</span></h1>
     <p class="apresentacao">Sou analista de testes. Automatizo em Playwright e TypeScript, valido APIs e confiro dados no PostgreSQL. Procuro vaga de <strong>QA Pleno / QA Automation</strong>, inclusive remota.</p>
-    <div class="acoes">
-      <a class="botao" href="#missao-1" id="iniciar">Começar as missões</a>
-      <a class="botao-fantasma" href="#perfil">Ir direto ao perfil técnico</a>
-    </div>
-    <p class="nota-heroi"><span>4 missões</span><span>cerca de 2 minutos</span><span>o progresso fica só no seu navegador</span></p>
+    <nav class="caminhos" aria-label="Escolha como quer conhecer meu trabalho">
+      <a class="caminho" href="#conheca" id="caminho-rh">
+        <small>RH e recrutadores</small>
+        <b>Conheça meu trabalho</b>
+        <span>Quem sou, competências, projetos e contato, em uma tela.</span>
+      </a>
+      <a class="caminho principal" href="#missao-1" id="iniciar">
+        <small>Profissionais de tecnologia</small>
+        <b>Explore os desafios técnicos</b>
+        <span>Missões, API Node.js, testes Playwright e evidências reais.</span>
+      </a>
+    </nav>
+    <p class="nota-heroi"><span>4 missões e uma API pública</span><span>cerca de 2 minutos</span><span>o progresso fica só no seu navegador</span></p>
     <noscript><p class="aviso">As missões precisam de JavaScript. Sem ele, o perfil completo está no <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README</a>.</p></noscript>
   </div>
 
@@ -82,17 +90,22 @@
   <a class="rolar" href="#missao-1" aria-label="Rolar para a missão 01"><span></span></a>
 </section>
 
-<!-- ============ RESUMO PARA RECRUTAMENTO ============ -->
-<section class="resumo-rh" aria-labelledby="t-rh">
-  <h2 id="t-rh">Resumo rápido</h2>
-  <p class="o-que-e">QA é achar erros no software antes que cheguem ao cliente. Nas missões abaixo eu mostro como, em cerca de 2 minutos.</p>
+<!-- ============ CONHEÇA MEU TRABALHO (RH e recrutadores) ============ -->
+<section class="resumo-rh" id="conheca" aria-labelledby="t-rh" tabindex="-1">
+  <h2 id="t-rh">Conheça meu trabalho</h2>
+  <p class="o-que-e">Para RH e recrutadores: o essencial sobre mim, sem precisar jogar as missões. QA é evitar que erros cheguem ao cliente, e não só achá-los depois.</p>
   <dl>
-    <div><dt>Procuro</dt><dd>QA Pleno / QA Automation, inclusive remoto</dd></div>
-    <div><dt>Faço</dt><dd>Testo sistemas de forma automática: telas, integrações entre sistemas e dados (Playwright, TypeScript, API e PostgreSQL)</dd></div>
-    <div><dt>Conversar</dt><dd><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a></dd></div>
-    <div><dt>Código público</dt><dd><a href="https://github.com/AnaPLysyk">GitHub</a></dd></div>
+    <div><dt>Quem sou</dt><dd>Analista de testes (QA Engineer). Faço testes funcionais, regressivos, de API e de automação, e investigo o que acontece além da tela: da interface às APIs e ao banco de dados. Procuro vaga de <strong>QA Pleno / QA Automation</strong>, inclusive remota.</dd></div>
+    <div><dt>Competências</dt><dd>Playwright e TypeScript · testes de API e contrato OpenAPI · SQL e PostgreSQL · GitHub Actions e Docker · Jira e Qase</dd></div>
+    <div><dt>Projetos autorais</dt><dd><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a> e <a href="https://prumog3.onrender.com">Prumo G3</a> (em produção), QA Orchestrator e uma <a href="https://github.com/AnaPLysyk/qa-api-node-playwright">API pública com testes automatizados</a></dd></div>
+    <div><dt>Como atuo em qualidade</dt><dd>Prevenção e análise de riscos desde o requisito, automação na camada certa, investigação de falhas até a causa e testes confiáveis. Falha intermitente é defeito: não escondo com retry.</dd></div>
+    <div><dt>Contato</dt><dd><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a> · <a href="https://github.com/AnaPLysyk">GitHub</a></dd></div>
   </dl>
-  <a class="botao-fantasma" href="#missao-4">Ver minha trajetória</a>
+  <p class="acoes">
+    <a class="botao-fantasma" href="#missao-2">Ver meus projetos</a>
+    <a class="botao-fantasma" href="#missao-4">Ver minha trajetória</a>
+    <a class="botao-fantasma" href="#missao-1">Explorar os desafios técnicos</a>
+  </p>
 </section>
 
 <!-- ============ MISSÃO 01 ============ -->
@@ -202,9 +215,9 @@
 <!-- ============ EXTRA: API ============ -->
 <section class="missao extra-api" id="api" data-num="API" aria-labelledby="t-api">
   <div class="cabeca">
-    <p class="rotulo">Extra · código público</p>
+    <p class="rotulo">Código público · API Node.js e testes Playwright</p>
     <h2 id="t-api">Por trás dos testes: <em>explore minha API</em></h2>
-    <p class="lead">Uma API Node.js pública e os testes Playwright + Gherkin que a validam.</p>
+    <p class="lead">Uma API Node.js pública e os testes Playwright + Gherkin que a validam. O resultado abaixo vem da última execução real do GitHub Actions.</p>
   </div>
 
   <div class="api-grade">
@@ -212,28 +225,48 @@
       <h3>O que a API faz</h3>
       <p>API REST <strong>fictícia</strong> de agendamentos (Node.js, TypeScript, Fastify), com dados em memória e sem login. Regra central: o mesmo profissional não pode ter dois agendamentos confirmados no mesmo horário.</p>
       <ul class="api-endpoints" aria-label="Endpoints">
-        <li><code><b>POST</b> /api/v1/agendamentos</code><span>cria · 201, 400, 409, 422</span></li>
+        <li><code><b>POST</b> /api/v1/agendamentos</code><span>cria · 201, 400, 409, 415, 422</span></li>
         <li><code><b>GET</b> /api/v1/agendamentos/{id}</code><span>consulta · 200, 400, 404</span></li>
         <li><code><b>POST</b> /api/v1/agendamentos/{id}/cancelamento</code><span>cancela · 200, 400, 404, 409</span></li>
         <li><code><b>GET</b> /api/v1/saude</code><span>API no ar · 200</span></li>
       </ul>
     </div>
-    <div class="api-bloco">
-      <h3>Fluxo de uma execução</h3>
-      <ol class="api-fluxo">
-        <li><b>Feature</b> o cenário em português</li>
-        <li><b>Steps</b> uma função por frase</li>
-        <li><b>Cliente da API</b> monta a requisição</li>
-        <li><b>API</b> rota, controller, service, repository</li>
-        <li><b>Resposta</b> status e corpo</li>
-        <li><b>Asserção</b> o <code>expect</code> do teste</li>
-        <li><b>Evidência</b> anexo no relatório HTML</li>
-      </ol>
+    <div class="api-bloco" id="ci-bloco">
+      <h3>Última execução no GitHub Actions</h3>
+      <p class="ci-estado" id="ci-estado" role="status">Carregando o resultado…</p>
+      <dl class="ci-dados" id="ci-dados" hidden>
+        <div><dt>Resultado</dt><dd id="ci-resultado"></dd></div>
+        <div><dt>Testes</dt><dd id="ci-totais"></dd></div>
+        <div><dt>Commit</dt><dd id="ci-commit"></dd></div>
+        <div><dt>Data</dt><dd id="ci-data"></dd></div>
+      </dl>
+      <ul class="ci-cenarios" id="ci-cenarios" aria-label="Cenários da última execução"></ul>
+      <p class="ci-link"><a id="ci-link" href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml">Ver no GitHub Actions</a></p>
+      <noscript><p class="api-nota">Sem JavaScript o resultado não carrega aqui; ele está no link acima.</p></noscript>
+    </div>
+  </div>
+
+  <div class="api-trilha" id="trilha-teste">
+    <h3>Do requisito à evidência</h3>
+    <p class="api-aviso">Exemplo real do repositório público: o cenário <strong>CT-002</strong>. Os trechos de código são do repositório; a requisição, a resposta e a evidência vêm da última execução do CI.</p>
+    <div class="api-passos" role="tablist" aria-label="Etapas do teste CT-002" id="api-passos">
+      <button type="button" role="tab" id="passo-1" aria-controls="passo-painel" aria-selected="true" data-passo="requisito"><i aria-hidden="true">1</i>Requisito</button>
+      <button type="button" role="tab" id="passo-2" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="feature"><i aria-hidden="true">2</i>Feature</button>
+      <button type="button" role="tab" id="passo-3" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="steps"><i aria-hidden="true">3</i>Steps</button>
+      <button type="button" role="tab" id="passo-4" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="requisicao"><i aria-hidden="true">4</i>Requisição HTTP</button>
+      <button type="button" role="tab" id="passo-5" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="resposta"><i aria-hidden="true">5</i>Resposta</button>
+      <button type="button" role="tab" id="passo-6" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="asserção"><i aria-hidden="true">6</i>Asserção</button>
+      <button type="button" role="tab" id="passo-7" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="evidencia"><i aria-hidden="true">7</i>Evidência</button>
+    </div>
+    <div class="api-passo-painel" id="passo-painel" role="tabpanel" aria-labelledby="passo-1" tabindex="0">
+      <p class="api-legenda" id="passo-legenda"></p>
+      <pre class="api-saida" id="passo-codigo" tabindex="0" aria-label="Trecho de código ou resposta da etapa"></pre>
+      <p class="api-fonte" id="passo-fonte"></p>
     </div>
   </div>
 
   <div class="api-simulador">
-    <h3>Os três cenários automatizados</h3>
+    <h3>Simule os cenários no navegador</h3>
     <p class="api-aviso"><strong>Simulação no navegador.</strong> Os botões abaixo não chamam a API real: as mesmas regras foram reescritas em JavaScript nesta página para você ver cada passo. Os testes de verdade rodam no GitHub Actions.</p>
     <div class="api-botoes" role="group" aria-label="Escolha um cenário para simular">
       <button type="button" class="botao-fantasma" data-cenario="CT-001" aria-pressed="false">CT-001 · Criar agendamento</button>
@@ -245,16 +278,16 @@
 
   <p class="links">
     <a href="https://github.com/AnaPLysyk/qa-api-node-playwright">Código no GitHub</a>
-    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml">Resultados reais do GitHub Actions</a>
+    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml">Execuções do GitHub Actions</a>
     <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/APRENDENDO-API-E-TESTES.md">Guia de aprendizado</a>
     <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json">Contrato OpenAPI</a>
   </p>
-  <p class="api-nota">O relatório HTML é artefato de cada execução no Actions (exige login no GitHub). O Swagger abre localmente em <code>/docs</code>.</p>
+  <p class="api-nota">O relatório HTML completo é artefato de cada execução no Actions (exige login no GitHub). O Swagger abre localmente em <code>/docs</code>. O teste de concorrência (CT-008) vale para esta API em memória; ele não prova segurança com várias instâncias nem com banco real.</p>
   <p class="proxima"><a href="#perfil">Ver conquistas e contatos <span aria-hidden="true">→</span></a></p>
 </section>
 
 <!-- ============ PERFIL ============ -->
-<section class="perfil" id="perfil" aria-labelledby="t5" tabindex="-1">
+<section class="perfil" id="perfil" aria-label="Perfil técnico e contatos" tabindex="-1">
   <div class="perfil-corpo">
     <p class="rotulo">Perfil técnico</p>
     <h2 id="t5">Ana Paula Lysyk</h2>
@@ -277,10 +310,11 @@
 <div class="aviso-missao" id="aviso-missao" role="status" aria-live="polite" hidden></div>
 <footer class="rodape">
   <p><span>© Ana Paula Lysyk</span><span>Exemplos fictícios</span></p>
-  <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a><a href="https://github.com/AnaPLysyk">GitHub</a><a href="https://prumog3.onrender.com">Prumo G3</a><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a></p>
+  <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a><a href="https://github.com/AnaPLysyk">GitHub</a><a href="https://prumog3.onrender.com">Prumo G3</a><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright">API de testes</a></p>
 </footer>
 <script src="ceu.js"></script>
 <script src="jogo.js"></script>
 <script src="api-simulada.js"></script>
+<script src="api-evidencias.js"></script>
 </body>
 </html>

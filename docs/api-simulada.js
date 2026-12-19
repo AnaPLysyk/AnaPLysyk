@@ -104,6 +104,11 @@
           var r = chamar(l, "GET /agendamentos/" + estado.primeiro.id, null, estado.api.consultar(estado.primeiro.id));
           return confere(l, r.corpo.status === "cancelado", "a consulta mostra status cancelado");
         }],
+        ["E", "o horário do profissional volta a ficar disponível", function (l) {
+          var nova = { cliente: "Ana Lima", profissional: estado.pedido.profissional, inicio: estado.pedido.inicio };
+          var r = chamar(l, "POST /agendamentos", nova, estado.api.criar(nova));
+          return confere(l, r.status === 201, "o mesmo horário aceita uma nova reserva");
+        }],
         ["Quando", "o cliente solicita o cancelamento novamente", function (l) { cancelarPrimeiro(l); return true; }],
         ["Então", 'a API responde com status 409 e o código "AGENDAMENTO_JA_CANCELADO"', status(409, "AGENDAMENTO_JA_CANCELADO")]
       ]

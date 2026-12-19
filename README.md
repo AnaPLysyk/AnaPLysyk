@@ -36,6 +36,8 @@ Plataforma multiusuário para criar e publicar sites, em produção em [prumog3.
 
 Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa só o que cada projeto declarou ([apresentação](projetos/qa-orchestrator.md)), e mantenho o **Prumo QA Lab**, um sistema fictício com defeitos conhecidos usado para medir, com evidência, o que o Prumo QA acerta e onde falha.
 
+O único código público é uma **API Node.js de demonstração** (Fastify + TypeScript) com testes Playwright + Gherkin e contrato OpenAPI: [código](https://github.com/AnaPLysyk/qa-api-node-playwright) · [resultado real do GitHub Actions](https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml) · [como ela é testada, no portfólio](https://anaplysyk.github.io/AnaPLysyk/#api).
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-qualidade-escuro.svg"><img src="assets/secao-qualidade-claro.svg" alt="Abordagem" width="100%"></picture>
 
 
