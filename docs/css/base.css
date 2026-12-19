@@ -1,19 +1,9 @@
+/* As variáveis (:root) vêm de design-system/tokens.css; os botões, de design-system/componentes.css. */
 /* Portfólio da Ana: HTML, CSS e JavaScript puros. Fontes hospedadas aqui (licença OFL), sem requisições externas. */
 @font-face{font-family:"Inter";src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 
-:root{
-  --fundo:#05070d;--grafite:#0c111b;--grafite-2:#131a28;--vidro:rgba(16,23,38,.62);
-  --linha:rgba(140,175,255,.16);--linha-forte:rgba(140,175,255,.34);
-  --texto:#e9eefb;--suave:#9fb1cf;--mudo:#8396b6;
-  --azul:#4d9bff;--azul-2:#8cc4ff;--rosa:#ff3f9e;--rosa-2:#ff7ab9;--violeta:#8a4dff;
-  --titulo:"Inter","Segoe UI",system-ui,sans-serif;
-  --corpo:"Inter","Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
-  --vermelho:#ff526c;--raio:12px;--raio-btn:8px;--lado:clamp(1.25rem,5vw,5rem);
-  --px:0;--py:0;
-}
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:5.5rem;color-scheme:dark}
 body{margin:0;background:var(--fundo);color:var(--texto);font:400 1.0625rem/1.65 var(--corpo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -55,10 +45,6 @@ code,pre{font-family:var(--mono)}
 .trilha a[data-feito] i::before{content:"✓";font:700 .85rem var(--corpo)}
 .contador{font:500 .8rem var(--mono);color:var(--mudo);white-space:nowrap}
 .contador b{color:var(--texto);font-weight:500}
-.botao-fantasma{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border-radius:var(--raio-btn);background:rgba(5,7,13,.55);color:var(--texto);text-decoration:none;font-weight:600;font-size:.95rem;box-shadow:inset 0 0 0 1px var(--linha-forte);transition:box-shadow .25s,background .25s,color .25s}
-.botao-fantasma:hover{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--azul-2);color:#fff}
-.botao{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border-radius:var(--raio-btn);border:0;color:#04101f;text-decoration:none;font-weight:600;font-size:.95rem;background:var(--azul);transition:background .25s}
-.botao:hover{color:#04101f;background:var(--azul-2)}
 
 /* ---------- Tipografia comum ---------- */
 .rotulo{font:600 .85rem var(--corpo);letter-spacing:.01em;color:var(--azul-2);margin:0 0 1rem}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<title>Design System · Ana Paula Lysyk, QA Engineer</title>
+<meta name="description" content="Tokens e componentes usados no portfólio, com variantes e estados.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="design-system/componentes.css">
+<link rel="stylesheet" href="css/paginas.css">
+<style>
+  .amostra{display:flex;flex-wrap:wrap;gap:var(--espaco-3);align-items:center}
+  .cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:var(--espaco-3)}
+  .cor{border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;font:var(--texto-pequeno) var(--mono)}
+  .cor i{display:block;height:3rem}.cor span{display:block;padding:var(--espaco-2)}
+  .espaco{display:flex;align-items:center;gap:var(--espaco-3);font:var(--texto-pequeno) var(--mono)}
+  .espaco i{display:block;height:.75rem;background:var(--azul);border-radius:2px}
+  .icone{width:1.6rem;height:1.6rem;vertical-align:middle}
+  .tabela-wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:var(--espaco-2) var(--espaco-3);border-bottom:1px solid var(--linha)}
+</style>
+</head>
+<body data-pagina="design-system" data-pronto="true">
+<header class="topo topo-site">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <a class="marca" href="index.html"><img class="marca-esfera" src="img/mascote-64.png" alt="" width="29" height="29"><span>Ana Lysyk</span></a>
+  <a class="botao-fantasma" href="documentacao.html">Documentação</a>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="bloco" aria-labelledby="t-ds">
+  <h1 id="t-ds">Design System</h1>
+  <p class="lead">Tokens e componentes do portfólio, com variantes e estados. Código em <code>design-system/</code>.</p>
+  <ul class="etiquetas"><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#espacamento">Espaçamento</a></li><li><a href="#breakpoints">Breakpoints</a></li><li><a href="#icones">Ícones</a></li><li><a href="#botoes">Botões</a></li><li><a href="#cartoes">Cartões</a></li><li><a href="#navegacao">Navegação</a></li><li><a href="#formularios">Formulários</a></li><li><a href="#estados">Estados</a></li><li><a href="#animacoes">Animações</a></li><li><a href="#acessibilidade">Acessibilidade</a></li></ul>
+</section>
+
+<section class="bloco" id="cores" aria-labelledby="t-cores"><h2 id="t-cores">Cores</h2>
+  <div class="cores">
+    <div class="cor"><i style="background:var(--fundo)"></i><span>--fundo<br>#05070d</span></div>
+    <div class="cor"><i style="background:var(--grafite)"></i><span>--grafite<br>#0c111b</span></div>
+    <div class="cor"><i style="background:var(--azul)"></i><span>--azul<br>#4d9bff</span></div>
+    <div class="cor"><i style="background:var(--azul-2)"></i><span>--azul-2<br>#8cc4ff</span></div>
+    <div class="cor"><i style="background:var(--violeta)"></i><span>--violeta<br>#8a4dff</span></div>
+    <div class="cor"><i style="background:var(--rosa)"></i><span>--rosa<br>#ff3f9e</span></div>
+    <div class="cor"><i style="background:var(--vermelho)"></i><span>--vermelho<br>#ff526c</span></div>
+    <div class="cor"><i style="background:var(--sucesso)"></i><span>--sucesso<br>#4ade80</span></div>
+    <div class="cor"><i style="background:var(--texto)"></i><span>--texto<br>#e9eefb</span></div>
+    <div class="cor"><i style="background:var(--suave)"></i><span>--suave<br>#9fb1cf</span></div>
+  </div></section>
+
+<section class="bloco" id="tipografia" aria-labelledby="t-tipo"><h2 id="t-tipo">Tipografia</h2>
+  <p style="font:var(--texto-h1) var(--titulo);margin:0">Título 1 · Inter</p>
+  <p style="font:var(--texto-h2) var(--titulo);margin:0">Título 2 · Inter</p>
+  <p>Texto base, Inter, 17 px, entrelinha 1,65.</p>
+  <p><code>Código em JetBrains Mono: npm test</code></p></section>
+
+<section class="bloco" id="espacamento" aria-labelledby="t-esp"><h2 id="t-esp">Espaçamento</h2>
+  <div class="espaco"><i style="width:var(--espaco-1)"></i>--espaco-1 · 4 px</div>
+  <div class="espaco"><i style="width:var(--espaco-2)"></i>--espaco-2 · 8 px</div>
+  <div class="espaco"><i style="width:var(--espaco-3)"></i>--espaco-3 · 12 px</div>
+  <div class="espaco"><i style="width:var(--espaco-4)"></i>--espaco-4 · 16 px</div>
+  <div class="espaco"><i style="width:var(--espaco-5)"></i>--espaco-5 · 24 px</div>
+  <div class="espaco"><i style="width:var(--espaco-6)"></i>--espaco-6 · 32 px</div>
+  <div class="espaco"><i style="width:var(--espaco-7)"></i>--espaco-7 · 48 px</div>
+  <div class="espaco"><i style="width:var(--espaco-8)"></i>--espaco-8 · 64 px</div></section>
+
+<section class="bloco" id="breakpoints" aria-labelledby="t-bp"><h2 id="t-bp">Breakpoints</h2>
+  <div class="tabela-wrap"><table><caption class="sr-only" style="position:absolute;left:-999px">Breakpoints do site</caption>
+  <thead><tr><th scope="col">Faixa</th><th scope="col">Largura</th><th scope="col">Uso</th></tr></thead>
+  <tbody><tr><th scope="row">Celular</th><td>até 719 px</td><td>Uma coluna, menu em painel</td></tr>
+  <tr><th scope="row">Tablet</th><td>720 a 1099 px</td><td>Grade flexível, menu em painel</td></tr>
+  <tr><th scope="row">Notebook</th><td>1100 px ou mais</td><td>Menu horizontal</td></tr>
+  <tr><th scope="row">Tela larga</th><td>1440 px ou mais</td><td>Conteúdo limitado a 70 rem</td></tr></tbody></table></div></section>
+
+<section class="bloco" id="icones" aria-labelledby="t-ic"><h2 id="t-ic">Ícones</h2>
+  <p>Sprite em <code>design-system/icones.svg</code>. Herdam a cor do texto. Decorativos levam <code>aria-hidden</code>.</p>
+  <div class="amostra">
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-menu"/></svg>
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-fechar"/></svg>
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-email"/></svg>
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-externo"/></svg>
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-ok"/></svg>
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-alerta"/></svg>
+    <svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-documento"/></svg>
+  </div></section>
+
+<section class="bloco" id="botoes" aria-labelledby="t-bt"><h2 id="t-bt">Botões</h2>
+  <div class="amostra">
+    <button class="botao" type="button">Primário</button>
+    <button class="botao-fantasma" type="button">Secundário</button>
+    <button class="botao" type="button" disabled>Desabilitado</button>
+    <a class="botao" href="contato.html">Link como botão</a>
+  </div></section>
+
+<section class="bloco" id="cartoes" aria-labelledby="t-ct"><h2 id="t-ct">Cartões, selos e etiquetas</h2>
+  <div class="grade">
+    <article class="cartao"><p class="selo selo-dev">Em desenvolvimento</p><h3>Cartão de projeto</h3><p>Selo, título, resumo e etiquetas.</p><ul class="etiquetas"><li>TypeScript</li><li>Playwright</li></ul></article>
+    <article class="cartao"><p class="selo">Projeto demonstrativo</p><h3>Cartão simples</h3><p>Variante sem etiquetas.</p></article>
+  </div></section>
+
+<section class="bloco" id="navegacao" aria-labelledby="t-nv"><h2 id="t-nv">Navegação</h2>
+  <p>O menu do topo é montado por <code>js/componentes/cabecalho.js</code>. Até 1100 px vira painel: botão com <code>aria-expanded</code>, fecha com Esc e ao tocar em um link; o item atual usa <code>aria-current="page"</code>. Veja em qualquer outra página do site.</p></section>
+
+<section class="bloco" id="formularios" aria-labelledby="t-fm"><h2 id="t-fm">Formulários</h2>
+  <form novalidate id="form-exemplo" style="max-width:28rem">
+    <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" aria-describedby="f-nome-dica"><span class="dica" id="f-nome-dica">Como você quer ser chamada.</span></div>
+    <div class="campo"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" aria-invalid="true" aria-describedby="f-mail-erro"><span class="mensagem-erro" id="f-mail-erro" role="alert">Informe um e-mail válido.</span></div>
+    <button class="botao" type="button">Enviar (exemplo, não envia nada)</button>
+  </form></section>
+
+<section class="bloco" id="estados" aria-labelledby="t-st"><h2 id="t-st">Estados de carregamento e erro</h2>
+  <div class="amostra"><span class="carregando" role="status" aria-label="Carregando"></span><div class="esqueleto" style="width:12rem"></div></div>
+  <p class="aviso-erro" role="alert" style="margin-top:var(--espaco-4)"><svg class="icone" aria-hidden="true"><use href="design-system/icones.svg#icone-alerta"/></svg> Não foi possível carregar. Tente recarregar.</p></section>
+
+<section class="bloco" id="animacoes" aria-labelledby="t-an"><h2 id="t-an">Animações</h2>
+  <p>As animações são discretas (giro e brilho de carregamento). Com <code>prefers-reduced-motion: reduce</code>, ficam paradas e as durações dos tokens viram 0.</p></section>
+
+<section class="bloco" id="acessibilidade" aria-labelledby="t-ac"><h2 id="t-ac">Acessibilidade</h2>
+  <ul><li>Foco visível em tudo que é interativo.</li><li>Alvos de toque de 44 px ou mais.</li><li>Campos com rótulo, dica e erro ligados por <code>aria-describedby</code>.</li><li>Estado nunca só por cor.</li><li>Verificação automática com axe (WCAG 2.2 AA), sem substituir avaliação manual.</li></ul></section>
+</main>
+</body>
+</html>

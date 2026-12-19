@@ -88,3 +88,22 @@ Funcionalidade: Páginas profissionais do site
       | laboratorio-qa.html |
       | documentacao.html   |
       | contato.html        |
+
+  @PF-070
+  Esquema do Cenário: O Design System é navegável e acessível em <largura> pixels
+    Dado que a tela é celular com <largura> por 844 pixels
+    Quando a pessoa abre a página "design-system.html" do site
+    Então o título da página é "Design System"
+    E a página mostra "Formulários"
+    E o site não tem rolagem horizontal
+    E o axe não encontra violações no site
+
+    Exemplos:
+      | largura |
+      | 320     |
+      | 1440    |
+
+  @PF-071
+  Cenário: A documentação aponta para o Design System
+    Quando a pessoa abre a página "documentacao.html" do site
+    Então a página mostra "Design System"

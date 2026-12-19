@@ -2,6 +2,7 @@ import { el, link } from "../utils/elemento.js";
 
 export function montarDocumentacao(perfil, raiz) {
   const docs = [
+    ["Design System", "Tokens, componentes, variantes, estados e regras de acessibilidade.", "design-system.html"],
     ["Contrato OpenAPI da API", "Contrato que a API publica e que o CI confere contra a implementação.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json"],
     ["Estratégia de qualidade da API", "Técnicas de teste, riscos e rastreabilidade.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/estrategia-de-qualidade.md"],
     ["Guia de estudo da API", "Do servidor Node ao Playwright, em capítulos.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/APRENDENDO-API-E-TESTES.md"],
