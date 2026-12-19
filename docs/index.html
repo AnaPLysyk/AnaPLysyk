@@ -38,6 +38,9 @@
 
 <header class="topo" id="topo">
   <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><img class="marca-esfera" src="img/mascote-64.png" alt="" width="29" height="29"><span>Ana Lysyk</span></a>
+  <nav class="secoes-topo" aria-label="Seções do portfólio">
+    <a href="#sobre">Sobre</a><a href="#competencias">Competências</a><a href="#projetos">Projetos</a><a href="#missoes">Missões</a><a href="#contato">Contato</a>
+  </nav>
   <nav class="progresso" aria-label="Missões e progresso">
     <ol class="trilha" id="trilha" style="--pct:0">
       <li><a href="#missao-1" data-passo="1"><i aria-hidden="true">01</i><span>Bug</span></a></li>
@@ -91,22 +94,91 @@
 </section>
 
 <!-- ============ CONHEÇA MEU TRABALHO (RH e recrutadores) ============ -->
-<section class="resumo-rh" id="conheca" aria-labelledby="t-rh" tabindex="-1">
-  <h2 id="t-rh">Conheça meu trabalho</h2>
-  <p class="o-que-e">Para RH e recrutadores: o essencial sobre mim, sem precisar jogar as missões. QA é evitar que erros cheguem ao cliente, e não só achá-los depois.</p>
-  <dl>
-    <div><dt>Quem sou</dt><dd>Analista de testes (QA Engineer). Faço testes funcionais, regressivos, de API e de automação, e investigo o que acontece além da tela: da interface às APIs e ao banco de dados. Procuro vaga de <strong>QA Pleno / QA Automation</strong>, inclusive remota.</dd></div>
-    <div><dt>Competências</dt><dd>Playwright e TypeScript · testes de API e contrato OpenAPI · SQL e PostgreSQL · GitHub Actions e Docker · Jira e Qase</dd></div>
-    <div><dt>Projetos autorais</dt><dd><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a> e <a href="https://prumog3.onrender.com">Prumo G3</a> (em produção), QA Orchestrator e uma <a href="https://github.com/AnaPLysyk/qa-api-node-playwright">API pública com testes automatizados</a></dd></div>
-    <div><dt>Como atuo em qualidade</dt><dd>Prevenção e análise de riscos desde o requisito, automação na camada certa, investigação de falhas até a causa e testes confiáveis. Falha intermitente é defeito: não escondo com retry.</dd></div>
-    <div><dt>Contato</dt><dd><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a> · <a href="https://github.com/AnaPLysyk">GitHub</a></dd></div>
-  </dl>
-  <p class="acoes">
-    <a class="botao-fantasma" href="#missao-2">Ver meus projetos</a>
-    <a class="botao-fantasma" href="#missao-4">Ver minha trajetória</a>
-    <a class="botao-fantasma" href="#missao-1">Explorar os desafios técnicos</a>
-  </p>
+<!-- ============ SOBRE ============ -->
+<section class="secao-portfolio" id="conheca" aria-labelledby="t-sobre" tabindex="-1">
+  <div class="cabeca" id="sobre">
+    <p class="rotulo">Sobre mim</p>
+    <h2 id="t-sobre">Qualidade que começa <em>antes do código</em></h2>
+  </div>
+  <div class="sobre-grade">
+    <div class="sobre-texto">
+      <p>Sou analista de testes. Faço testes funcionais, regressivos, de API e de automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.</p>
+      <p>No dia a dia uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase. Também desenvolvo projetos próprios, como o Prumo QA e o Prumo G3, para aplicar o que sei na prática.</p>
+      <p class="acoes">
+        <a class="botao" href="#projetos">Ver projetos</a>
+        <a class="botao-fantasma" href="#contato">Falar comigo</a>
+      </p>
+    </div>
+    <dl class="fatos">
+      <div><dt>Procuro</dt><dd>QA Pleno / QA Automation, inclusive remoto</dd></div>
+      <div><dt>Faço</dt><dd>Automação com Playwright e TypeScript, testes de API, validação de dados no PostgreSQL</dd></div>
+      <div><dt>Registro em</dt><dd>Jira e Qase, com identificador de cenário e reprodução mínima</dd></div>
+      <div><dt>Método</dt><dd>Teste na camada certa, tudo rastreável e falha intermitente tratada como defeito</dd></div>
+    </dl>
+  </div>
 </section>
+
+<!-- ============ COMPETÊNCIAS ============ -->
+<section class="secao-portfolio" id="competencias" aria-labelledby="t-comp" tabindex="-1">
+  <div class="cabeca">
+    <p class="rotulo">Competências</p>
+    <h2 id="t-comp">O que eu <em>uso e entrego</em></h2>
+  </div>
+  <ul class="grade-cartoes">
+    <li class="cartao-pf"><h3>Automação E2E e de interface</h3><p>Playwright, TypeScript, Page Object Model e cenários em Gherkin (BDD).</p></li>
+    <li class="cartao-pf"><h3>Testes de API e contratos</h3><p>Playwright API e validação de contrato OpenAPI/Swagger.</p></li>
+    <li class="cartao-pf"><h3>Dados</h3><p>PostgreSQL, SQL, migrations versionadas e isolamento de dados de teste.</p></li>
+    <li class="cartao-pf"><h3>Funcionais, regressivos e E2E</h3><p>Planejamento por requisito, suítes por tipo e módulo e regressão antes de cada entrega.</p></li>
+    <li class="cartao-pf"><h3>CI/CD</h3><p>Git, GitHub Actions, Docker e SonarCloud.</p></li>
+    <li class="cartao-pf"><h3>Rastreabilidade e defeitos</h3><p>Jira e Qase, identificadores de cenário, reprodução mínima e análise de causa-raiz.</p></li>
+  </ul>
+</section>
+
+<!-- ============ PROJETOS ============ -->
+<section class="secao-portfolio" id="projetos" aria-labelledby="t-proj" tabindex="-1">
+  <div class="cabeca">
+    <p class="rotulo">Projetos</p>
+    <h2 id="t-proj">Projetos <em>autorais</em></h2>
+    <p class="lead">O código dos produtos é privado; cada um tem apresentação pública. O único código aberto é a API de demonstração.</p>
+  </div>
+  <ul class="grade-cartoes projetos-pf">
+    <li class="cartao-pf">
+      <p class="etiqueta em-dev">Em desenvolvimento</p>
+      <h3>Prumo QA</h3>
+      <p>Aplicativo desktop para gestão local de testes: projetos, casos, planos, runs, evidências e agendamentos, com integração a Jira, Qase e GitHub.</p>
+      <p class="tec">Electron · TypeScript · MCP</p>
+      <p class="links-cartao"><a href="https://prumo-qa-docs.onrender.com/">Site</a><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/prumo-qa.md">Apresentação</a><a href="https://github.com/AnaPLysyk/Prumo-QA-Releases">Instaladores</a></p>
+    </li>
+    <li class="cartao-pf">
+      <p class="etiqueta em-dev">Em desenvolvimento</p>
+      <h3>Prumo G3</h3>
+      <p>Plataforma multiusuário para criar e publicar sites, com testes automatizados em Playwright.</p>
+      <p class="tec">React · Fastify · PostgreSQL · Playwright</p>
+      <p class="links-cartao"><a href="https://prumog3.onrender.com">Acessar</a><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/prumo-g3.md">Apresentação</a></p>
+    </li>
+    <li class="cartao-pf">
+      <p class="etiqueta demo">Projeto demonstrativo</p>
+      <h3>API Node.js + Playwright</h3>
+      <p>API de agendamentos com regras de negócio, contrato OpenAPI e testes automatizados em Playwright + Gherkin, rodando no GitHub Actions.</p>
+      <p class="tec">Fastify · TypeScript · Playwright · Gherkin</p>
+      <p class="links-cartao"><a href="#api">Como é testada</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright">Código</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml">GitHub Actions</a></p>
+    </li>
+    <li class="cartao-pf">
+      <p class="etiqueta">Agente de QA</p>
+      <h3>QA Orchestrator</h3>
+      <p>Agente de QA em Docker que executa só o que cada projeto declarou.</p>
+      <p class="tec">Docker</p>
+      <p class="links-cartao"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/qa-orchestrator.md">Apresentação</a></p>
+    </li>
+  </ul>
+  <p class="ver-mais"><a class="botao-fantasma" href="#missao-2">Ver os projetos em detalhe, com telas</a></p>
+</section>
+
+<!-- ============ MISSÕES ============ -->
+<div class="faixa-missoes" id="missoes">
+  <p class="rotulo">Missões · jeito interativo de me conhecer</p>
+  <p class="lead">Quatro desafios curtos, de cerca de dois minutos, mostram como eu penso: investigar um bug, apresentar projetos, trabalhar com método e contar a trajetória.</p>
+</div>
 
 <!-- ============ MISSÃO 01 ============ -->
 <section class="missao" id="missao-1" data-num="01" aria-labelledby="t1">
@@ -288,12 +360,14 @@
 
 <!-- ============ PERFIL ============ -->
 <section class="perfil" id="perfil" aria-label="Perfil técnico e contatos" tabindex="-1">
+  <span id="contato"></span>
   <div class="perfil-corpo">
-    <p class="rotulo">Perfil técnico</p>
+    <p class="rotulo">Contato</p>
     <h2 id="t5">Ana Paula Lysyk</h2>
     <p class="perfil-cargo">QA Engineer · Automação de Testes · Quality Engineering</p>
     <p class="links grande">
       <a class="botao" href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a>
+      <a class="botao-fantasma" href="mailto:lysykana@gmail.com">lysykana@gmail.com</a>
       <a class="botao-fantasma" href="https://github.com/AnaPLysyk/AnaPLysyk#readme">README no GitHub</a>
       <a class="botao-fantasma" href="https://prumog3.onrender.com">Prumo G3</a>
       <a class="botao-fantasma" href="https://prumo-qa-docs.onrender.com/">Prumo QA</a>
