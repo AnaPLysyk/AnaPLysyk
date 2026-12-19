@@ -761,3 +761,18 @@ details.recolhe>summary:focus-visible{outline:3px solid var(--rosa-2);outline-of
   .topo>.botao-fantasma{padding:.45rem .7rem;min-height:44px}
 }
 @media (max-width:360px){.topo>.botao-fantasma{display:none}}
+
+
+/* Retrato profissional e publicações */
+.retrato img{object-position:center top}
+.retrato figcaption{position:relative;z-index:1;padding:.8rem 1rem;color:var(--suave);font-size:.78rem;line-height:1.4;background:rgba(5,7,13,.72)}
+.publicacoes-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.publicacao-card{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0;padding:1.25rem;border:1px solid var(--linha);border-radius:var(--raio);background:var(--vidro)}
+.publicacao-tipo{font:500 .72rem var(--mono);color:var(--azul-2);letter-spacing:.02em}
+.publicacao-card h3{margin:0;font:650 1.1rem var(--titulo);color:var(--texto)}
+.publicacao-card p{margin:0 0 .5rem;color:var(--suave);font-size:.92rem;line-height:1.55}
+.publicacao-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;color:var(--azul-2);font-weight:650;text-decoration:none}
+.publicacao-card a:hover{text-decoration:underline}
+.publicacoes-nota{margin:1rem 0 0;color:var(--mudo);font-size:.82rem;line-height:1.5}
+@media(max-width:900px){.publicacoes-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.publicacoes-grade{grid-template-columns:1fr}.publicacao-card{padding:1rem}.retrato{max-width:17rem}.retrato img{aspect-ratio:4/5;object-fit:cover;object-position:center top}}

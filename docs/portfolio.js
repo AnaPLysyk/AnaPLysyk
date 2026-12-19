@@ -27,9 +27,8 @@
     });
   });
 
-  // Foto: #retrato fica oculto (hidden) até existir a foto. Para ativar: coloque img/ana.webp,
-  // defina o src de #retrato-img como "img/ana.webp" e remova o atributo hidden de #retrato.
-  // (Sem sondagem automática, para não gerar 404 no console.)
+  // O retrato profissional é um recurso local do portfólio (img/arena-tc-depoimento-ana-paula.webp).
+  // A imagem é carregada sob demanda e não depende de serviços externos.
 
   // Detalhes recolhíveis: abertos em telas largas, fechados em telas estreitas (página mais curta no celular).
   var detalhes = document.querySelectorAll("details.recolhe");
