@@ -462,3 +462,6 @@ h1 span{display:block}
   .palco-orbe{width:min(64%,15rem);margin-bottom:-2rem}
   .aviso-missao{left:1rem;right:1rem;width:auto}
 }
+
+/* Resumo rápido visível já na primeira tela (desktop) */
+@media (min-width:1101px){.heroi{min-height:calc(100svh - 11rem)}}
