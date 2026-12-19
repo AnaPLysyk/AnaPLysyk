@@ -19,11 +19,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Validar sintaxe dos scripts
         run: npm run validar
-      - name: Instalar o Chromium do Playwright
-        run: npm exec playwright -- install --with-deps chromium
+      - name: Instalar Chromium e WebKit do Playwright
+        run: npm run instalar-navegadores
       - name: Rodar os testes
         run: npm test
       - name: Guardar evidências (relatório e prints)

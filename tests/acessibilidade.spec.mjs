@@ -16,7 +16,19 @@ for (const tela of TELAS) {
       await page.goto("/index.html");
       await page.waitForLoadState("load");
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(500);
+      // as seções aparecem com fade ao entrar na tela; medir contraste no meio da animação dá falso positivo.
+      // Leva cada bloco visível à tela e espera a opacidade chegar a 1 (blocos em abas fechadas ficam de fora).
+      await page.evaluate(async () => {
+        document.documentElement.style.scrollBehavior = 'auto'; // o site rola com animação; sem isso a próxima rolagem interrompe a anterior
+        for (const e of document.querySelectorAll('.revela')) {
+          if (e.getClientRects().length === 0) continue;
+          e.scrollIntoView({ block: 'center' });
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForFunction(() => [...document.querySelectorAll('.revela')].filter((e) => e.getClientRects().length > 0).every((e) => getComputedStyle(e).opacity === '1'), null, { timeout: 10_000 });
+      await page.waitForTimeout(1000);
       const resultado = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       const resumo = resultado.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} elemento(s), ex.: ${v.nodes[0].target.join(" ")}`);
       expect(resumo).toEqual([]);

@@ -28,7 +28,7 @@ async function rolarAteOFim(page) {
 }
 
 for (const perfil of PERFIS) {
-  test.describe(perfil.nome, () => {
+  test.describe(perfil.nome, { tag: "@webkit" }, () => {
     test.use({ viewport: perfil.viewport, deviceScaleFactor: perfil.deviceScaleFactor, isMobile: perfil.toque, hasTouch: perfil.toque });
 
     test("carrega sem erro de console, sem 404 local e sem rolagem horizontal", async ({ page }, info) => {

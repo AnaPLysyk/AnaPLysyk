@@ -10,8 +10,8 @@ const tipos = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
-  let arquivo = path.join(raiz, decodeURIComponent(url.pathname));
-  if (!arquivo.startsWith(raiz)) { res.writeHead(403).end(); return; }
+  let arquivo = path.resolve(raiz, "." + path.sep + decodeURIComponent(url.pathname));
+  if (arquivo !== raiz && !arquivo.startsWith(raiz + path.sep)) { res.writeHead(403).end(); return; }
   if (url.pathname.endsWith("/")) arquivo = path.join(arquivo, "index.html");
   fs.readFile(arquivo, (erro, dados) => {
     if (erro) { res.writeHead(404).end("não encontrado"); return; }

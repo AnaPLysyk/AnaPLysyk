@@ -158,7 +158,7 @@ async function alturaTop(page) { return alturaTopo(page); }
 
 test.describe("âncoras", () => {
   for (const [w, seletor] of [[375, ".secoes-faixa a"], [1284, ".secoes-topo a"]]) {
-    test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, async ({ page }) => {
+    test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, { tag: "@webkit" }, async ({ page }) => {
       await abrir(page, w);
       const hrefs = await page.locator(seletor).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       expect(hrefs).toEqual(["#sobre", "#experiencia", "#reconhecimento", "#arena-tc", "#publicacoes", "#projetos", "#g3", "#missoes", "#contato"]);
@@ -182,7 +182,7 @@ test.describe("âncoras", () => {
 });
 
 test.describe("interações", () => {
-  test("player: miniatura carrega e 'Assistir aqui' cria iframe youtube-nocookie com title", async ({ page }) => {
+  test("player: miniatura carrega e 'Assistir aqui' cria iframe youtube-nocookie com title", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
     const mini = page.locator(".video-miniatura");
     await mini.scrollIntoViewIfNeeded();
@@ -195,7 +195,7 @@ test.describe("interações", () => {
     expect((await f.getAttribute("title")).length).toBeGreaterThan(5);
   });
 
-  test("teclado (375px): Tab alcança o menu, um <summary> e o botão do vídeo, com foco visível", async ({ page }) => {
+  test("teclado (375px): Tab alcança o menu, um <summary> e o botão do vídeo, com foco visível", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page, 375);
     const achados = { menu: false, summary: false, video: false };
     for (let i = 0; i < 150 && !(achados.menu && achados.summary && achados.video); i++) {
@@ -211,7 +211,7 @@ test.describe("interações", () => {
     expect(achados).toEqual({ menu: true, summary: true, video: true });
   });
 
-  test("jogo: concluir a Missão 1 atualiza contador e trilha", async ({ page }) => {
+  test("jogo: concluir a Missão 1 atualiza contador e trilha", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
     await page.locator("#iniciar").click();
     const n = await page.locator("#casos button").count();
@@ -224,7 +224,7 @@ test.describe("interações", () => {
     await expect(page.locator("#trilha a").first()).toHaveAttribute("aria-label", /concluída/);
   });
 
-  test("jogo: Missão 4 conclui ao tocar 3 competências", async ({ page }) => {
+  test("jogo: Missão 4 conclui ao tocar 3 competências", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
     for (const i of [0, 1, 2]) await page.locator(".comp").nth(i).click();
     await expect(page.locator("#contador")).toHaveText("1/4");
