@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect } from '@playwright/test'
-import { Entao, Quando } from '../fixtures/contexto.js'
+import { Dado, Entao, Quando } from '../fixtures/contexto.js'
 import { PaginaDoSite } from '../paginas/site.js'
 
 Quando('a pessoa abre a página {string} do site', async ({ page }, arquivo: string) => {
@@ -44,4 +44,49 @@ Entao('o site não tem rolagem horizontal', async ({ page }) => {
 Entao('o axe não encontra violações no site', async ({ page }) => {
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' ; ')}`)).toEqual([])
+})
+
+// ---------- PDFs ----------
+
+Dado('que o navegador não oferece compartilhamento de arquivos', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { value: undefined }) })
+})
+
+Quando('aciona {string} do documento {string}', async ({ page, contexto }, acao: string, documento: string) => {
+  const cartao = page.getByRole('article').filter({ has: page.getByRole('heading', { name: documento }) })
+  const download = page.waitForEvent('download')
+  await cartao.getByRole('button', { name: acao }).click()
+  contexto.download = download
+})
+
+Entao('o download de {string} é iniciado', async ({ contexto }, nome: string) => {
+  expect((await contexto.download!).suggestedFilename()).toBe(nome)
+})
+
+Entao('o aviso diz que o download foi iniciado', async ({ page }) => {
+  await expect(page.getByRole('status').filter({ hasText: 'download foi iniciado' })).toBeVisible()
+})
+
+Entao('cada um dos {int} documentos PDF tem as ações Visualizar, Baixar e Compartilhar', async ({ page }, total: number) => {
+  const cartoes = page.getByRole('article').filter({ has: page.getByRole('link', { name: /^Visualizar/ }) })
+  await expect(cartoes).toHaveCount(total)
+  await expect(page.getByRole('link', { name: /^Baixar/ })).toHaveCount(total)
+  await expect(page.getByRole('button', { name: 'Compartilhar' })).toHaveCount(total)
+})
+
+Entao('os {int} arquivos PDF respondem como application\\/pdf', async ({ page }, total: number) => {
+  const hrefs = await page.getByRole('link', { name: /^Visualizar/ }).evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))
+  expect(hrefs).toHaveLength(total)
+  for (const href of hrefs) {
+    const r = await page.request.get(href)
+    expect(r.status(), href).toBe(200)
+    expect(r.headers()['content-type'], href).toContain('application/pdf')
+    expect((await r.body()).subarray(0, 5).toString()).toBe('%PDF-')
+  }
+})
+
+Entao('o link {string} aponta para um PDF existente', async ({ page }, nome: string) => {
+  const href = await page.getByRole('link', { name: nome }).getAttribute('href')
+  expect(href).toMatch(/\.pdf$/)
+  expect((await page.request.get(new URL(href!, page.url()).href)).status()).toBe(200)
 })

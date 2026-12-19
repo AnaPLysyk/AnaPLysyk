@@ -26,6 +26,8 @@ jobs:
       - run: node_modules/.bin/playwright install --with-deps chromium
       - name: Validação estática
         run: npm run validar
+      - name: PDFs atualizados e com texto selecionável
+        run: npm run pdf:verificar
       - name: Tipos
         run: npm run typecheck
       - name: Testes (resumo do CI simulado)

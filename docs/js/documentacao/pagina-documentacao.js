@@ -1,4 +1,5 @@
 import { el, link } from "../utils/elemento.js";
+import { cartaoDeDocumento } from "../pdf/acoes-de-documento.js";
 
 export function montarDocumentacao(perfil, raiz) {
   const docs = [
@@ -11,5 +12,9 @@ export function montarDocumentacao(perfil, raiz) {
   raiz.append(el("section", { class: "bloco", "aria-labelledby": "t-doc" }, [
     el("h1", { id: "t-doc", texto: "Documentação" }),
     el("div", { class: "grade" }, docs.map(([t, d, u]) => el("article", { class: "cartao" }, [el("h2", { class: "titulo-cartao", texto: t }), el("p", { texto: d }), link("Abrir", u)]))),
+  ]),
+  el("section", { class: "bloco", "aria-labelledby": "t-pdf" }, [
+    el("h2", { id: "t-pdf", texto: "Documentos em PDF" }),
+    el("div", { class: "grade" }, perfil.documentos.map(cartaoDeDocumento)),
   ]));
 }

@@ -107,3 +107,22 @@ Funcionalidade: Páginas profissionais do site
   Cenário: A documentação aponta para o Design System
     Quando a pessoa abre a página "documentacao.html" do site
     Então a página mostra "Design System"
+
+  @PF-080
+  Cenário: A documentação oferece os 4 PDFs com visualizar, baixar e compartilhar
+    Quando a pessoa abre a página "documentacao.html" do site
+    Então cada um dos 4 documentos PDF tem as ações Visualizar, Baixar e Compartilhar
+    E os 4 arquivos PDF respondem como application/pdf
+
+  @PF-081
+  Cenário: A visão geral dá acesso direto ao currículo em PDF
+    Quando a pessoa abre a página "index.html" do site
+    Então o link "Currículo (PDF)" aponta para um PDF existente
+
+  @PF-082
+  Cenário: Sem compartilhamento nativo, "Compartilhar" baixa o arquivo
+    Dado que o navegador não oferece compartilhamento de arquivos
+    Quando a pessoa abre a página "documentacao.html" do site
+    E aciona "Compartilhar" do documento "Currículo profissional"
+    Então o download de "curriculo-ana-lysyk.pdf" é iniciado
+    E o aviso diz que o download foi iniciado

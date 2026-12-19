@@ -9,6 +9,7 @@ export type FonteDoResumo = { tipo: 'conteudo'; corpo: unknown } | { tipo: 'indi
 export type Contexto = {
   fonteDoResumo: FonteDoResumo
   requisicoes: string[]
+  download?: Promise<import('@playwright/test').Download>
 }
 
 type Fixtures = {

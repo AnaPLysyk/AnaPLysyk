@@ -5,9 +5,18 @@
   "objetivo": "QA Pleno / QA Automation, inclusive remoto",
   "resumo": "Analista de testes. Faço testes funcionais, regressivos, de API e de automação, e investigo o que acontece além da tela: da interface às APIs e ao banco de dados. No dia a dia uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.",
   "abordagem": [
-    { "titulo": "Teste na camada certa", "texto": "Regra de negócio se valida na API ou no banco; a interface fica com o fluxo do usuário." },
-    { "titulo": "Tudo rastreável", "texto": "Requisito, cenário, teste e evidência, sempre com o resultado do relatório real da execução." },
-    { "titulo": "Falha intermitente é defeito", "texto": "Corrijo a espera e o isolamento do teste; não uso retry nem aumento o tempo limite para esconder instabilidade." }
+    {
+      "titulo": "Teste na camada certa",
+      "texto": "Regra de negócio se valida na API ou no banco; a interface fica com o fluxo do usuário."
+    },
+    {
+      "titulo": "Tudo rastreável",
+      "texto": "Requisito, cenário, teste e evidência, sempre com o resultado do relatório real da execução."
+    },
+    {
+      "titulo": "Falha intermitente é defeito",
+      "texto": "Corrijo a espera e o isolamento do teste; não uso retry nem aumento o tempo limite para esconder instabilidade."
+    }
   ],
   "contato": {
     "email": "lysykana@gmail.com",
@@ -18,40 +27,150 @@
   "formacao": [],
   "cursos": [],
   "competencias": [
-    { "grupo": "Automação E2E e de interface", "descricao": "Cenários em Gherkin (BDD) com Page Object Model.", "itens": ["Playwright", "TypeScript", "Page Object Model", "Gherkin / BDD"] },
-    { "grupo": "Testes de API e contratos", "descricao": "Playwright API e validação de contrato OpenAPI/Swagger.", "itens": ["Playwright (APIRequestContext)", "OpenAPI / Swagger", "Testes de contrato"] },
-    { "grupo": "Dados", "descricao": "Migrations versionadas e isolamento de dados de teste.", "itens": ["SQL", "PostgreSQL"] },
-    { "grupo": "Funcionais, regressivos e E2E", "descricao": "Planejamento por requisito, suítes por tipo e módulo, regressão antes de cada entrega.", "itens": ["Testes funcionais", "Regressão", "E2E"] },
-    { "grupo": "CI/CD", "descricao": "A mesma sequência do pipeline roda local antes de cada envio.", "itens": ["Git", "GitHub Actions", "Docker", "SonarCloud"] },
-    { "grupo": "Rastreabilidade e defeitos", "descricao": "Identificadores de cenário, reprodução mínima e análise de causa-raiz.", "itens": ["Jira", "Qase"] }
+    {
+      "grupo": "Automação E2E e de interface",
+      "descricao": "Cenários em Gherkin (BDD) com Page Object Model.",
+      "itens": [
+        "Playwright",
+        "TypeScript",
+        "Page Object Model",
+        "Gherkin / BDD"
+      ]
+    },
+    {
+      "grupo": "Testes de API e contratos",
+      "descricao": "Playwright API e validação de contrato OpenAPI/Swagger.",
+      "itens": [
+        "Playwright (APIRequestContext)",
+        "OpenAPI / Swagger",
+        "Testes de contrato"
+      ]
+    },
+    {
+      "grupo": "Dados",
+      "descricao": "Migrations versionadas e isolamento de dados de teste.",
+      "itens": [
+        "SQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "grupo": "Funcionais, regressivos e E2E",
+      "descricao": "Planejamento por requisito, suítes por tipo e módulo, regressão antes de cada entrega.",
+      "itens": [
+        "Testes funcionais",
+        "Regressão",
+        "E2E"
+      ]
+    },
+    {
+      "grupo": "CI/CD",
+      "descricao": "A mesma sequência do pipeline roda local antes de cada envio.",
+      "itens": [
+        "Git",
+        "GitHub Actions",
+        "Docker",
+        "SonarCloud"
+      ]
+    },
+    {
+      "grupo": "Rastreabilidade e defeitos",
+      "descricao": "Identificadores de cenário, reprodução mínima e análise de causa-raiz.",
+      "itens": [
+        "Jira",
+        "Qase"
+      ]
+    }
   ],
   "projetos": [
     {
-      "id": "prumo-qa", "nome": "Prumo QA", "situacao": "Em desenvolvimento", "destaque": true,
+      "id": "prumo-qa",
+      "nome": "Prumo QA",
+      "situacao": "Em desenvolvimento",
+      "destaque": true,
       "resumo": "Aplicativo desktop para gestão local de testes: projetos, casos, planos, execuções, evidências e agendamentos, com integração a Jira, Qase e GitHub.",
-      "tecnologias": ["Electron", "TypeScript", "Zod", "MCP", "GitHub Actions"],
-      "links": [{ "texto": "Apresentação pública", "url": "https://prumo-qa-docs.onrender.com/" }, { "texto": "Releases", "url": "https://github.com/AnaPLysyk/Prumo-QA-Releases" }]
+      "tecnologias": [
+        "Electron",
+        "TypeScript",
+        "Zod",
+        "MCP",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "texto": "Apresentação pública",
+          "url": "https://prumo-qa-docs.onrender.com/"
+        },
+        {
+          "texto": "Releases",
+          "url": "https://github.com/AnaPLysyk/Prumo-QA-Releases"
+        }
+      ]
     },
     {
-      "id": "prumo-g3", "nome": "Prumo G3", "situacao": "Em desenvolvimento", "destaque": true,
+      "id": "prumo-g3",
+      "nome": "Prumo G3",
+      "situacao": "Em desenvolvimento",
+      "destaque": true,
       "resumo": "Plataforma multiusuário para criar e publicar sites, com editor, modelos e componentes como agendamento e cardápio. Testes automatizados em Playwright.",
-      "tecnologias": ["React", "TypeScript", "Fastify", "PostgreSQL", "Playwright", "Gherkin / BDD", "OpenAPI"],
-      "links": [{ "texto": "Abrir o Prumo G3", "url": "https://prumog3.onrender.com" }]
+      "tecnologias": [
+        "React",
+        "TypeScript",
+        "Fastify",
+        "PostgreSQL",
+        "Playwright",
+        "Gherkin / BDD",
+        "OpenAPI"
+      ],
+      "links": [
+        {
+          "texto": "Abrir o Prumo G3",
+          "url": "https://prumog3.onrender.com"
+        }
+      ]
     },
     {
-      "id": "api-nodejs", "nome": "API Node.js + Playwright", "situacao": "Projeto demonstrativo", "destaque": true,
+      "id": "api-nodejs",
+      "nome": "API Node.js + Playwright",
+      "situacao": "Projeto demonstrativo",
+      "destaque": true,
       "resumo": "API de agendamentos (Fastify + TypeScript) com testes Playwright + Gherkin, contrato OpenAPI e integração contínua. Único código público.",
-      "tecnologias": ["Node.js", "Fastify", "TypeScript", "Playwright", "OpenAPI", "GitHub Actions"],
-      "links": [{ "texto": "Código", "url": "https://github.com/AnaPLysyk/qa-api-node-playwright" }]
+      "tecnologias": [
+        "Node.js",
+        "Fastify",
+        "TypeScript",
+        "Playwright",
+        "OpenAPI",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "texto": "Código",
+          "url": "https://github.com/AnaPLysyk/qa-api-node-playwright"
+        }
+      ]
     },
     {
-      "id": "qa-orchestrator", "nome": "QA Orchestrator", "situacao": "Projeto pessoal", "destaque": false,
+      "id": "qa-orchestrator",
+      "nome": "QA Orchestrator",
+      "situacao": "Projeto pessoal",
+      "destaque": false,
       "resumo": "Agente de QA em Docker que executa só o que cada projeto declarou.",
-      "tecnologias": ["Docker"],
-      "links": [{ "texto": "Apresentação", "url": "https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/qa-orchestrator.md" }]
+      "tecnologias": [
+        "Docker"
+      ],
+      "links": [
+        {
+          "texto": "Apresentação",
+          "url": "https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/qa-orchestrator.md"
+        }
+      ]
     },
     {
-      "id": "prumo-qa-lab", "nome": "Prumo QA Lab", "situacao": "Projeto pessoal", "destaque": false,
+      "id": "prumo-qa-lab",
+      "nome": "Prumo QA Lab",
+      "situacao": "Projeto pessoal",
+      "destaque": false,
       "resumo": "Sistema fictício com defeitos conhecidos, usado para medir com evidência o que o Prumo QA acerta e onde falha.",
       "tecnologias": [],
       "links": []
@@ -61,5 +180,32 @@
     "Empresas, cargos, períodos e responsabilidades",
     "Formação acadêmica (instituição, curso, período, situação)",
     "Cursos e certificações (nome, instituição, ano)"
+  ],
+  "atualizadoEm": "2026-12-18",
+  "documentos": [
+    {
+      "id": "curriculo",
+      "titulo": "Currículo profissional",
+      "arquivo": "pdf/curriculo-ana-lysyk.pdf",
+      "descricao": "Uma a duas páginas, texto selecionável, estrutura compatível com ATS."
+    },
+    {
+      "id": "portfolio-resumido",
+      "titulo": "Portfólio resumido",
+      "arquivo": "pdf/portfolio-resumido-ana-lysyk.pdf",
+      "descricao": "Posicionamento, abordagem e projetos em destaque."
+    },
+    {
+      "id": "relatorio-tecnico",
+      "titulo": "Relatório técnico dos projetos",
+      "arquivo": "pdf/relatorio-tecnico-projetos.pdf",
+      "descricao": "Cada projeto com situação, tecnologias e links."
+    },
+    {
+      "id": "relatorio-qualidade",
+      "titulo": "Relatório de qualidade e testes",
+      "arquivo": "pdf/relatorio-qualidade-e-testes.pdf",
+      "descricao": "Estratégia, técnicas e contagem de cenários do repositório (não é resultado de execução)."
+    }
   ]
 }

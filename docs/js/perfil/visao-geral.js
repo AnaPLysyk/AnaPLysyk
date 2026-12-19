@@ -12,6 +12,7 @@ export function montarVisaoGeral(perfil, raiz) {
       el("p", { class: "lead" }, [el("strong", { texto: "Procuro: " }), perfil.objetivo + "."]),
       el("p", { class: "acoes" }, [
         link("Ver projetos", "projetos.html", "botao"),
+        link("Currículo (PDF)", perfil.documentos.find((d) => d.id === "curriculo").arquivo, "botao-fantasma"),
         link("Contato", "contato.html", "botao-fantasma"),
         link("LinkedIn", c.linkedin, "botao-fantasma"),
       ]),

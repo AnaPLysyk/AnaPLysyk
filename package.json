@@ -13,12 +13,15 @@
     "test": "bddgen && playwright test --grep-invert @integracao-real",
     "test:integracao-real": "bddgen && playwright test --grep @integracao-real",
     "test:relatorio": "playwright show-report",
-    "validar": "node scripts/validar-estatico.mjs"
+    "validar": "node scripts/validar-estatico.mjs",
+    "pdf:gerar": "node pdf/gerar-documentos.mjs",
+    "pdf:verificar": "node pdf/verificar-documentos.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
+    "pdfkit": "^0.17.2",
     "playwright-bdd": "^9.2.1",
     "typescript": "^5.9.3"
   }
