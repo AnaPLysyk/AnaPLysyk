@@ -1,0 +1,45 @@
+name: Portfólio
+
+# Roda em pull requests e em mudanças relevantes na main. A publicação do GitHub Pages
+# continua sendo a configurada no repositório (pasta docs/); este workflow não publica nada.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'tests/**', 'scripts/**', 'package*.json', 'playwright.config.ts', 'tsconfig.json', '.github/workflows/portfolio.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Validação estática
+        run: npm run validar
+      - name: Tipos
+        run: npm run typecheck
+      - name: Testes (resumo do CI simulado)
+        run: npm test
+      - name: Teste de integração real (lê o resumo publicado de verdade)
+        # Só na main: depende da rede e do último resumo publicado pela API.
+        if: github.ref == 'refs/heads/main'
+        run: npm run test:integracao-real
+      - name: Publicar relatório
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

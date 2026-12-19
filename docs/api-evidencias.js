@@ -153,8 +153,16 @@
       typeof r.execucao === "string" && r.execucao.indexOf(PREFIXO_EXECUCAO) === 0 && Array.isArray(r.cenarios);
   }
 
+  // Resultado com mais de 30 dias não é apresentado como atual: continua visível, mas com aviso.
+  var DIAS_ATE_FICAR_ANTIGO = 30;
+  function idadeEmDias(iso) { return (Date.now() - new Date(iso).getTime()) / 86400000; }
+
   function mostrarExecucao(r) {
     estado.hidden = true;
+    var antigo = document.getElementById("ci-antigo");
+    var dias = idadeEmDias(r.inicioDosTestes);
+    antigo.hidden = !(dias > DIAS_ATE_FICAR_ANTIGO);
+    antigo.textContent = antigo.hidden ? "" : "Resultado antigo: esta execução tem " + Math.floor(dias) + " dias. É o último resultado publicado, não um resultado atual.";
     document.getElementById("ci-dados").hidden = false;
     var res = document.getElementById("ci-resultado");
     res.textContent = r.resultado === "passou" ? "✓ Passou" : "✗ Falhou";

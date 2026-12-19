@@ -36,3 +36,11 @@ Funcionalidade: Projetos e links profissionais
     Quando a pessoa abre o portfólio
     Então o link "LinkedIn" do cabeçalho aponta para "https://www.linkedin.com/in/ana-lysyk/"
     E o link "README no GitHub" aponta para "https://github.com/AnaPLysyk/AnaPLysyk#readme"
+
+  @PF-023
+  Cenário: Cada projeto aparece com a situação correta, sem afirmar o que não está pronto
+    Quando a pessoa abre o portfólio
+    Então a situação "Prumo QA — Em desenvolvimento" mostra "Funcionalidades e arquitetura em evolução"
+    E a situação "Prumo G3 — Em desenvolvimento" mostra "Funcionalidades e integrações em evolução"
+    E a situação "API Node.js + Playwright — Projeto demonstrativo" mostra "Projeto reproduzível de desenvolvimento backend"
+    E a página não afirma que o Prumo G3 está em produção

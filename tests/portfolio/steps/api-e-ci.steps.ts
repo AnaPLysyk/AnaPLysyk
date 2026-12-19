@@ -12,6 +12,10 @@ Dado('que o resumo do CI informa uma execução com {int} teste reprovado', asyn
   contexto.fonteDoResumo = { tipo: 'conteudo', corpo: criarResumoCi({ reprovados }) }
 })
 
+Dado('que o resumo do CI informa uma execução de {int} dias atrás', async ({ contexto }, dias: number) => {
+  contexto.fonteDoResumo = { tipo: 'conteudo', corpo: criarResumoCi({ diasAtras: dias }) }
+})
+
 Dado('que o resumo do CI está indisponível', async ({ contexto }) => {
   contexto.fonteDoResumo = { tipo: 'indisponivel' }
 })
@@ -95,4 +99,13 @@ Entao('a saída da simulação afirma que não é o resultado do Playwright', as
 
 Entao('nenhuma chamada foi feita à API de agendamentos', async ({ contexto }) => {
   expect(contexto.requisicoes.filter((url) => url.includes('/api/v1/'))).toEqual([])
+})
+
+Entao('o painel avisa que o resultado é antigo e não atual', async ({ portfolio }) => {
+  await expect(portfolio.api.avisoDeResultadoAntigo).toContainText('Resultado antigo')
+  await expect(portfolio.api.avisoDeResultadoAntigo).toContainText('não um resultado atual')
+})
+
+Entao('o painel não mostra aviso de resultado antigo', async ({ portfolio }) => {
+  await expect(portfolio.api.avisoDeResultadoAntigo).toBeHidden()
 })

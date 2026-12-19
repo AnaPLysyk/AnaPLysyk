@@ -43,6 +43,19 @@ Funcionalidade: API pública, testes e resultado do CI
     Então o painel informa que não foi possível carregar a última execução
     E o painel não mostra nenhum resultado
 
+  @PF-037 @mock-ci
+  Cenário: Avisar que o resultado do CI é antigo
+    Dado que o resumo do CI informa uma execução de 45 dias atrás
+    Quando a pessoa abre o portfólio
+    Então o painel avisa que o resultado é antigo e não atual
+
+  @PF-038 @mock-ci
+  Cenário: Não avisar quando o resultado é recente
+    Dado que o resumo do CI informa uma execução que passou
+    Quando a pessoa abre o portfólio
+    Então o painel da última execução mostra o resultado "✓ Passou"
+    E o painel não mostra aviso de resultado antigo
+
   @PF-034 @mock-ci
   Cenário: Do requisito à evidência com a execução do CI
     Dado que o resumo do CI informa uma execução que passou

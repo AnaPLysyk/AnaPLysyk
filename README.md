@@ -24,6 +24,14 @@ Procuro oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-projetos-escuro.svg"><img src="assets/secao-projetos-claro.svg" alt="Projetos" width="100%"></picture>
 
 
+### Situação dos projetos
+
+| Projeto | Situação | O que é |
+|---|---|---|
+| **Prumo QA** | **Em desenvolvimento** | Plataforma de gestão da qualidade, automação e rastreabilidade. Funcionalidades e arquitetura em evolução. |
+| **Prumo G3** | **Em desenvolvimento** | Plataforma de criação, publicação e gestão de sites. Funcionalidades e integrações em evolução. |
+| **API Node.js + Playwright** | **Projeto demonstrativo** | Projeto reproduzível de desenvolvimento backend, regras de negócio, testes automatizados e integração contínua. |
+
 O código-fonte é privado. Cada projeto tem apresentação técnica pública.
 
 <a href="projetos/prumo-qa.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-prumo-qa-escuro.svg"><img src="assets/cartao-prumo-qa-claro.svg" alt="Prumo QA: gestão local de testes, do ticket à evidência. Electron, TypeScript, MCP." width="100%"></picture></a>
@@ -32,7 +40,7 @@ Aplicativo desktop para gestão local de testes: projetos, casos, planos, runs, 
 
 <a href="projetos/prumo-g3.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-prumo-g3-escuro.svg"><img src="assets/cartao-prumo-g3-claro.svg" alt="Prumo G3: plataforma para criar e publicar sites. React, Fastify, PostgreSQL, Playwright." width="100%"></picture></a>
 
-Plataforma multiusuário para criar e publicar sites, em produção em [prumog3.onrender.com](https://prumog3.onrender.com), com testes automatizados em Playwright. [Apresentação](projetos/prumo-g3.md)
+Plataforma multiusuário para criar e publicar sites, com testes automatizados em Playwright. Endereço de acesso: [prumog3.onrender.com](https://prumog3.onrender.com). [Apresentação](projetos/prumo-g3.md)
 
 Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa só o que cada projeto declarou ([apresentação](projetos/qa-orchestrator.md)), e mantenho o **Prumo QA Lab**, um sistema fictício com defeitos conhecidos usado para medir, com evidência, o que o Prumo QA acerta e onde falha.
 

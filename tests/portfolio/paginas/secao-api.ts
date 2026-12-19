@@ -5,6 +5,7 @@ export class SecaoApi {
   private readonly regiao: Locator
   readonly painelDoCi: Locator
   readonly estadoDoCi: Locator
+  readonly avisoDeResultadoAntigo: Locator
   readonly cenariosDoCi: Locator
   readonly codigoDaEtapa: Locator
   readonly saidaDaSimulacao: Locator
@@ -12,7 +13,8 @@ export class SecaoApi {
   constructor(page: Page) {
     this.regiao = page.getByRole('region', { name: /explore minha API/ })
     this.painelDoCi = this.regiao.getByRole('group', { name: 'Última execução no GitHub Actions' })
-    this.estadoDoCi = this.painelDoCi.getByRole('status')
+    this.estadoDoCi = this.painelDoCi.getByRole('status').filter({ hasNotText: 'Resultado antigo' })
+    this.avisoDeResultadoAntigo = this.painelDoCi.getByRole('status').filter({ hasText: /Resultado antigo|^$/ }).first()
     this.cenariosDoCi = this.painelDoCi.getByRole('list', { name: 'Cenários da última execução' })
     this.codigoDaEtapa = this.regiao.getByLabel('Trecho de código ou resposta da etapa')
     this.saidaDaSimulacao = this.regiao.getByLabel('Passos da simulação')

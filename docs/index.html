@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/api-por-tras-dos-testes.css">
 <link rel="stylesheet" href="css/dois-caminhos.css">
 <link rel="stylesheet" href="css/api-execucao-e-fluxo.css">
+<link rel="stylesheet" href="css/status-projetos.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ana Paula Lysyk","jobTitle":"QA Engineer","url":"https://anaplysyk.github.io/AnaPLysyk/","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}
 </script>
@@ -108,10 +109,18 @@
   <dl>
     <div><dt>Quem sou</dt><dd>Analista de testes (QA Engineer). Faço testes funcionais, regressivos, de API e de automação, e investigo o que acontece além da tela: da interface às APIs e ao banco de dados. Procuro vaga de <strong>QA Pleno / QA Automation</strong>, inclusive remota.</dd></div>
     <div><dt>Competências</dt><dd>Playwright e TypeScript · testes de API e contrato OpenAPI · SQL e PostgreSQL · GitHub Actions e Docker · Jira e Qase</dd></div>
-    <div><dt>Projetos autorais</dt><dd><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a> e <a href="https://prumog3.onrender.com">Prumo G3</a> (em produção), QA Orchestrator e uma <a href="https://github.com/AnaPLysyk/qa-api-node-playwright">API pública com testes automatizados</a></dd></div>
+    <div><dt>Projetos autorais</dt><dd><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a> e <a href="https://prumog3.onrender.com">Prumo G3</a> (ambos em desenvolvimento), QA Orchestrator e uma <a href="https://github.com/AnaPLysyk/qa-api-node-playwright">API pública com testes automatizados</a></dd></div>
     <div><dt>Como atuo em qualidade</dt><dd>Prevenção e análise de riscos desde o requisito, automação na camada certa, investigação de falhas até a causa e testes confiáveis. Falha intermitente é defeito: não escondo com retry.</dd></div>
     <div><dt>Contato</dt><dd><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a> · <a href="https://github.com/AnaPLysyk">GitHub</a></dd></div>
   </dl>
+  <section class="status-projetos" aria-labelledby="t-status">
+    <h3 id="t-status">Situação de cada projeto</h3>
+    <ul>
+      <li><strong>Prumo QA — Em desenvolvimento</strong><span>Plataforma de gestão da qualidade, automação e rastreabilidade. Funcionalidades e arquitetura em evolução.</span></li>
+      <li><strong>Prumo G3 — Em desenvolvimento</strong><span>Plataforma de criação, publicação e gestão de sites. Funcionalidades e integrações em evolução.</span></li>
+      <li><strong>API Node.js + Playwright — Projeto demonstrativo</strong><span>Projeto reproduzível de desenvolvimento backend, regras de negócio, testes automatizados e integração contínua.</span></li>
+    </ul>
+  </section>
   <p class="acoes">
     <a class="botao-fantasma" href="#missao-2">Ver meus projetos</a>
     <a class="botao-fantasma" href="#missao-4">Ver minha trajetória</a>
@@ -245,6 +254,7 @@
     <div class="api-bloco" id="ci-bloco" role="group" aria-labelledby="t-ci">
       <h3 id="t-ci">Última execução no GitHub Actions</h3>
       <p class="ci-estado" id="ci-estado" role="status">Carregando o resultado…</p>
+      <p class="ci-antigo" id="ci-antigo" role="status" hidden></p>
       <dl class="ci-dados" id="ci-dados" hidden>
         <div><dt>Resultado</dt><dd id="ci-resultado"></dd></div>
         <div><dt>Testes</dt><dd id="ci-totais"></dd></div>

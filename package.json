@@ -4,13 +4,16 @@
   "description": "Testes de regressão do portfólio (GitHub Pages) com Playwright + Gherkin. O site em si é HTML, CSS e JavaScript puros em docs/.",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "servir": "node scripts/servir-portfolio.mjs",
     "typecheck": "tsc --noEmit",
     "test": "bddgen && playwright test --grep-invert @integracao-real",
     "test:integracao-real": "bddgen && playwright test --grep @integracao-real",
-    "test:relatorio": "playwright show-report"
+    "test:relatorio": "playwright show-report",
+    "validar": "node scripts/validar-estatico.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

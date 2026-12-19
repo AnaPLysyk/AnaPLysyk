@@ -28,3 +28,12 @@ Entao('o link {string} do cabeçalho aponta para {string}', async ({ page }, nom
 Entao('o link {string} aponta para {string}', async ({ page }, nome: string, destino: string) => {
   await expect(page.getByRole('link', { name: nome })).toHaveAttribute('href', destino)
 })
+
+Entao('a situação {string} mostra {string}', async ({ page }, titulo: string, trecho: string) => {
+  const cartao = page.getByRole('region', { name: 'Situação de cada projeto' }).getByRole('listitem').filter({ hasText: titulo })
+  await expect(cartao).toContainText(trecho)
+})
+
+Entao('a página não afirma que o Prumo G3 está em produção', async ({ page }) => {
+  await expect(page.getByText(/G3[^.]{0,40}em produção/)).toHaveCount(0)
+})
