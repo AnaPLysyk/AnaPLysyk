@@ -682,3 +682,9 @@ h1 span{display:block}
 .meta-evento{display:grid;gap:.25rem;margin-top:1rem}
 .meta-evento b:not(:first-child){margin-left:0;margin-top:.5rem;display:block}
 .video-play span{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@media (min-width:1101px){
+  .secoes-topo{align-items:center;gap:.15rem;padding:.25rem;border-radius:999px;background:rgba(16,23,38,.55);box-shadow:inset 0 0 0 1px var(--linha)}
+  .secoes-topo a{padding:.4rem .8rem;border-radius:999px;font-weight:500;white-space:nowrap;transition:color .25s,background .25s}
+  .secoes-topo a:hover,.secoes-topo a:focus-visible{background:rgba(77,155,255,.16);color:#fff}
+}
+@media (min-width:1101px) and (max-width:1320px){.secoes-topo a{padding:.4rem .6rem;font-size:.82rem}.contador{display:none}}
