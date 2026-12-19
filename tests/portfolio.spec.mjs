@@ -135,7 +135,7 @@ test.describe("layout responsivo", () => {
       await abrir(page, w);
       expect(await page.locator(".secoes-topo").isVisible()).toBe(false);
       const alturas = await page.locator(".secoes-faixa a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
-      expect(alturas).toHaveLength(8);
+      expect(alturas).toHaveLength(9);
       alturas.forEach((h) => expect(h).toBeGreaterThanOrEqual(44));
     });
   }
@@ -161,7 +161,7 @@ test.describe("âncoras", () => {
     test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, async ({ page }) => {
       await abrir(page, w);
       const hrefs = await page.locator(seletor).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual(["#sobre", "#experiencia", "#reconhecimento", "#arena-tc", "#projetos", "#g3", "#missoes", "#contato"]);
+      expect(hrefs).toEqual(["#sobre", "#experiencia", "#reconhecimento", "#arena-tc", "#publicacoes", "#projetos", "#g3", "#missoes", "#contato"]);
       for (const h of hrefs) {
         await abrir(page, w);
         await page.locator(`${seletor}[href="${h}"]`).click();
