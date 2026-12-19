@@ -53,24 +53,29 @@ O único código público é uma **API Node.js de demonstração** (Fastify + Ty
 
 ## Engenharia deste portfólio
 
-O site em `docs/` (HTML, CSS e JavaScript puros, publicado pelo GitHub Pages) tem uma suíte de regressão com **Playwright + Gherkin + Page Object Model**.
+O site em `docs/` (HTML, CSS e JavaScript puros, sem build, publicado pelo GitHub Pages) tem nove páginas (visão geral, sobre mim, experiência, formação, competências, projetos, laboratório QA, documentação e contato), as quatro missões como complemento, um Design System próprio, quatro PDFs gerados da mesma fonte de dados, a documentação Swagger da API e uma central de aprendizado de QA com 29 capítulos baseados em código real.
+
+| Onde | O que é |
+|---|---|
+| [`docs/dados/perfil.json`](docs/dados/perfil.json) | fonte única dos dados (site e PDFs) |
+| [`docs/design-system.html`](docs/design-system.html) · [`docs/design-system/`](docs/design-system/README.md) | tokens, componentes e ícones |
+| [`docs/aprendizado.html`](docs/aprendizado.html) | central de aprendizado (29 capítulos, 11 seções cada) |
+| [`docs/swagger.html`](docs/swagger.html) | contrato OpenAPI da API, lido do repositório da API |
+| [`docs/documentacao.html`](docs/documentacao.html) · `docs/pdf/` | os 4 PDFs: visualizar, baixar, compartilhar |
+| [`ARQUITETURA.md`](ARQUITETURA.md) | pastas, fluxos, testes, CI/CD, variáveis e limitações, com diagramas |
+| [`estudo/`](estudo/) | guias de estudo (navegadores e dispositivos, SonarCloud e gate) |
 
 ```bash
 npm ci
-npx playwright install chromium
-npm test                      # 41 cenários, resumo do CI simulado
-npm run test:integracao-real  # 1 cenário que lê o resumo real publicado pela API
-npm run validar               # validação estática (arquivos, imports, sintaxe)
+npx playwright install chromium     # firefox e webkit também, se quiser a matriz completa
+npm run test:rapido                 # Chromium + emulações de Android e iPhone/iPad
+npm test                            # os 6 projetos (no Windows, Firefox e WebKit podem não abrir: veja estudo/05)
+npm run validar                     # HTML, ícones, central de aprendizado e PDFs
+npm run pdf:gerar                   # regenera os PDFs depois de mudar perfil.json
+npm run aprendizado:atualizar       # recopia os trechos de código dos capítulos
 ```
 
-| Pasta | O que tem |
-|---|---|
-| `docs/js/`, `docs/css/` | frontend dividido por responsabilidade |
-| `tests/portfolio/features` | cenários em português (`@PF-NNN`) |
-| `tests/portfolio/steps`, `paginas`, `fixtures`, `utils` | steps, Page Objects, mocks e dados controlados |
-| `estudo/` | [guia de estudo do frontend e dos testes](ESTUDO-FRONTEND-E-TESTES.md) |
-
-O CI ([portfolio.yml](.github/workflows/portfolio.yml)) roda em pull requests. Limitações, incluindo o fato de o GitHub Pages ainda ser publicado de forma independente do CI, estão documentadas em [estudo/04](estudo/04-acessibilidade-ci-e-limites.md).
+Celular e tablet são **emulação** (Pixel 7, iPhone 14, iPad); não houve teste em aparelho físico. O CI ([portfolio.yml](.github/workflows/portfolio.yml)) valida, roda a matriz de navegadores e confere o Quality Gate do SonarCloud. O GitHub Pages só passa a esperar o CI depois que a origem for trocada para "GitHub Actions" (veja [estudo/06](estudo/06-sonarcloud-e-quality-gate.md)).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-contato-escuro.svg"><img src="assets/secao-contato-claro.svg" alt="Contato" width="100%"></picture>
 
