@@ -164,9 +164,10 @@
         return "<button type=\"button\" class=\"evidencia\" data-i=\"" + k + "\">" +
           "<span class=\"ev-barra\" aria-hidden=\"true\"><i></i><i></i><i></i><span>" + ev.barra + "</span></span>" +
           "<span class=\"ev-corpo\">" + ev.corpo + "</span>" +
-          "<span class=\"ev-legenda\"><span class=\"ev-acao\">Marcar como defeito</span></span></button>";
+          "<span class=\"ev-legenda\"><span class=\"ev-acao\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 21V4m0 0h11l-2 4 2 4H5\"/></svg>Marcar como defeito</span></span></button>";
       }).join("");
-      sec.innerHTML = "<div class=\"pasta\"><small>Requisito · dados fictícios</small><p>" + r.requisito + "</p></div>" +
+      sec.innerHTML = "<div class=\"pasta\"><small><b>1</b> Leia o requisito · dados fictícios</small><p>" + r.requisito + "</p></div>" +
+        "<p class=\"passo-dica\"><b>2</b> Qual evidência contradiz o requisito? Toque nela.</p>" +
         "<div class=\"evidencias\">" + cartoes + "</div><div class=\"resposta\" aria-live=\"polite\"></div>";
       area.appendChild(sec);
       $$(".evidencia", sec).forEach(function (b) {
@@ -464,11 +465,17 @@
   }
   function abrirCompetencia(i) {
     competenciasVistas[i] = true;
-    $$(".comp").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.comp === i ? "true" : "false"); });
+    $$(".comp").forEach(function (b) {
+      b.setAttribute("aria-pressed", +b.dataset.comp === i ? "true" : "false");
+      if (competenciasVistas[+b.dataset.comp]) b.setAttribute("data-visto", "");
+    });
     var c = competencias[i];
     $("#leitura").innerHTML = "<b>" + c.nome + "</b>" + c.texto;
     var n = Object.keys(competenciasVistas).length;
-    $("#status-4").textContent = "Competências exploradas: " + n + " de " + competencias.length;
+    var faltam = Math.max(0, 3 - n);
+    $("#status-4").innerHTML = "<span class=\"medidor\" aria-hidden=\"true\">" +
+      [0, 1, 2].map(function (k) { return "<i" + (k < n ? " class=\"on\"" : "") + "></i>"; }).join("") + "</span>" +
+      (faltam ? "Explore mais " + faltam + " para concluir" : "Missão concluída") + " · " + n + " de " + competencias.length + " vistas";
     if (n >= 3) concluirMissao(4);
   }
 
