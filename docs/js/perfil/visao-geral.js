@@ -32,6 +32,7 @@ export function montarVisaoGeral(perfil, raiz) {
       el("div", { class: "grade" }, [
         el("article", { class: "cartao" }, [el("h3", { texto: "Competências" }), el("p", { texto: "Ferramentas e técnicas, agrupadas por assunto." }), link("Ver competências", "competencias.html")]),
         el("article", { class: "cartao" }, [el("h3", { texto: "Laboratório QA" }), el("p", { texto: "Como as suítes são organizadas e o que elas provam." }), link("Abrir o laboratório", "laboratorio-qa.html")]),
+        el("article", { class: "cartao" }, [el("h3", { texto: "Central de aprendizado" }), el("p", { texto: "29 capítulos de QA com exemplos reais de código." }), link("Estudar", "aprendizado.html")]),
         el("article", { class: "cartao" }, [el("h3", { texto: "Missões" }), el("p", { texto: "Quatro desafios curtos, como experiência complementar." }), link("Jogar as missões", "missoes.html")]),
       ]),
     ]),

@@ -1,0 +1,84 @@
+{
+  "numero": 24,
+  "slug": "design-system",
+  "grupo": "Entrega e qualidade contínua",
+  "titulo": "Design System",
+  "resumo": "Tokens, componentes, variantes e uma página para consultá-los.",
+  "conceito": "Design System é a biblioteca de decisões visuais reutilizáveis: tokens (cores, tipografia, espaçamentos), componentes (botão, cartão, formulário) e regras de uso, incluindo acessibilidade. Mudar um token muda o site todo; um componente novo precisa de variantes e estados documentados.",
+  "objetivo": "Manter consistência e acessibilidade sem repetir CSS.",
+  "quandoUsar": "Quando mais de uma página usa os mesmos elementos.",
+  "exemploReal": "design-system/tokens.css é a única fonte de valores; componentes.css só usa tokens. design-system.html mostra cada componente com variantes e estados. Os tokens de movimento zeram com prefers-reduced-motion.",
+  "arquivos": [
+    {
+      "repo": "portfolio",
+      "caminho": "docs/design-system/tokens.css",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/design-system/componentes.css",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/design-system.html",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/design-system/README.md",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/design-system/tokens.css",
+      "linhas": [
+        15,
+        27
+      ],
+      "explicacao": "Espaçamento, tipografia, movimento e o alvo de toque como variáveis; movimento zerado para quem pede menos movimento.",
+      "trecho": "  /* Espaçamento (escala de 4px) */\n  --espaco-1:.25rem;--espaco-2:.5rem;--espaco-3:.75rem;--espaco-4:1rem;--espaco-5:1.5rem;--espaco-6:2rem;--espaco-7:3rem;--espaco-8:4rem;\n  /* Tipografia */\n  --texto-pequeno:.82rem;--texto-base:1.0625rem;--texto-lead:clamp(1.05rem,1.6vw,1.3rem);--texto-h2:clamp(1.5rem,3vw,2.2rem);--texto-h1:clamp(2.2rem,6vw,4rem);\n  /* Movimento */\n  --duracao-rapida:.15s;--duracao:.25s;--curva:cubic-bezier(.2,.7,.2,1);\n  /* Alvo de toque mínimo (WCAG 2.2, critério 2.5.8; usamos o tamanho recomendado de 44px) */\n  --alvo-toque:2.75rem;\n  --sucesso:#4ade80;\n}\n\n/* Quem pede menos movimento não vê transições nem animações dos componentes. */\n@media (prefers-reduced-motion:reduce){:root{--duracao-rapida:0s;--duracao:0s}}"
+    },
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/design-system/componentes.css",
+      "linhas": [
+        42,
+        48
+      ],
+      "explicacao": "O campo de formulário: rótulo, foco visível, estado de erro e altura mínima de toque.",
+      "trecho": ".campo{display:grid;gap:var(--espaco-2);margin-bottom:var(--espaco-4)}\n.campo label{font-weight:600}\n.campo .dica{color:var(--suave);font-size:var(--texto-pequeno)}\n.campo input,.campo select,.campo textarea{font:inherit;color:var(--texto);background:var(--grafite);border:1px solid var(--linha-forte);border-radius:var(--raio-btn);padding:var(--espaco-3);min-height:var(--alvo-toque);width:100%}\n.campo input:focus-visible,.campo select:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--rosa-2);outline-offset:2px}\n.campo [aria-invalid=\"true\"]{border-color:var(--vermelho)}\n.campo .mensagem-erro{color:var(--rosa-2);font-size:var(--texto-pequeno)}"
+    }
+  ],
+  "comoExecutar": [
+    "npm run servir",
+    "abrir http://127.0.0.1:4173/design-system.html"
+  ],
+  "resultadoEsperado": "A página lista cores, tipografia, espaçamento, ícones, botões, cartões, formulário e estados, e passa no axe em 320 e 1440 pixels.",
+  "errosComuns": [
+    "Cores fixas espalhadas pelo CSS.",
+    "Componente sem estado de foco ou de erro.",
+    "Documentação que mostra imagem do componente em vez do componente real."
+  ],
+  "exercicio": "Crie um componente de alerta com variantes sucesso e erro usando só tokens e acrescente-o à página.",
+  "perguntas": [
+    {
+      "pergunta": "O que são tokens?",
+      "resposta": "Valores de decisão de design nomeados, reutilizados em todo o CSS."
+    },
+    {
+      "pergunta": "Por que documentar estados?",
+      "resposta": "Porque erro, foco, desabilitado e carregamento são onde a acessibilidade costuma falhar."
+    },
+    {
+      "pergunta": "Como evitar divergência visual?",
+      "resposta": "Uma única fonte para valores e uma página que usa os componentes reais."
+    }
+  ],
+  "referencias": [],
+  "estudo": [
+    "portfolio:docs/design-system/README.md"
+  ]
+}

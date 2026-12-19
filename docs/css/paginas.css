@@ -19,3 +19,13 @@ h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05}
 .rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.6rem var(--lado) 2.2rem;border-top:1px solid var(--linha);color:var(--mudo);font-size:.82rem}
 .rodape p{margin:0;display:flex;flex-wrap:wrap;gap:.4rem 1rem}
 .rodape a{min-height:2.75rem;display:inline-flex;align-items:center}
+
+/* Central de aprendizado */
+.lista-capitulos{padding-left:1.5rem}.lista-capitulos li{margin-bottom:var(--espaco-4)}.lista-capitulos li p{color:var(--suave);margin:var(--espaco-1) 0 0}
+.capitulo-secao{padding:var(--espaco-4) 0;max-width:50rem}.capitulo-secao h2{font-size:1.4rem;margin-bottom:var(--espaco-3)}
+.trecho{margin:0 0 var(--espaco-5)}.trecho figcaption{font:var(--texto-pequeno) var(--mono);color:var(--suave);margin-bottom:var(--espaco-2)}
+.trecho pre{white-space:pre;max-width:100%}
+.pergunta{border:1px solid var(--linha);border-radius:var(--raio-btn);padding:var(--espaco-3);margin-bottom:var(--espaco-2)}
+.pergunta summary{cursor:pointer;font-weight:600;min-height:var(--alvo-toque);display:flex;align-items:center}
+.navegacao-capitulos{display:flex;justify-content:space-between;gap:var(--espaco-4);flex-wrap:wrap;padding:var(--espaco-6) 0}
+.lista-arquivos{overflow-wrap:anywhere}

@@ -157,3 +157,47 @@ Funcionalidade: Páginas profissionais do site
   Cenário: O contrato publicado de verdade carrega no Swagger
     Quando a pessoa abre a página "swagger.html" do site
     Então o Swagger mostra pelo menos 4 operações
+
+  # Central de aprendizado: 29 capítulos em arquivos JSON, todos com as mesmas 11 seções.
+  @PF-100
+  Cenário: O índice lista os 29 capítulos
+    Quando a pessoa abre a página "aprendizado.html" do site
+    Então o título da página é "Central de aprendizado QA"
+    E a lista mostra 29 capítulos
+
+  @PF-101
+  Esquema do Cenário: O capítulo <capitulo> tem as 11 seções obrigatórias
+    Quando a pessoa abre a página "capitulo.html?c=<capitulo>" do site
+    Então o capítulo tem as seções obrigatórias na ordem
+
+    Exemplos:
+      | capitulo                     |
+      | fundamentos-de-qualidade     |
+      | playwright                   |
+      | testes-de-concorrencia       |
+      | preparacao-para-entrevistas  |
+
+  @PF-102
+  Cenário: Um capítulo inexistente avisa em vez de ficar em branco
+    Quando a pessoa abre a página "capitulo.html?c=nao-existe" do site
+    Então aparece o alerta "Capítulo não encontrado"
+
+  @PF-103
+  Cenário: Marcar um capítulo como estudado persiste ao recarregar
+    Quando a pessoa abre a página "capitulo.html?c=playwright" do site
+    E marca o capítulo como estudado
+    E recarrega a página
+    Então o capítulo continua marcado como estudado
+
+  @PF-104
+  Esquema do Cenário: Sem violações de acessibilidade nem rolagem horizontal em <arquivo> com <largura> pixels
+    Dado que a tela é celular com <largura> por 740 pixels
+    Quando a pessoa abre a página "<arquivo>" do site
+    Então o site não tem rolagem horizontal
+    E o axe não encontra violações no site
+
+    Exemplos:
+      | arquivo                                    | largura |
+      | aprendizado.html                           | 320     |
+      | capitulo.html?c=testes-de-concorrencia     | 320     |
+      | capitulo.html?c=testes-de-concorrencia     | 390     |

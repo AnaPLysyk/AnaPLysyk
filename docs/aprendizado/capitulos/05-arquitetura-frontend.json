@@ -1,0 +1,82 @@
+{
+  "numero": 5,
+  "slug": "arquitetura-frontend",
+  "grupo": "Arquitetura e HTTP",
+  "titulo": "Arquitetura frontend",
+  "resumo": "Como o portfólio organiza HTML, CSS e JavaScript puros por responsabilidade.",
+  "conceito": "O frontend é HTML, CSS e JavaScript sem framework, publicado como arquivos estáticos pelo GitHub Pages. A organização é por responsabilidade: cada página é uma casca HTML pequena; docs/js tem um módulo por assunto (perfil, experiência, formação, competências, projetos, laboratório, documentação) e pastas de apoio (componentes, serviços, utils). Todo o conteúdo vem de um único arquivo, docs/dados/perfil.json, que também alimenta os PDFs.",
+  "objetivo": "Entender onde mexer para mudar um texto, um componente ou uma página, e por que o texto entra pelo DOM com textContent.",
+  "quandoUsar": "Ao criar uma página nova ou mudar conteúdo sem criar divergência entre site e documentos.",
+  "exemploReal": "iniciar-pagina.js lê data-pagina do body, carrega o perfil e chama o módulo da página. O helper el() cria elementos sem innerHTML, então nenhum texto do JSON é interpretado como HTML.",
+  "arquivos": [
+    {
+      "repo": "portfolio",
+      "caminho": "docs/js/iniciar-pagina.js",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/js/utils/elemento.js",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/dados/perfil.json",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/js/iniciar-pagina.js",
+      "linhas": [
+        23,
+        34
+      ],
+      "explicacao": "O fluxo de toda página: lê data-pagina, monta o cabeçalho, carrega o perfil e chama o módulo da página; em erro, mostra um alerta.",
+      "trecho": "const pagina = document.body.dataset.pagina;\nconst principal = document.getElementById(\"conteudo\");\ndocument.body.prepend(montarCabecalho(pagina));\ntry {\n  const perfil = await carregarPerfil();\n  await modulos[pagina](perfil, principal);\n  principal.after(montarRodape(perfil));\n  document.body.dataset.pronto = \"true\";\n} catch (erro) {\n  principal.append(el(\"p\", { class: \"erro\", role: \"alert\", texto: \"Não foi possível carregar esta página. Tente recarregar.\" }));\n  console.error(erro);\n}"
+    },
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/js/utils/elemento.js",
+      "linhas": [
+        1,
+        13
+      ],
+      "explicacao": "el(): texto sempre por textContent, atributos por setAttribute. Nada de innerHTML.",
+      "trecho": "// Cria elementos DOM sem innerHTML: todo texto entra por textContent, então nada é interpretado como HTML.\nexport function el(tag, atributos = {}, filhos = []) {\n  const no = document.createElement(tag);\n  for (const [chave, valor] of Object.entries(atributos)) {\n    if (valor === false || valor == null) continue;\n    if (chave === \"texto\") no.textContent = valor;\n    else no.setAttribute(chave, valor === true ? \"\" : valor);\n  }\n  for (const filho of [].concat(filhos)) {\n    if (filho == null) continue;\n    no.append(filho);\n  }\n  return no;"
+    }
+  ],
+  "comoExecutar": [
+    "npm run servir",
+    "abrir http://127.0.0.1:4173/projetos.html"
+  ],
+  "resultadoEsperado": "A página monta os cartões de projeto a partir do JSON. Se você renomear um campo do JSON, a página mostra o aviso de erro em vez de ficar em branco.",
+  "errosComuns": [
+    "Duplicar o texto do currículo em HTML e no JSON.",
+    "Usar innerHTML com conteúdo de dados.",
+    "Um arquivo JS gigante que monta tudo."
+  ],
+  "exercicio": "Adicione um campo \"idiomas\" ao perfil.json e exiba-o na página Sobre, criando só o que for necessário.",
+  "perguntas": [
+    {
+      "pergunta": "Por que não usar um framework?",
+      "resposta": "O site é pequeno e estático; HTML, CSS e módulos ES bastam e ficam fáceis de explicar. A decisão muda se a interatividade crescer."
+    },
+    {
+      "pergunta": "Por que o conteúdo está em JSON?",
+      "resposta": "Fonte única: site e PDFs leem o mesmo arquivo e não divergem."
+    },
+    {
+      "pergunta": "Como evitar XSS ao montar a página?",
+      "resposta": "Criando nós com textContent, nunca concatenando HTML."
+    }
+  ],
+  "referencias": [
+    "MDN: módulos JavaScript"
+  ],
+  "estudo": [
+    "portfolio:ESTUDO-FRONTEND-E-TESTES.md",
+    "portfolio:estudo/01-organizacao-do-frontend.md"
+  ]
+}

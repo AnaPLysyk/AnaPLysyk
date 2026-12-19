@@ -1,0 +1,83 @@
+{
+  "numero": 1,
+  "slug": "fundamentos-de-qualidade",
+  "grupo": "Fundamentos",
+  "titulo": "Fundamentos de qualidade",
+  "resumo": "Qualidade, teste, erro, defeito e falha, com um defeito real corrigido na API.",
+  "conceito": "Qualidade é adequação ao uso: o software faz o que a pessoa precisa, de forma confiável. Testar é uma atividade que dá informação sobre essa qualidade; garantir qualidade é maior: inclui prevenir defeitos (requisitos claros, revisão, automação, pipeline). Três palavras que não são sinônimas: erro (a pessoa se engana), defeito (o engano vira código errado) e falha (o defeito se manifesta em execução).",
+  "objetivo": "Distinguir erro, defeito e falha e saber seguir o caminho inverso: da falha observada até o defeito no código e a causa.",
+  "quandoUsar": "Sempre. É o vocabulário para descrever qualquer bug em um relatório, em uma entrevista ou em uma reunião de refinamento.",
+  "exemploReal": "A API respondia 500 quando o cliente enviava a data \"2031-01-01T10:00:00+03\" (fuso sem minutos). Falha: resposta 500. Defeito: o serviço chamava toISOString() em uma data inválida e o JavaScript lançava RangeError. Erro: supor que o validador do Fastify só deixaria passar datas que o Date entende. O 500 era culpa do cliente, mas a API a escondia como falha do servidor.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.service.ts",
+      "nota": "regra de negócio onde o defeito foi corrigido"
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/utils/dados.ts",
+      "nota": "exemplos de entrada inválida"
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/agendamentos/features/agendamentos.feature",
+      "nota": "CT-004 prova a correção"
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "src/modulos/agendamentos/agendamentos.service.ts",
+      "linhas": [
+        10,
+        17
+      ],
+      "explicacao": "A correção: transforma a data em instante e recusa com 400 se ela não for interpretável, em vez de deixar o RangeError virar 500.",
+      "trecho": "    // Normaliza o horário para UTC: \"10:00-03:00\" e \"13:00Z\" são o mesmo instante e devem conflitar.\n    // O validador do Fastify aceita formatos que o Date não entende (ex.: \"+03\" sem minutos, \"23:59:60Z\").\n    // Sem esta checagem o toISOString() lançava RangeError e a API respondia 500 por culpa do cliente.\n    const instante = new Date(entrada.inicio)\n    if (Number.isNaN(instante.getTime())) {\n      throw new ErroDeNegocio(400, 'DADOS_INVALIDOS', 'O campo inicio não é uma data e hora válida.')\n    }\n    const inicio = instante.toISOString()"
+    },
+    {
+      "repo": "api",
+      "arquivo": "tests/utils/dados.ts",
+      "linhas": [
+        42,
+        44
+      ],
+      "explicacao": "Os dois formatos que o validador aceitava e o JavaScript não: viraram exemplos fixos do cenário CT-004.",
+      "trecho": "    // Formatos que o validador aceita mas o JavaScript não entende: já derrubaram a API com 500.\n    case 'fuso sem minutos': return { ...valido, inicio: '2031-01-01T10:00:00+03' }\n    case 'segundo bissexto': return { ...valido, inicio: '2031-12-31T23:59:60Z' }"
+    }
+  ],
+  "comoExecutar": [
+    "git clone https://github.com/AnaPLysyk/qa-api-node-playwright",
+    "cd qa-api-node-playwright",
+    "npm ci",
+    "npm test"
+  ],
+  "resultadoEsperado": "Os 37 testes passam. Se você desfizer a checagem de Number.isNaN no serviço, os exemplos \"fuso sem minutos\" e \"segundo bissexto\" do CT-004 falham com status 500 em vez de 400.",
+  "errosComuns": [
+    "Chamar de \"bug\" qualquer diferença sem dizer qual era o comportamento esperado.",
+    "Corrigir o sintoma (devolver 400 só para essa data) em vez da causa (checar toda data).",
+    "Corrigir sem criar teste: o defeito volta."
+  ],
+  "exercicio": "Em uma cópia local, remova a checagem Number.isNaN do serviço, rode npm test e descreva em três frases: qual foi a falha, qual o defeito e qual o erro humano provável.",
+  "perguntas": [
+    {
+      "pergunta": "Qual a diferença entre erro, defeito e falha?",
+      "resposta": "Erro é o engano humano; defeito é o problema no artefato (código, requisito) causado pelo erro; falha é o defeito aparecendo em execução. A falha é o que o teste observa."
+    },
+    {
+      "pergunta": "Teste prova que não há defeitos?",
+      "resposta": "Não. Teste mostra a presença de defeitos, não a ausência (um dos sete princípios do ISTQB). Por isso a estratégia fala em risco, não em garantia."
+    },
+    {
+      "pergunta": "Como você trata um bug que achou?",
+      "resposta": "Reproduzo com o menor caso possível, encontro a causa, corrijo, escrevo o teste que falharia antes da correção e confiro que ele passa depois."
+    }
+  ],
+  "referencias": [
+    "ISTQB CTFL 4.0.1, capítulo 1 (fundamentos de teste)"
+  ],
+  "estudo": [
+    "qa-api:estudo/13-defeitos-corrigidos.md"
+  ]
+}

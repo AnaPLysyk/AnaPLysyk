@@ -10,12 +10,14 @@ import { montarCompetencias } from "./competencias/pagina-competencias.js";
 import { montarProjetos } from "./projetos/pagina-projetos.js";
 import { montarLaboratorio } from "./laboratorio-qa/pagina-laboratorio.js";
 import { montarDocumentacao } from "./documentacao/pagina-documentacao.js";
+import { montarAprendizado } from "./aprendizado/pagina-aprendizado.js";
+import { montarCapitulo } from "./aprendizado/pagina-capitulo.js";
 import { el } from "./utils/elemento.js";
 
 const modulos = {
   "visao-geral": montarVisaoGeral, sobre: montarSobre, experiencia: montarExperiencia, formacao: montarFormacao,
   competencias: montarCompetencias, projetos: montarProjetos, "laboratorio-qa": montarLaboratorio,
-  documentacao: montarDocumentacao, contato: montarContato,
+  documentacao: montarDocumentacao, contato: montarContato, aprendizado: montarAprendizado, capitulo: montarCapitulo,
 };
 
 const pagina = document.body.dataset.pagina;
@@ -23,7 +25,7 @@ const principal = document.getElementById("conteudo");
 document.body.prepend(montarCabecalho(pagina));
 try {
   const perfil = await carregarPerfil();
-  modulos[pagina](perfil, principal);
+  await modulos[pagina](perfil, principal);
   principal.after(montarRodape(perfil));
   document.body.dataset.pronto = "true";
 } catch (erro) {

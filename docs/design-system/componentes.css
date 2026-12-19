@@ -55,3 +55,7 @@
 .aviso-erro{border:1px solid var(--vermelho);border-radius:var(--raio);padding:var(--espaco-4);background:rgba(255,82,108,.08)}
 @media (prefers-reduced-motion:reduce){.carregando,.esqueleto{animation:none}}
 .estado-acao{min-height:1.2em;font-size:var(--texto-pequeno);color:var(--suave);margin:0}
+
+/* ---------- Bloco de código ---------- */
+.comando{background:var(--grafite);border:1px solid var(--linha);border-radius:var(--raio-btn);padding:var(--espaco-4);overflow-x:auto;font-size:.9rem}
+.comando code{font-family:var(--mono)}

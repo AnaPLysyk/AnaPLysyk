@@ -1,0 +1,80 @@
+{
+  "numero": 28,
+  "slug": "investigacao-de-defeitos",
+  "grupo": "Entrega e qualidade contínua",
+  "titulo": "Investigação de defeitos",
+  "resumo": "Do sintoma à causa, com um caso real passo a passo.",
+  "conceito": "Investigar é reduzir o problema: reproduzir, isolar, achar a causa, corrigir, provar. O relatório de um bom defeito tem título, passos mínimos, resultado esperado e obtido, evidência e impacto. A pergunta central é \"por que isso aconteceu\", não \"como faço o teste passar\".",
+  "objetivo": "Seguir um método repetível e deixar a prova da correção no repositório.",
+  "quandoUsar": "Sempre que um teste falhar ou um bug chegar.",
+  "exemploReal": "Caso 1 (API): 500 com \"+03\". Reprodução: enviar inicio=2031-01-01T10:00:00+03. Causa: o validador aceitava, o Date não. Correção: checagem no service. Prova: exemplos do CT-004. Caso 2 (portfólio): dois títulos principais na visão geral. Reprodução: o PF-060 falhou com \"strict mode violation\". Causa: .map(cartaoDeProjeto) passava o índice como segundo argumento, virando o nível do título. Correção: arrow function explícita.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.service.ts",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/js/perfil/visao-geral.js",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/fixtures/contexto.ts",
+      "nota": "anexo de evidência"
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "src/modulos/agendamentos/agendamentos.service.ts",
+      "linhas": [
+        10,
+        17
+      ],
+      "explicacao": "Caso 1: a checagem que corrige a causa.",
+      "trecho": "    // Normaliza o horário para UTC: \"10:00-03:00\" e \"13:00Z\" são o mesmo instante e devem conflitar.\n    // O validador do Fastify aceita formatos que o Date não entende (ex.: \"+03\" sem minutos, \"23:59:60Z\").\n    // Sem esta checagem o toISOString() lançava RangeError e a API respondia 500 por culpa do cliente.\n    const instante = new Date(entrada.inicio)\n    if (Number.isNaN(instante.getTime())) {\n      throw new ErroDeNegocio(400, 'DADOS_INVALIDOS', 'O campo inicio não é uma data e hora válida.')\n    }\n    const inicio = instante.toISOString()"
+    },
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/js/perfil/visao-geral.js",
+      "linhas": [
+        27,
+        27
+      ],
+      "explicacao": "Caso 2: a correção do índice do map.",
+      "trecho": "      el(\"div\", { class: \"grade\" }, perfil.projetos.filter((p) => p.destaque).map((p) => cartaoDeProjeto(p, 3))),"
+    }
+  ],
+  "comoExecutar": [
+    "npx playwright test --trace on",
+    "npx playwright show-trace test-results/<pasta>/trace.zip"
+  ],
+  "resultadoEsperado": "Você consegue reproduzir o defeito antigo desfazendo a correção e ver o teste certo falhar.",
+  "errosComuns": [
+    "Corrigir sem reproduzir.",
+    "Aumentar tempo limite para \"resolver\" falha intermitente.",
+    "Fechar o bug sem teste."
+  ],
+  "exercicio": "Escreva o relatório de defeito completo do caso 2 em até dez linhas.",
+  "perguntas": [
+    {
+      "pergunta": "Como investigar um teste intermitente?",
+      "resposta": "Procuro a causa (espera, dado compartilhado, ordem). Retry e tempo maior escondem o defeito."
+    },
+    {
+      "pergunta": "O que há num bom relatório de bug?",
+      "resposta": "Título claro, passos mínimos, esperado versus obtido, evidência, ambiente e impacto."
+    },
+    {
+      "pergunta": "Como provar que corrigiu?",
+      "resposta": "Com o teste que falha antes da correção e passa depois."
+    }
+  ],
+  "referencias": [],
+  "estudo": [
+    "qa-api:estudo/12-investigar-falha.md",
+    "qa-api:estudo/13-defeitos-corrigidos.md"
+  ]
+}

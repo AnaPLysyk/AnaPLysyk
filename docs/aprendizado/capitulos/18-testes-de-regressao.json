@@ -1,0 +1,71 @@
+{
+  "numero": 18,
+  "slug": "testes-de-regressao",
+  "grupo": "Playwright e automação",
+  "titulo": "Testes de regressão",
+  "resumo": "A suíte inteira a cada mudança e cada defeito corrigido virando teste.",
+  "conceito": "Regressão garante que o que funcionava continua funcionando depois de uma mudança. Na prática: a suíte roda inteira em cada push e pull request, e todo defeito corrigido ganha um cenário que falharia sem a correção. É o que impede que a mesma falha volte.",
+  "objetivo": "Transformar cada defeito em proteção permanente.",
+  "quandoUsar": "Em cada mudança de código, e especialmente depois de refatorações.",
+  "exemploReal": "Ao dividir o CSS em arquivos, as fontes passaram a vir de um caminho errado (404). O PF-001, que falha com qualquer erro de console, apontou na hora. Ao modularizar o JS, a marcação de casos concluídos quebrou; um cenário a pegou e agora a protege.",
+  "arquivos": [
+    {
+      "repo": "portfolio",
+      "caminho": ".github/workflows/portfolio.yml",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": ".github/workflows/testes.yml",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "estudo/04-acessibilidade-ci-e-limites.md",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": ".github/workflows/testes.yml",
+      "linhas": [
+        3,
+        10
+      ],
+      "explicacao": "Executa em push na main, em pull request e sob demanda.",
+      "trecho": "on:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n\npermissions:\n  contents: read"
+    }
+  ],
+  "comoExecutar": [
+    "npm test",
+    "git log --oneline para ver os commits \"fix\" e o teste correspondente"
+  ],
+  "resultadoEsperado": "Toda mudança passa pela mesma suíte; um defeito reaberto faz um teste específico falhar.",
+  "errosComuns": [
+    "Suíte longa demais que ninguém roda.",
+    "Corrigir sem teste.",
+    "Regressão que só roda antes de um release."
+  ],
+  "exercicio": "Reintroduza de propósito o defeito do fuso sem minutos e identifique qual cenário falha.",
+  "perguntas": [
+    {
+      "pergunta": "O que é regressão?",
+      "resposta": "Defeito em algo que funcionava, causado por uma mudança."
+    },
+    {
+      "pergunta": "Como escolher o que entra no pacote de regressão?",
+      "resposta": "Pelo risco e pelo histórico de defeitos; automatize o que é estável e repetido."
+    },
+    {
+      "pergunta": "Teste de regressão é um tipo ou um objetivo?",
+      "resposta": "Um objetivo: reexecutar testes existentes após mudança."
+    }
+  ],
+  "referencias": [
+    "ISTQB CTFL 4.0.1, testes de confirmação e de regressão"
+  ],
+  "estudo": [
+    "qa-api:estudo/13-defeitos-corrigidos.md"
+  ]
+}

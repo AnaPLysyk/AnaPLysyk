@@ -1,0 +1,78 @@
+{
+  "numero": 19,
+  "slug": "testes-de-concorrencia",
+  "grupo": "Playwright e automação",
+  "titulo": "Testes de concorrência",
+  "resumo": "Vinte requisições simultâneas e a guarda determinística que o teste HTTP não substitui.",
+  "conceito": "Concorrência é duas ações acontecendo de forma sobreposta. O risco: duas reservas do mesmo horário passarem pela checagem antes de qualquer uma gravar. Um teste HTTP com várias requisições é uma tentativa empírica; ele não prova ausência de corrida. Uma guarda determinística (a função precisa ser síncrona) prova a propriedade estrutural.",
+  "objetivo": "Testar o que se consegue provar e dizer honestamente o que não se prova.",
+  "quandoUsar": "Quando uma regra depende de \"checar e depois gravar\".",
+  "exemploReal": "CT-008 dispara 20 criações do mesmo horário com Promise.all e confere exatamente um 201 e 19 respostas 409. A investigação mostrou que uma lacuna de um ciclo do event loop passou despercebida mesmo com 20 requisições; por isso o CT-010 chama criar duas vezes sem await e exige que criar não devolva uma Promise.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "tests/agendamentos/steps/agendamentos.steps.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/agendamentos/unit/atomicidade.spec.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "docs/estrategia-de-qualidade.md",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "tests/agendamentos/steps/agendamentos.steps.ts",
+      "linhas": [
+        123,
+        130
+      ],
+      "explicacao": "CT-008: vinte pedidos simultâneos para o mesmo profissional e horário.",
+      "trecho": "Quando('{int} clientes solicitam ao mesmo tempo o mesmo horário e o mesmo profissional', async ({ agendamentos, contexto }, quantidade: number) => {\n  const respostas = await Promise.all(\n    Array.from({ length: quantidade }, (_, i) => agendamentos.criar({ ...contexto.pedido, cliente: `Cliente ${i + 1}` })),\n  )\n  contexto.simultaneas = await Promise.all(\n    respostas.map(async (r) => ({ status: r.status(), corpo: (await r.json()) as Record<string, unknown> })),\n  )\n})"
+    },
+    {
+      "repo": "api",
+      "arquivo": "tests/agendamentos/unit/atomicidade.spec.ts",
+      "linhas": [
+        12,
+        21
+      ],
+      "explicacao": "CT-010: guarda determinística, sem depender de tempo.",
+      "trecho": "test('criar é síncrono: checagem e gravação não cedem o controle @CT-010', () => {\n  const servico = new ServicoDeAgendamentos(new RepositorioDeAgendamentos())\n  const pedido = criarPedidoUnico()\n\n  const primeiro = servico.criar(pedido)\n  expect(primeiro, 'criar devolve o agendamento, não uma Promise').not.toBeInstanceOf(Promise)\n\n  // Duas chamadas seguidas, sem await entre elas: a segunda já enxerga a primeira.\n  expect(() => servico.criar({ ...pedido, cliente: 'Outro cliente' })).toThrow(ErroDeNegocio)\n})"
+    }
+  ],
+  "comoExecutar": [
+    "npx playwright test --grep \"@CT-008|@CT-010\""
+  ],
+  "resultadoEsperado": "CT-008: um 201 e 19 respostas 409 HORARIO_INDISPONIVEL. CT-010 passa. Se você tornar criar assíncrono, CT-010 falha.",
+  "errosComuns": [
+    "Concluir \"sem corrida\" porque o teste passou.",
+    "Teste que depende de tempo.",
+    "Ignorar vários processos e banco real."
+  ],
+  "exercicio": "Insira await new Promise(setImmediate) entre checar e salvar e veja o CT-008 e o CT-010: o que cada um detecta?",
+  "perguntas": [
+    {
+      "pergunta": "Por que o CT-008 sozinho não basta?",
+      "resposta": "Porque uma janela curta pode não ser atingida por requisições HTTP; ele é empírico."
+    },
+    {
+      "pergunta": "O que muda com PostgreSQL?",
+      "resposta": "A garantia vem do banco: índice único parcial e transação, tratando a violação como 409."
+    },
+    {
+      "pergunta": "O teste prova ausência de corrida?",
+      "resposta": "Não. Prova uma propriedade estrutural e tenta empiricamente; as limitações estão documentadas."
+    }
+  ],
+  "referencias": [],
+  "estudo": [
+    "qa-api:estudo/15-concorrencia.md"
+  ]
+}

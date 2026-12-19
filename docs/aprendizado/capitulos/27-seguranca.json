@@ -1,0 +1,78 @@
+{
+  "numero": 27,
+  "slug": "seguranca",
+  "grupo": "Entrega e qualidade contínua",
+  "titulo": "Segurança",
+  "resumo": "Validação de entrada, erros sem vazamento e honestidade sobre o que a demonstração não tem.",
+  "conceito": "Segurança de aplicação reduz o que um atacante ou um erro pode causar. Para APIs, a lista OWASP API Security Top 10 (edição 2023) é um bom ponto de partida: autorização por objeto, autenticação, consumo de recursos, configuração insegura, entre outras. Para o frontend, o risco básico é XSS: nunca converter dados em HTML.",
+  "objetivo": "Aplicar o básico com consciência dos limites do projeto.",
+  "quandoUsar": "Em qualquer exposição de entrada: formulário, API, arquivo.",
+  "exemploReal": "A API recusa campos desconhecidos (additionalProperties: false), valida tipos e tamanhos, e devolve erro genérico no 500 sem vazar detalhes. Limitação documentada: não há autenticação nem autorização; qualquer pessoa com o id consulta ou cancela um agendamento. Em uma API real isso seria o risco de autorização por objeto. No frontend, o helper el() nunca usa innerHTML.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.schema.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "src/compartilhado/erros/erros.ts",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "docs/js/utils/elemento.js",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "src/modulos/agendamentos/agendamentos.schema.ts",
+      "linhas": [
+        39,
+        48
+      ],
+      "explicacao": "Entrada estrita: campos obrigatórios e nenhum campo desconhecido.",
+      "trecho": "  body: {\n    type: 'object',\n    required: ['cliente', 'profissional', 'inicio'],\n    additionalProperties: false,\n    properties: {\n      cliente: nome,\n      profissional: nome,\n      inicio: { type: 'string', format: 'date-time', description: 'Data e hora no formato ISO 8601. Precisa estar no futuro.' },\n    },\n    examples: [{ cliente: 'Maria Souza', profissional: 'Dra. Helena Prado', inicio: '2030-05-10T13:00:00.000Z' }],"
+    },
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/js/utils/elemento.js",
+      "linhas": [
+        1,
+        13
+      ],
+      "explicacao": "Texto vira nó com textContent: dados do JSON nunca são interpretados como HTML.",
+      "trecho": "// Cria elementos DOM sem innerHTML: todo texto entra por textContent, então nada é interpretado como HTML.\nexport function el(tag, atributos = {}, filhos = []) {\n  const no = document.createElement(tag);\n  for (const [chave, valor] of Object.entries(atributos)) {\n    if (valor === false || valor == null) continue;\n    if (chave === \"texto\") no.textContent = valor;\n    else no.setAttribute(chave, valor === true ? \"\" : valor);\n  }\n  for (const filho of [].concat(filhos)) {\n    if (filho == null) continue;\n    no.append(filho);\n  }\n  return no;"
+    }
+  ],
+  "comoExecutar": [
+    "npx playwright test --grep @CT-004 (API)"
+  ],
+  "resultadoEsperado": "Campos extras, datas impossíveis e nomes vazios recebem 400 com código DADOS_INVALIDOS e nunca 500.",
+  "errosComuns": [
+    "Confiar na validação do front.",
+    "Mensagem de erro com stack trace.",
+    "Dizer que a API é \"segura\" sem autenticação."
+  ],
+  "exercicio": "Liste três ameaças da OWASP API Top 10 que se aplicariam a esta API se ela tivesse login e explique um teste para cada.",
+  "perguntas": [
+    {
+      "pergunta": "O que é mass assignment?",
+      "resposta": "O cliente enviar campos que não deveria definir. Aqui, additionalProperties: false recusa campos desconhecidos."
+    },
+    {
+      "pergunta": "Por que não devolver detalhes de erro 500?",
+      "resposta": "Porque revelam estrutura interna ao atacante."
+    },
+    {
+      "pergunta": "Esta API é segura?",
+      "resposta": "É uma demonstração sem autenticação; está documentado. Aplicamos validação estrita, mas não afirmamos segurança de produção."
+    }
+  ],
+  "referencias": [
+    "OWASP API Security Top 10 (2023)"
+  ],
+  "estudo": []
+}

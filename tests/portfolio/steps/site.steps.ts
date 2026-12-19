@@ -128,3 +128,25 @@ Entao('o Swagger mostra pelo menos {int} operações', async ({ page }, minimo: 
 Entao('aparece o alerta {string}', async ({ page }, texto: string) => {
   await expect(page.getByRole('alert').filter({ hasText: texto })).toBeVisible()
 })
+
+// ---------- Central de aprendizado ----------
+
+const SECOES_DO_CAPITULO = ['Conceito', 'Objetivo', 'Quando utilizar', 'Exemplo real', 'Caminho dos arquivos', 'Código explicado', 'Como executar', 'Resultado esperado', 'Erros comuns', 'Exercício prático', 'Perguntas de entrevista']
+
+Entao('a lista mostra {int} capítulos', async ({ page }, total: number) => {
+  await expect(page.locator('.lista-capitulos > li')).toHaveCount(total)
+})
+
+Entao('o capítulo tem as seções obrigatórias na ordem', async ({ page }) => {
+  const titulos = await page.locator('#conteudo h2').allTextContents()
+  expect(titulos.slice(0, SECOES_DO_CAPITULO.length)).toEqual(SECOES_DO_CAPITULO)
+  await expect(page.locator('figure.trecho pre').first()).not.toBeEmpty()
+})
+
+Quando('marca o capítulo como estudado', async ({ page }) => {
+  await page.getByLabel(/Marcar como estudado/).check()
+})
+
+Entao('o capítulo continua marcado como estudado', async ({ page }) => {
+  await expect(page.getByLabel(/Marcar como estudado/)).toBeChecked()
+})
