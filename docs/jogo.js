@@ -250,18 +250,6 @@
         tecnologias: ["React", "TypeScript", "Fastify", "PostgreSQL", "Playwright", "Gherkin / BDD", "OpenAPI"]
       },
       links: [["Abrir o Prumo G3", "https://prumog3.onrender.com"]]
-    },
-    orq: {
-      moldura: "QA Orchestrator · ilustração do ciclo",
-      resumo: "Agente de QA em Docker que só executa o que cada projeto declarou. O desenho é uma ilustração, não uma tela.",
-      imagens: [],
-      facetas: {
-        desafio: "<p>Automatizar a rotina de QA sem virar um shell remoto: qualquer pedido fora do que o projeto declarou é recusado, com motivo.</p>",
-        construcao: "<p>O projeto declara o que pode rodar em <code>qa.project.json</code>. Cada execução gera JSON e Markdown com PASS, FAIL ou BLOCKED e a evidência.</p>",
-        testes: "<p>Modelos de suíte que separam API, banco e UI, com comandos para criar e verificar essa estrutura em outro projeto.</p>",
-        tecnologias: ["Node.js", "Docker", "Ruby / RSpec", "GitHub Actions"]
-      },
-      links: []
     }
   };
   var projetoAtual = "qa", facetaAtual = "desafio", imagemAtual = 0;
@@ -294,7 +282,7 @@
     var p = projetos[id];
     $("#resumo").textContent = p.resumo;
     $("#moldura-titulo").textContent = p.moldura;
-    $("#moldura").setAttribute("data-tipo", id === "orq" ? "ilustracao" : "app");
+    $("#moldura").setAttribute("data-tipo", "app");
     $("#links-projeto").innerHTML = p.links.map(function (l) { return "<a href=\"" + l[1] + "\">" + l[0] + "</a>"; }).join("");
     var mini = $("#miniaturas");
     mini.innerHTML = "";
@@ -307,9 +295,7 @@
       mini.appendChild(b);
     });
     mini.hidden = p.imagens.length === 0;
-    $("#ilustracao-orq").hidden = id !== "orq";
-    $("#vitrine-img").hidden = id === "orq";
-    if (id !== "orq") mostrarImagem(0);
+    mostrarImagem(0);
     escolherFaceta(facetaAtual);
     if (marcarVisto) marcarProjetoVisto(id);
   }

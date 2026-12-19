@@ -190,18 +190,6 @@ h1 span{display:block}
 .miniaturas button img{width:100%;height:100%;object-fit:cover;object-position:top}
 .miniaturas button:hover{opacity:1;transform:translateY(-2px)}
 .miniaturas button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--azul),0 0 24px -4px var(--azul)}
-.ilustracao-orq{position:absolute;inset:0;display:grid;align-content:center;gap:1.4rem;padding:2rem clamp(1rem,4vw,3rem);background:radial-gradient(70% 70% at 50% 0%,rgba(77,155,255,.2),transparent),#060912}
-.ilustracao-orq[hidden]{display:none}
-.ilustracao-orq ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem .6rem;counter-reset:o}
-.ilustracao-orq li{position:relative;counter-increment:o;padding-top:2.2rem;text-align:center;font:500 .78rem var(--mono);color:var(--azul-2)}
-.ilustracao-orq li::before{content:counter(o);position:absolute;left:50%;top:0;transform:translateX(-50%);width:1.7rem;height:1.7rem;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 0 1px var(--azul),0 0 16px -2px var(--azul);color:#fff}
-.ilustracao-orq li::after{content:"";position:absolute;left:calc(50% + 1.1rem);right:calc(-50% + 1.1rem);top:.85rem;height:1px;background:linear-gradient(90deg,var(--azul),transparent)}
-.ilustracao-orq li:nth-child(4n)::after{display:none}
-.ilustracao-orq p{display:flex;justify-content:center;gap:.8rem;margin:0}
-.ilustracao-orq p span{padding:.3rem .9rem;border-radius:var(--raio-btn);font:500 .72rem var(--mono);letter-spacing:.12em}
-.ilustracao-orq p span:nth-child(1){color:#6fe3a2;box-shadow:inset 0 0 0 1px rgba(111,227,162,.5)}
-.ilustracao-orq p span:nth-child(2){color:var(--rosa-2);box-shadow:inset 0 0 0 1px rgba(255,63,158,.5)}
-.ilustracao-orq p span:nth-child(3){color:#ffc65d;box-shadow:inset 0 0 0 1px rgba(255,198,93,.5)}
 .projetos{display:grid;gap:.2rem;margin-bottom:1.6rem}
 .projetos button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.5rem 0 .5rem 1.4rem;border:0;background:none;position:relative;color:var(--mudo);transition:color .3s,transform .3s}
 .projetos button b{font:650 clamp(1.5rem,2.6vw,2rem)/1.15 var(--titulo);letter-spacing:-.03em}
@@ -371,9 +359,6 @@ h1 span{display:block}
   .missao::before{font-size:10rem;top:1rem;right:.5rem}
   .projetos button b{font-size:1.8rem}
   .miniaturas button{width:4.4rem}
-  .ilustracao-orq ol{grid-template-columns:repeat(2,1fr)}
-  .ilustracao-orq li:nth-child(4n)::after{display:block}
-  .ilustracao-orq li:nth-child(2n)::after{display:none}
   .rota{padding:.5rem 0 0}
   .rota-fio{display:none}
   .rota-nos{grid-template-columns:1fr;gap:0;padding-left:1.7rem;position:relative}
@@ -455,3 +440,14 @@ h1 span{display:block}
 .evidencia:disabled:not(.defeito) .ev-acao{font-size:0;min-height:2.6rem}
 .evidencia:disabled:not(.defeito) .ev-acao svg{display:none}
 .evidencia.escolhida:not(.defeito) .ev-acao::before{content:"Sua escolha"}
+
+/* Resumo para recrutamento: o essencial antes das missões */
+.resumo-rh{padding:2.2rem var(--lado);display:grid;gap:1.2rem;border-block:1px solid var(--linha)}
+.resumo-rh h2{margin:0;font:600 .78rem var(--corpo);letter-spacing:.14em;text-transform:uppercase;color:var(--azul-2)}
+.resumo-rh dl{display:grid;grid-template-columns:1.2fr 2fr .7fr .7fr;gap:1.4rem;margin:0}
+.resumo-rh dt{font:600 .75rem var(--corpo);color:var(--mudo);margin-bottom:.3rem}
+.resumo-rh dd{margin:0;color:var(--texto);font:500 1rem/1.45 var(--corpo)}
+.resumo-rh dd a{color:var(--azul-2)}
+.resumo-rh .botao-fantasma{justify-self:start}
+@media (max-width:900px){.resumo-rh dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.resumo-rh dl{grid-template-columns:1fr}}
