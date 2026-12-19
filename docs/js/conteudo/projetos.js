@@ -1,5 +1,5 @@
 // Conteúdo da missão 2: os dois projetos apresentados, com telas, aspectos e links públicos.
-export var projetos = {
+export const projetos = {
   qa: {
     moldura: "Prumo QA",
     resumo: "Aplicativo desktop que reúne casos, planos, execuções e evidências de teste, com integração a Jira, Qase e GitHub.",

@@ -1,5 +1,5 @@
 // Conteúdo da missão 4: competências que o visitante pode abrir.
-export var competencias = [
+export const competencias = [
   { nome: "Automação E2E e de interface", texto: "Playwright, TypeScript, Page Object Model e cenários em Gherkin (BDD)." },
   { nome: "Testes de API e contratos", texto: "Playwright API e validação de contrato OpenAPI/Swagger." },
   { nome: "Dados", texto: "PostgreSQL, SQL, migrations versionadas e isolamento de dados de teste." },

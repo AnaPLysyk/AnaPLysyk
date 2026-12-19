@@ -140,7 +140,7 @@
 
   function dataCurta(iso) {
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return "data indisponível";
+    if (Number.isNaN(d.getTime())) return "data indisponível";
     return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(d) + " (Brasília)";
   }
 
@@ -161,7 +161,7 @@
     estado.hidden = true;
     var antigo = document.getElementById("ci-antigo");
     var dias = idadeEmDias(r.inicioDosTestes);
-    antigo.hidden = !(dias > DIAS_ATE_FICAR_ANTIGO);
+    antigo.hidden = dias <= DIAS_ATE_FICAR_ANTIGO;
     antigo.textContent = antigo.hidden ? "" : "Resultado antigo: esta execução tem " + Math.floor(dias) + " dias. É o último resultado publicado, não um resultado atual.";
     document.getElementById("ci-dados").hidden = false;
     var res = document.getElementById("ci-resultado");

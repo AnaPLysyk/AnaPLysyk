@@ -1,5 +1,5 @@
 // Conteúdo da missão 3: as oito etapas do método, cada uma com um exemplo fictício.
-export var etapas = [
+export const etapas = [
   { nome: "Requisito", texto: "Procuro o que está ambíguo, faltando ou impossível de testar.",
     exemplo: "<blockquote>RF-07: o cupom BEMVINDO dá 10% de desconto em pedidos acima de R$ 100,00.</blockquote><p class=\"nota\">Pergunto ao time: “acima de” inclui R$ 100,00 exatos? Vale para o frete? Soma com outros cupons?</p>" },
   { nome: "Análise de risco", texto: "O que custa mais se falhar decide onde testar primeiro.",
@@ -18,7 +18,7 @@ export var etapas = [
     exemplo: "<ul><li><b>RETESTE</b><span><span class=\"marca-ok\">PASS</span> CT-07.2 passou a negar o desconto</span></li><li><b>REGRESSÃO</b><span><span class=\"marca-ok\">PASS</span> CT-07.1, CT-07.3 e RF-08 seguem corretos</span></li><li><b>FECHAMENTO</b><span>Defeito encerrado com a evidência anexada.</span></li></ul>" }
 ];
 // Um ícone por etapa (traços de 24x24, desenhados para este projeto).
-export var iconesDasEtapas = [
+export const iconesDasEtapas = [
   "<path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M9.5 12h5M9.5 16h5\"/>",
   "<path d=\"M12 3 2.5 20h19z\"/><path d=\"M12 10v4.5M12 17.5v.01\"/>",
   "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2\"/>",

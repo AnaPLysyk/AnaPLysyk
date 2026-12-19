@@ -18,7 +18,7 @@ export function montarFluxo() {
   });
   navegarComSetas(lista, "button", function (_b, i) { mostrarEtapa(i); });
   window.addEventListener("resize", desenharFio);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenharFio);
+  void document.fonts?.ready.then(desenharFio);
   desenharFio();
 }
 

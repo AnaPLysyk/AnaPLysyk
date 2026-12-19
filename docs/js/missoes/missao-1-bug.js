@@ -36,6 +36,7 @@ export function montarRodadas() {
   botoes.forEach(function (b, i) { b.addEventListener("click", function () { mostrarCaso(i); }); });
   navegarComSetas(abas, "button", function (_b, i) { mostrarCaso(i); });
   mostrarCaso(0);
+  if (missaoConcluida(1)) $$("#casos button").forEach(function (b) { b.setAttribute("data-feito", ""); });
 }
 
 function mostrarCaso(i) {

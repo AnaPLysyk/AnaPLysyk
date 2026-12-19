@@ -1,5 +1,5 @@
 // Conteúdo da missão 1: dois casos fictícios (requisito + evidências + laudo).
-export var rodadas = [
+export const rodadas = [
   {
     titulo: "Cupom de desconto",
     requisito: "RF-07: o cupom BEMVINDO dá 10% de desconto em pedidos acima de R$ 100,00.",

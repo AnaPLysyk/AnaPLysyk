@@ -33,6 +33,13 @@ Funcionalidade: Missões e progresso
     E recarrega a página
     Então o contador de missões mostra "1/4"
 
+  @PF-015
+  Cenário: Os casos da missão 1 continuam marcados depois de recarregar
+    Quando a pessoa abre o portfólio
+    E conclui a missão 1
+    E recarrega a página
+    Então os 2 casos da missão 1 aparecem como concluídos
+
   @PF-013
   Cenário: Reiniciar apaga o progresso
     Quando a pessoa abre o portfólio

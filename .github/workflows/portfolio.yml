@@ -22,8 +22,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npm ci --ignore-scripts
+      - run: node_modules/.bin/playwright install --with-deps chromium
       - name: Validação estática
         run: npm run validar
       - name: Tipos

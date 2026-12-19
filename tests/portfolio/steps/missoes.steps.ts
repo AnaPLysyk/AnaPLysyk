@@ -29,3 +29,7 @@ Entao('as conquistas mostram {string}', async ({ portfolio }, valor: string) => 
 Entao('o laudo do caso {int} diz {string}', async ({ portfolio }, caso: number, texto: string) => {
   await expect(portfolio.bug.laudo(caso)).toContainText(texto)
 })
+
+Entao('os {int} casos da missão 1 aparecem como concluídos', async ({ portfolio }, quantidade: number) => {
+  await expect(portfolio.bug.casosConcluidos).toHaveCount(quantidade)
+})

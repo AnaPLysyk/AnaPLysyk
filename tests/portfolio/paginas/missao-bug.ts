@@ -3,9 +3,12 @@ import type { Locator, Page } from '@playwright/test'
 // Missão 01: o visitante lê o requisito e aponta qual evidência contradiz a regra.
 export class MissaoBug {
   private readonly regiao: Locator
+  // O marcador de concluído é o atributo data-feito (não há texto visível para consultar).
+  readonly casosConcluidos: Locator
 
   constructor(private readonly page: Page) {
     this.regiao = page.getByRole('region', { name: 'Encontre o bug' })
+    this.casosConcluidos = this.regiao.getByRole('tab').and(page.locator('[data-feito]'))
   }
 
   async abrirCaso(numero: number) {

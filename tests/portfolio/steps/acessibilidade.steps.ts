@@ -32,7 +32,7 @@ Quando('foca a etapa {string}', async ({ portfolio }, etapa: string) => {
 Entao('o elemento focado tem indicador de foco visível', async ({ page }) => {
   const contorno = await page.locator(':focus').evaluate((elemento) => {
     const estilo = getComputedStyle(elemento)
-    return { estilo: estilo.outlineStyle, largura: parseFloat(estilo.outlineWidth) }
+    return { estilo: estilo.outlineStyle, largura: Number.parseFloat(estilo.outlineWidth) }
   })
   expect(contorno.estilo).not.toBe('none')
   expect(contorno.largura).toBeGreaterThan(0)
