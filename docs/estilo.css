@@ -717,7 +717,7 @@ details.recolhe>summary:focus-visible{outline:3px solid var(--rosa-2);outline-of
 @media (pointer:coarse),(max-width:1100px){
   .rodape a{display:inline-flex;align-items:center;min-height:44px}
   .links-cartao a,.proxima a{min-height:44px;display:inline-flex;align-items:center}
-  .arena-texto .botao,.premio-corpo a{min-height:44px}
+  .arena-texto .botao,.premio-corpo a{min-height:44px} .facetas button,.etapa-nav button,.comp,.casos button{min-height:44px}
 }
 @media (max-width:1100px){
   .topo{padding-bottom:0}

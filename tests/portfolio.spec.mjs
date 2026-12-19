@@ -46,7 +46,7 @@ test.describe("estrutura e conteúdo", () => {
     await expect(page.locator("nav.progresso")).toHaveAttribute("aria-label", /.+/);
     const rotulos = await page.locator("#trilha a").evaluateAll((as) => as.map((a) => a.getAttribute("aria-label")));
     expect(rotulos).toHaveLength(4);
-    rotulos.forEach((r, i) => expect(r).toMatch(new RegExp(`^Missão ${i + 1}: `)));
+    rotulos.forEach((r, i) => expect(r).toMatch(new RegExp(`^Missão 0${i + 1}: `)));
     await expect(page.locator("main#conteudo")).toHaveAttribute("tabindex", "-1");
     await expect(page.locator("#missoes")).toHaveAttribute("tabindex", "-1");
     await expect(page.locator('a.pular[href="#conteudo"]')).toHaveCount(1);
@@ -290,7 +290,7 @@ test.describe("rodada 2", () => {
       // completa a Missão 4 e confere que o progresso aparece sem o contador
       for (const i of [0, 1, 2]) await page.locator(".comp").nth(i).click();
       await expect(page.locator("#trilha a[data-feito]")).toHaveCount(1);
-      await expect(page.locator("#trilha a").nth(3)).toHaveAttribute("aria-label", /^Missão 4: .*\(concluída\)$/);
+      await expect(page.locator("#trilha a").nth(3)).toHaveAttribute("aria-label", /^Missão 04: .*\(concluída\)$/);
       await expect(page.locator("#resumo-conquistas")).toHaveText("1/4");
       const alvo = await page.locator("#trilha a").nth(3).boundingBox();
       expect(alvo.width).toBeGreaterThanOrEqual(43.5);

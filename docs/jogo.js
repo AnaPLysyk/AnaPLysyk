@@ -38,7 +38,7 @@
     $$("#trilha a").forEach(function (a) {
       var feito = !!memoria[a.dataset.passo];
       if (feito) { total++; a.setAttribute("data-feito", ""); } else { a.removeAttribute("data-feito"); }
-      a.setAttribute("aria-label", "Missão " + a.dataset.passo + ": " + a.textContent.replace(/^\d+/, "").trim() + (feito ? " (concluída)" : ""));
+      a.setAttribute("aria-label", "Missão 0" + a.dataset.passo + ": " + a.textContent.replace(/^\d+/, "").trim() + (feito ? " (concluída)" : ""));
     });
     $("#trilha").style.setProperty("--pct", total * 25);
     $("#contador").innerHTML = "<b>" + total + "</b>/4";
