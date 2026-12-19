@@ -732,3 +732,32 @@ details.recolhe>summary:focus-visible{outline:3px solid var(--rosa-2);outline-of
   html{scroll-padding-top:8.6rem}
   .heroi{padding-top:9rem}
 }
+
+/* ---------- Rodada 2: header numa linha (1101–1440) e alvos de toque ---------- */
+@media (min-width:1101px) and (max-width:1440px){
+  .topo{flex-wrap:nowrap;gap:.6rem;padding-inline:clamp(1rem,2.2vw,2rem)}
+  .contador{display:none}
+  .marca{font-size:.92rem}
+  .secoes-topo{gap:0;padding:.2rem}
+  .secoes-topo a{padding:.35rem .5rem;font-size:.78rem}
+  .trilha{gap:0}
+  .trilha a{padding:.4rem .35rem}
+  .topo>.botao-fantasma{padding:.5rem .8rem;font-size:.85rem}
+  .progresso{gap:.4rem}
+}
+@media (min-width:1101px) and (max-width:1180px){
+  .marca span{display:none}
+  .secoes-topo a{padding:.35rem .4rem;font-size:.75rem}
+}
+@media (max-width:1100px){
+  .marca{min-width:44px;min-height:44px;justify-content:center}
+  .trilha a{min-width:44px;min-height:44px;justify-content:center}
+  .rodape a{min-width:44px;justify-content:center}
+}
+@media (max-width:480px){
+  .topo{gap:.3rem;padding-inline:.75rem}
+  .contador{display:none}
+  .trilha a{padding:.5rem 0}
+  .topo>.botao-fantasma{padding:.45rem .7rem;min-height:44px}
+}
+@media (max-width:360px){.topo>.botao-fantasma{display:none}}

@@ -19,7 +19,7 @@
       var quadro = document.createElement("iframe");
       quadro.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
       quadro.title = titulo;
-      quadro.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      quadro.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       quadro.allowFullscreen = true;
       quadro.referrerPolicy = "strict-origin-when-cross-origin";
       caixa.replaceChildren(quadro);

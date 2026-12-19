@@ -283,7 +283,7 @@
     $("#resumo").textContent = p.resumo;
     $("#moldura-titulo").textContent = p.moldura;
     $("#moldura").setAttribute("data-tipo", "app");
-    $("#links-projeto").innerHTML = p.links.map(function (l) { return "<a href=\"" + l[1] + "\">" + l[0] + "</a>"; }).join("");
+    $("#links-projeto").innerHTML = p.links.map(function (l) { return "<a href=\"" + l[1] + "\" rel=\"noopener noreferrer\">" + l[0] + "</a>"; }).join("");
     var mini = $("#miniaturas");
     mini.innerHTML = "";
     p.imagens.forEach(function (im, k) {
