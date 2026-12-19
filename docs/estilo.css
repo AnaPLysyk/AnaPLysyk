@@ -688,3 +688,14 @@ h1 span{display:block}
   .secoes-topo a:hover,.secoes-topo a:focus-visible{background:rgba(77,155,255,.16);color:#fff}
 }
 @media (min-width:1101px) and (max-width:1320px){.secoes-topo a{padding:.4rem .6rem;font-size:.82rem}.contador{display:none}}
+
+/* Missão 04: trajetória de trabalho */
+.trajeto{list-style:none;margin:1.2rem 0;padding:0 0 0 1.2rem;position:relative;display:grid;gap:1rem}
+.trajeto::before{content:"";position:absolute;left:.3rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--azul),var(--violeta) 70%,transparent)}
+.trajeto li{position:relative;display:grid;gap:.15rem;font-size:.9rem;line-height:1.5;color:var(--suave)}
+.trajeto li::before{content:"";position:absolute;left:-1.2rem;top:.35rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--fundo);box-shadow:0 0 0 2px var(--azul)}
+.trajeto li:first-child::before{background:var(--azul)}
+.trajeto-quando{font:500 .75rem var(--mono);color:var(--azul-2)}
+.trajeto-quando.pendente{color:var(--ouro-2)}
+.trajeto b{font:650 1.02rem var(--titulo);color:var(--texto)}
+.trajeto-onde{color:var(--azul-2);font-weight:600}
