@@ -1,0 +1,77 @@
+{
+  "numero": 11,
+  "slug": "playwright",
+  "grupo": "Playwright e automação",
+  "titulo": "Playwright",
+  "resumo": "Configuração, projetos, webServer e relatórios, na API e no portfólio.",
+  "conceito": "Playwright é uma biblioteca de automação e teste do navegador que também faz requisições HTTP sem navegador. O playwright.config.ts define projetos (conjuntos de testes com opções próprias), o servidor que precisa subir antes dos testes (webServer), execução paralela, relatórios e rastros. Nenhum teste precisa abrir porta na mão.",
+  "objetivo": "Ler um playwright.config.ts e saber o que cada bloco decide.",
+  "quandoUsar": "Em qualquer projeto de automação de interface ou de API.",
+  "exemploReal": "Na API, três projetos: cenarios (Gherkin via HTTP), unidade (guarda sem HTTP) e contrato (conformidade com o openapi.json). O webServer sobe a API vazia na porta 3100 antes dos testes e a derruba depois. Não há retry: teste instável é defeito.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "playwright.config.ts",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "playwright.config.ts",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "playwright.config.ts",
+      "linhas": [
+        12,
+        38
+      ],
+      "explicacao": "Projetos, paralelismo, relatórios e o webServer que sobe a API para os testes.",
+      "trecho": "export default defineConfig({\n  // Dois projetos: os cenários Gherkin (HTTP contra a API) e as guardas de unidade (sem HTTP).\n  projects: [\n    { name: 'cenarios', testDir: pastaGerada },\n    { name: 'unidade', testDir: 'tests/agendamentos/unit' },\n    { name: 'contrato', testDir: 'tests/agendamentos/contrato' },\n  ],\n  // Cenários independentes: rodam em paralelo para provar que um não depende do outro.\n  fullyParallel: true,\n  workers: process.env.CI ? 2 : undefined,\n  forbidOnly: !!process.env.CI,\n  reporter: [\n    // No CI, o reporter 'github' marca no próprio commit/PR o cenário que falhou.\n    process.env.CI ? ['github'] : ['list'],\n    ['html', { open: 'never', outputFolder: 'playwright-report' }],\n    ['json', { outputFile: 'test-results/resultado.json' }],\n  ],\n  use: { baseURL: `http://127.0.0.1:${porta}` },\n  // Sobe a API sozinha (em memória, vazia) antes dos testes e a derruba no fim.\n  webServer: {\n    command: 'npm start',\n    url: `http://127.0.0.1:${porta}/api/v1/saude`,\n    reuseExistingServer: false,\n    timeout: 30_000,\n    env: { PORT: String(porta), HOST: '127.0.0.1', NODE_ENV: 'test' },\n  },\n})"
+    },
+    {
+      "repo": "portfolio",
+      "arquivo": "playwright.config.ts",
+      "linhas": [
+        15,
+        29
+      ],
+      "explicacao": "Três navegadores de desktop e três emulações de aparelho; retries: 0 de propósito.",
+      "trecho": "  // Desktop: a suíte inteira nos três motores. Celular e tablet: EMULAÇÃO (viewport, user agent e toque do Playwright),\n  // só com as páginas do site profissional (@PF-06x em diante). Emulação não é aparelho físico.\n  projects: [\n    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 850 } } },\n    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1366, height: 850 } } },\n    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1366, height: 850 } } },\n    { name: 'android-chrome-emulado', grep: SO_SITE, use: { ...devices['Pixel 7'] } },\n    { name: 'iphone-safari-emulado', grep: SO_SITE, use: { ...devices['iPhone 14'] } },\n    { name: 'tablet-emulado', grep: SO_SITE, use: { ...devices['iPad (gen 7)'] } },\n  ],\n  fullyParallel: true,\n  workers: process.env.CI ? 2 : undefined,\n  forbidOnly: !!process.env.CI,\n  // Sem retry de propósito: teste instável é defeito a corrigir, não a esconder.\n  retries: 0,"
+    }
+  ],
+  "comoExecutar": [
+    "npm test",
+    "npx playwright test --project=contrato",
+    "npm run test:relatorio"
+  ],
+  "resultadoEsperado": "Os projetos rodam em paralelo; o relatório HTML fica em playwright-report/ e o JSON em test-results/resultado.json.",
+  "errosComuns": [
+    "Usar retries para esconder instabilidade.",
+    "Esperar com tempo fixo (waitForTimeout) em vez de condição.",
+    "Compartilhar dados entre testes e depender da ordem."
+  ],
+  "exercicio": "Adicione um projeto novo na API que rode só os testes marcados @CT-001 e confira com --list.",
+  "perguntas": [
+    {
+      "pergunta": "Por que sem retry?",
+      "resposta": "Retry esconde teste instável. Corrijo a espera ou o isolamento em vez de repetir."
+    },
+    {
+      "pergunta": "O que é webServer?",
+      "resposta": "Um comando que o Playwright executa para subir a aplicação antes dos testes e derrubar depois."
+    },
+    {
+      "pergunta": "Como testar API com Playwright?",
+      "resposta": "Com APIRequestContext (a fixture request), sem abrir navegador."
+    }
+  ],
+  "referencias": [
+    "Playwright (documentação oficial)"
+  ],
+  "estudo": [
+    "qa-api:estudo/08-playwright-para-api.md"
+  ]
+}

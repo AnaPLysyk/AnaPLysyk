@@ -1,0 +1,56 @@
+/* ---------- Tablet ---------- */
+@media (max-width:1100px){
+  .heroi{grid-template-columns:1fr;padding-top:7rem}
+  .palco-orbe{order:-1;width:min(100%,32rem);margin-bottom:-1rem}
+  .heroi-texto{max-width:42rem}
+  .evidencias{grid-template-columns:1fr 1fr}
+  .vitrine,.trajetoria,.perfil{grid-template-columns:1fr}
+  .etapa-grade{grid-template-columns:minmax(0,1fr)}
+  .laudo{grid-template-columns:1fr}
+  .regressao{grid-template-columns:1fr}
+  .moldura{transform:none}
+  .rolar{display:none}
+}
+@media (max-width:900px){
+  .trilha span{display:none}
+  .trilha a{padding:.5rem .5rem}
+}
+/* ---------- Celular ---------- */
+@media (max-width:720px){
+  .trilha a,.facetas button,.etapa-nav button,.comp,.links a,.casos button,.botao-fantasma{min-height:2.75rem}
+  html{scroll-padding-top:4.8rem}
+  .topo{padding:.5rem var(--lado)}
+  .marca span,.contador{display:none}
+  .botao-fantasma.topo-perfil,.topo>.botao-fantasma{padding:.45rem .9rem;font-size:.82rem}
+  .heroi{padding-top:6.2rem;padding-bottom:3rem;min-height:auto}
+  .palco-orbe{width:min(86%,22rem)}
+  .acoes .botao,.acoes .botao-fantasma{flex:1 1 100%}
+  .evidencias{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .missao::before{font-size:10rem;top:1rem;right:.5rem}
+  .projetos button b{font-size:1.8rem}
+  .miniaturas button{width:4.4rem}
+  .rota{padding:.5rem 0 0}
+  .rota-fio{display:none}
+  .rota-nos{grid-template-columns:1fr;gap:0;padding-left:1.7rem;position:relative}
+  .rota-nos::before{content:"";position:absolute;left:1.7rem;top:1.7rem;bottom:1.7rem;width:2px;background:var(--linha-forte)}
+  .rota-nos li{justify-content:flex-start}
+  .rota-nos button{flex-direction:row;gap:1rem;width:100%;padding:.55rem 0;text-align:left}
+  .no{flex:none;width:3rem;height:3rem;margin-left:-1.5rem}
+  .nome-no{text-align:left}
+  .nome-no small{display:inline;margin:0 .5rem 0 0}
+  .etapa{margin-top:2rem}
+  .tri{grid-template-columns:1fr}
+  .faixa{margin-left:calc(var(--i)*.9rem);flex-wrap:wrap}
+  .faixa-nome{min-width:0;flex-basis:100%}
+  .perfil h2{font-size:3.3rem}
+  .proxima{text-align:left}
+}
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .revela{opacity:1;transform:none}
+  .orbe-camada,.moldura{transform:none !important}
+  .rolar span{animation:none}
+}

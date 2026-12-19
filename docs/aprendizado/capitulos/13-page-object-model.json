@@ -1,0 +1,79 @@
+{
+  "numero": 13,
+  "slug": "page-object-model",
+  "grupo": "Playwright e automação",
+  "titulo": "Page Object Model",
+  "resumo": "Uma classe por parte da interface; os steps pedem ações, não seletores.",
+  "conceito": "POM encapsula a interação com uma página ou parte dela em uma classe: seletores e ações ficam ali; os steps só dizem o que fazer. Quando a interface muda, corrige-se um arquivo. POM serve apenas para interface; teste de API usa um cliente de API, não POM.",
+  "objetivo": "Separar quem conhece a tela (page object) de quem conta a história (steps).",
+  "quandoUsar": "Em testes de interface com mais de um cenário usando os mesmos elementos.",
+  "exemploReal": "A classe PaginaDoSite sabe localizar o título e o menu, abre uma página e espera o conteúdo montado pelo JSON. Os steps do menu mobile só chamam botaoMenu e linkDoMenu.",
+  "arquivos": [
+    {
+      "repo": "portfolio",
+      "caminho": "tests/portfolio/paginas/site.ts",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "tests/portfolio/steps/site.steps.ts",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "tests/portfolio/paginas/portfolio.ts",
+      "nota": "agrega as partes da página de missões"
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "portfolio",
+      "arquivo": "tests/portfolio/paginas/site.ts",
+      "linhas": [
+        1,
+        23
+      ],
+      "explicacao": "Locators por papel e nome acessível; abrir() espera body[data-pronto].",
+      "trecho": "import type { Locator, Page } from '@playwright/test'\n\n// Páginas profissionais do site (visão geral, sobre, experiência...). Só encapsula a interface.\nexport class PaginaDoSite {\n  readonly titulo: Locator\n  readonly botaoMenu: Locator\n  readonly menu: Locator\n\n  constructor(private readonly page: Page) {\n    this.titulo = page.getByRole('heading', { level: 1 })\n    this.botaoMenu = page.getByRole('button', { name: /menu/i })\n    this.menu = page.getByRole('navigation', { name: 'Principal' })\n  }\n\n  async abrir(arquivo: string) {\n    await this.page.goto(`/${arquivo}`)\n    await this.page.locator('body[data-pronto=\"true\"]').waitFor() // o conteúdo é montado a partir do JSON\n  }\n\n  linkDoMenu(nome: string): Locator {\n    return this.menu.getByRole('link', { name: nome, exact: true })\n  }\n}"
+    },
+    {
+      "repo": "portfolio",
+      "arquivo": "tests/portfolio/steps/site.steps.ts",
+      "linhas": [
+        12,
+        22
+      ],
+      "explicacao": "Steps pequenos, sem seletor: tudo vem do page object.",
+      "trecho": "Quando('abre o menu pelo botão', async ({ page }) => {\n  await new PaginaDoSite(page).botaoMenu.click()\n})\n\nQuando('pressiona Esc no menu', async ({ page }) => {\n  await page.keyboard.press('Escape')\n})\n\nQuando('escolhe {string} no menu', async ({ page }, nome: string) => {\n  await new PaginaDoSite(page).linkDoMenu(nome).click()\n})"
+    }
+  ],
+  "comoExecutar": [
+    "npm test (portfólio)",
+    "npx playwright test --grep @PF-063"
+  ],
+  "resultadoEsperado": "O PF-063 abre o menu em 320 e 390 pixels, confere aria-expanded, navega e fecha com Esc.",
+  "errosComuns": [
+    "Colocar asserções dentro do page object.",
+    "Seletores CSS frágeis em vez de papel e nome acessível.",
+    "Um page object gigante para o site inteiro."
+  ],
+  "exercicio": "Crie um page object para a página de contato e escreva um cenário que confira o e-mail.",
+  "perguntas": [
+    {
+      "pergunta": "Quando NÃO usar POM?",
+      "resposta": "Em testes de API: aí o equivalente é o cliente de API."
+    },
+    {
+      "pergunta": "Por que getByRole em vez de CSS?",
+      "resposta": "Reflete como a pessoa usa a página e ainda força nomes acessíveis."
+    },
+    {
+      "pergunta": "POM guarda asserções?",
+      "resposta": "Evito: o page object expõe elementos e ações; a asserção fica no step."
+    }
+  ],
+  "referencias": [],
+  "estudo": [
+    "portfolio:estudo/02-page-object-model.md"
+  ]
+}

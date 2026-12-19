@@ -1,0 +1,62 @@
+/* Design System · Componentes
+   Só usa variáveis de tokens.css. Cada bloco documenta o estado que mais importa (foco, desabilitado, erro). */
+
+/* ---------- Botões ---------- */
+.botao-fantasma{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border-radius:var(--raio-btn);background:rgba(5,7,13,.55);color:var(--texto);text-decoration:none;font-weight:600;font-size:.95rem;box-shadow:inset 0 0 0 1px var(--linha-forte);transition:box-shadow .25s,background .25s,color .25s}
+.botao-fantasma:hover{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--azul-2);color:#fff}
+.botao{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border-radius:var(--raio-btn);border:0;color:#04101f;text-decoration:none;font-weight:600;font-size:.95rem;background:var(--azul);transition:background .25s}
+.botao:hover{color:#04101f;background:var(--azul-2)}
+.botao:disabled,.botao-fantasma:disabled,.botao[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.botao,.botao-fantasma{min-height:var(--alvo-toque)}
+
+/* ---------- Cartões, selos e etiquetas ---------- */
+.cartao{background:var(--vidro);border:1px solid var(--linha);border-radius:var(--raio);padding:1.25rem;min-width:0}
+.cartao h2,.cartao h3,.titulo-cartao{font-size:1.15rem;margin:0 0 .6rem;letter-spacing:-.01em}
+.cartao p{color:var(--suave);font-size:.98rem}
+.cartao-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.selo{display:inline-block;font:600 .75rem var(--mono);color:var(--azul-2);border:1px solid var(--linha-forte);border-radius:99px;padding:.15rem .7rem;margin:0 0 .8rem}
+.selo-dev{color:var(--rosa-2)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1rem;padding:0}
+.etiquetas li{font:500 .78rem var(--mono);background:rgba(77,155,255,.1);border-radius:6px;padding:.2rem .55rem;color:var(--azul-2)}
+.erro,.aviso{color:var(--rosa-2)}
+
+/* ---------- Navegação (menu do site) ---------- */
+.menu-botao{display:none;min-width:2.75rem;min-height:2.75rem;background:transparent;border:1px solid var(--linha-forte);border-radius:var(--raio-btn);align-items:center;justify-content:center}
+.menu-icone,.menu-icone::before,.menu-icone::after{display:block;width:1.2rem;height:2px;background:var(--texto);content:"";position:relative}
+.menu-icone::before{position:absolute;top:-6px}.menu-icone::after{position:absolute;top:6px}
+.menu-principal ul{display:flex;gap:.1rem;list-style:none;margin:0;padding:0}
+.menu-principal a{display:block;padding:.5rem .65rem;color:var(--suave);text-decoration:none;font-size:.88rem;border-radius:6px}
+.menu-principal a:hover,.menu-principal a[aria-current]{color:#fff}
+.menu-principal a[aria-current]{box-shadow:inset 0 -2px var(--azul)}
+
+/* Menu no celular e tablet: vira painel aberto pelo botão */
+@media (max-width:1100px){
+  .menu-botao{display:inline-flex}
+  .menu-principal{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,7,13,.97);border-bottom:1px solid var(--linha);padding:.5rem max(var(--lado),env(safe-area-inset-left)) 1rem;max-height:calc(100dvh - 4rem);overflow-y:auto;overscroll-behavior:contain}
+  .menu-principal.aberto{display:block}
+  .menu-principal ul{flex-direction:column}
+  .menu-principal a{min-height:2.75rem;display:flex;align-items:center;font-size:1rem}
+}
+
+/* ---------- Formulários ---------- */
+.campo{display:grid;gap:var(--espaco-2);margin-bottom:var(--espaco-4)}
+.campo label{font-weight:600}
+.campo .dica{color:var(--suave);font-size:var(--texto-pequeno)}
+.campo input,.campo select,.campo textarea{font:inherit;color:var(--texto);background:var(--grafite);border:1px solid var(--linha-forte);border-radius:var(--raio-btn);padding:var(--espaco-3);min-height:var(--alvo-toque);width:100%}
+.campo input:focus-visible,.campo select:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--rosa-2);outline-offset:2px}
+.campo [aria-invalid="true"]{border-color:var(--vermelho)}
+.campo .mensagem-erro{color:var(--rosa-2);font-size:var(--texto-pequeno)}
+
+/* ---------- Estados de carregamento e erro ---------- */
+output{display:block}
+.carregando{display:inline-block;width:1.4rem;height:1.4rem;border:3px solid var(--linha-forte);border-top-color:var(--azul-2);border-radius:50%;animation:ds-giro .8s linear infinite}
+@keyframes ds-giro{to{transform:rotate(360deg)}}
+.esqueleto{height:1rem;border-radius:6px;background:linear-gradient(90deg,var(--grafite-2),var(--linha),var(--grafite-2));background-size:200% 100%;animation:ds-brilho 1.4s linear infinite}
+@keyframes ds-brilho{to{background-position:-200% 0}}
+.aviso-erro{border:1px solid var(--vermelho);border-radius:var(--raio);padding:var(--espaco-4);background:rgba(255,82,108,.08)}
+@media (prefers-reduced-motion:reduce){.carregando,.esqueleto{animation:none}}
+.estado-acao{min-height:1.2em;font-size:var(--texto-pequeno);color:var(--suave);margin:0}
+
+/* ---------- Bloco de código ---------- */
+.comando{background:var(--grafite);border:1px solid var(--linha);border-radius:var(--raio-btn);padding:var(--espaco-4);overflow-x:auto;font-size:.9rem}
+.comando code{font-family:var(--mono)}

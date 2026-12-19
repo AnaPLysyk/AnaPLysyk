@@ -1,0 +1,27 @@
+/* Design System · Tokens
+   Única fonte de cores, tipografia, espaçamento, raios e movimento. Mudou um valor aqui, mudou no site todo.
+   Breakpoints (media queries não aceitam variáveis, então ficam documentados aqui e no README):
+     celular grande  >= 400px · tablet >= 720px · notebook >= 1100px · telas largas >= 1440px */
+:root{
+  --fundo:#05070d;--grafite:#0c111b;--grafite-2:#131a28;--vidro:rgba(16,23,38,.62);
+  --linha:rgba(140,175,255,.16);--linha-forte:rgba(140,175,255,.34);
+  --texto:#e9eefb;--suave:#9fb1cf;--mudo:#8396b6;
+  --azul:#4d9bff;--azul-2:#8cc4ff;--rosa:#ff3f9e;--rosa-2:#ff7ab9;--violeta:#8a4dff;
+  --titulo:"Inter","Segoe UI",system-ui,sans-serif;
+  --corpo:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --vermelho:#ff526c;--raio:12px;--raio-btn:8px;--lado:clamp(1.25rem,5vw,5rem);
+  --px:0;--py:0;
+  /* Espaçamento (escala de 4px) */
+  --espaco-1:.25rem;--espaco-2:.5rem;--espaco-3:.75rem;--espaco-4:1rem;--espaco-5:1.5rem;--espaco-6:2rem;--espaco-7:3rem;--espaco-8:4rem;
+  /* Tipografia */
+  --texto-pequeno:.82rem;--texto-base:1.0625rem;--texto-lead:clamp(1.05rem,1.6vw,1.3rem);--texto-h2:clamp(1.5rem,3vw,2.2rem);--texto-h1:clamp(2.2rem,6vw,4rem);
+  /* Movimento */
+  --duracao-rapida:.15s;--duracao:.25s;--curva:cubic-bezier(.2,.7,.2,1);
+  /* Alvo de toque mínimo (WCAG 2.2, critério 2.5.8; usamos o tamanho recomendado de 44px) */
+  --alvo-toque:2.75rem;
+  --sucesso:#4ade80;
+}
+
+/* Quem pede menos movimento não vê transições nem animações dos componentes. */
+@media (prefers-reduced-motion:reduce){:root{--duracao-rapida:0s;--duracao:0s}}

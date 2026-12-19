@@ -1,0 +1,82 @@
+{
+  "numero": 2,
+  "slug": "istqb-e-bstqb",
+  "grupo": "Fundamentos",
+  "titulo": "ISTQB e BSTQB",
+  "resumo": "O vocabulário e a estrutura do CTFL 4.0.1, aplicados ao que o projeto realmente faz.",
+  "conceito": "O ISTQB (International Software Testing Qualifications Board) define o syllabus Foundation Level (CTFL) usado no mundo todo. O BSTQB é o board brasileiro, membro do ISTQB, que oferece o exame em português. O CTFL 4.0.1 se organiza em seis capítulos: fundamentos de teste; teste ao longo do ciclo de vida; teste estático; análise e modelagem de testes; gerenciamento das atividades de teste; ferramentas de apoio. Este capítulo é um mapa de estudo, não uma certificação: nenhuma certificação é declarada neste portfólio.",
+  "objetivo": "Saber localizar cada técnica e conceito do syllabus em um exemplo concreto do próprio código.",
+  "quandoUsar": "Ao estudar para o CTFL e ao responder em entrevista usando o vocabulário que o recrutador conhece.",
+  "exemploReal": "A suíte da API usa partição de equivalência (cada problema de entrada é uma classe: cliente ausente, data mal formatada, campo desconhecido), análise de valor limite (nome com 1, 2, 80 e 81 caracteres), transição de estado (confirmado para cancelado) e testes baseados em risco (a matriz liga cada teste a um risco).",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "tests/utils/dados.ts",
+      "nota": "partições de equivalência"
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/agendamentos/features/agendamentos.feature",
+      "nota": "valor limite no CT-011"
+    },
+    {
+      "repo": "api",
+      "caminho": "docs/estrategia-de-qualidade.md",
+      "nota": "técnicas e riscos"
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "tests/utils/dados.ts",
+      "linhas": [
+        33,
+        41
+      ],
+      "explicacao": "Cada \"case\" é uma classe de entrada inválida; um representante por classe basta para a partição de equivalência.",
+      "trecho": "// Parte de um pedido válido e estraga exatamente uma coisa, para o teste provar qual validação funcionou.\nexport function criarPedidoInvalido(valido: PedidoDeAgendamento, problema: ProblemaDoPedido): unknown {\n  switch (problema) {\n    case 'cliente ausente': return { profissional: valido.profissional, inicio: valido.inicio }\n    case 'profissional ausente': return { cliente: valido.cliente, inicio: valido.inicio }\n    case 'data mal formatada': return { ...valido, inicio: 'amanhã às 10' }\n    case 'campo desconhecido': return { ...valido, desconto: 50 }\n    case 'cliente só com espaços': return { ...valido, cliente: '     ' }\n    case 'profissional só com espaços': return { ...valido, profissional: '     ' }"
+    },
+    {
+      "repo": "api",
+      "arquivo": "tests/agendamentos/features/agendamentos.feature",
+      "linhas": [
+        97,
+        108
+      ],
+      "explicacao": "Valor limite: as bordas 2 e 80 aceitam, os vizinhos de fora 1 e 81 recusam.",
+      "trecho": "  @CT-011\n  Esquema do Cenário: Limites do tamanho do nome do cliente\n    Dado que existe um horário disponível para um profissional\n    Quando o cliente envia um agendamento com nome de <tamanho> caracteres\n    Então a API responde com status <status>\n\n    Exemplos:\n      | tamanho | status |\n      | 1       | 400    |\n      | 2       | 201    |\n      | 80      | 201    |\n      | 81      | 400    |"
+    }
+  ],
+  "comoExecutar": [
+    "npm test (na pasta da API)",
+    "npx playwright test --grep @CT-011"
+  ],
+  "resultadoEsperado": "O CT-011 gera 4 testes (um por linha da tabela). Mudar o limite do schema (maxLength 80) faz exatamente a borda correspondente falhar.",
+  "errosComuns": [
+    "Decorar o syllabus sem ligar a exemplo real.",
+    "Confundir técnica (como derivar testes) com nível (onde testar).",
+    "Declarar-se \"certificada\" sem ter feito o exame."
+  ],
+  "exercicio": "Escolha 3 técnicas do CTFL e aponte, em arquivo e linha, onde cada uma aparece neste projeto.",
+  "perguntas": [
+    {
+      "pergunta": "Cite os sete princípios do teste.",
+      "resposta": "Teste mostra presença de defeitos, não ausência; teste exaustivo é impossível; teste antecipado economiza; defeitos se agrupam; paradoxo do pesticida; teste depende do contexto; ausência de defeitos é falácia."
+    },
+    {
+      "pergunta": "Qual a diferença entre partição de equivalência e valor limite?",
+      "resposta": "Partição agrupa entradas que o sistema trata do mesmo jeito e testa um representante; valor limite testa as bordas de cada partição, onde erros de maior/maior-ou-igual aparecem."
+    },
+    {
+      "pergunta": "O que é o BSTQB?",
+      "resposta": "O board brasileiro do ISTQB, que aplica o CTFL em português."
+    }
+  ],
+  "referencias": [
+    "ISTQB CTFL 4.0.1 (syllabus oficial)",
+    "BSTQB (board brasileiro do ISTQB)"
+  ],
+  "estudo": [
+    "qa-api:estudo/14-tecnicas-de-teste.md"
+  ]
+}

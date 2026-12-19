@@ -1,0 +1,98 @@
+{
+  "numero": 8,
+  "slug": "rest-e-openapi",
+  "grupo": "Arquitetura e HTTP",
+  "titulo": "REST e OpenAPI",
+  "resumo": "Recursos, verbos e status, e um contrato que a própria API gera e confere.",
+  "conceito": "REST modela a API em torno de recursos (agendamentos) com verbos HTTP (POST cria, GET lê) e status que contam o resultado. OpenAPI é a descrição desse contrato em JSON: endpoints, parâmetros, schemas, exemplos e respostas. Aqui o contrato é gerado a partir dos schemas das rotas, então a documentação não consegue divergir do código sem quebrar o build.",
+  "objetivo": "Ler e escrever um contrato e conferir que a API o cumpre.",
+  "quandoUsar": "Ao publicar uma API, ao testar contrato e ao integrar front e back.",
+  "exemploReal": "docs/openapi.json é gerado por npm run openapi:gerar e conferido por openapi:check no CI. O contrato.spec.ts chama a API real e valida cada resposta contra o schema documentado.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.schema.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "scripts/contrato-openapi.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/agendamentos/contrato/contrato.spec.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "docs/openapi.json",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "src/modulos/agendamentos/agendamentos.schema.ts",
+      "linhas": [
+        33,
+        49
+      ],
+      "explicacao": "O mesmo schema valida a entrada e documenta a rota.",
+      "trecho": "export const rotaCriarAgendamento = {\n  tags: ['Agendamentos'],\n  summary: 'Cria um agendamento',\n  description:\n    'Reserva um horário para um profissional. Não exige autenticação (esta versão não tem login). ' +\n    'Falha com 409 se o profissional já tem um agendamento confirmado exatamente nesse horário.',\n  body: {\n    type: 'object',\n    required: ['cliente', 'profissional', 'inicio'],\n    additionalProperties: false,\n    properties: {\n      cliente: nome,\n      profissional: nome,\n      inicio: { type: 'string', format: 'date-time', description: 'Data e hora no formato ISO 8601. Precisa estar no futuro.' },\n    },\n    examples: [{ cliente: 'Maria Souza', profissional: 'Dra. Helena Prado', inicio: '2030-05-10T13:00:00.000Z' }],\n  },"
+    },
+    {
+      "repo": "api",
+      "arquivo": "scripts/contrato-openapi.ts",
+      "linhas": [
+        13,
+        19
+      ],
+      "explicacao": "--check falha se o arquivo versionado diferir do que a API expõe.",
+      "trecho": "if (process.argv.includes('--check')) {\n  let versionado = ''\n  try { versionado = readFileSync(caminho, 'utf8') } catch { /* arquivo ausente conta como diferente */ }\n  if (versionado.replaceAll('\\r\\n', '\\n') !== atual) {\n    console.error('docs/openapi.json está diferente da API. Rode: npm run openapi:gerar')\n    process.exit(1)\n  }"
+    },
+    {
+      "repo": "api",
+      "arquivo": "tests/agendamentos/contrato/contrato.spec.ts",
+      "linhas": [
+        44,
+        47
+      ],
+      "explicacao": "CT-100: o contrato não pode ganhar operação ou status sem caso de teste.",
+      "trecho": "test('@CT-100 o contrato não tem operação nem status sem caso de teste', () => {\n  const cobertos = casos.map((c) => `${c.operacao} ${c.status}`).sort()\n  expect(cobertos).toEqual(operacoesDoContrato())\n})"
+    }
+  ],
+  "comoExecutar": [
+    "npm run openapi:check",
+    "npx playwright test --project=contrato",
+    "abrir swagger.html no portfólio"
+  ],
+  "resultadoEsperado": "openapi:check lista 4 operações. O projeto contrato passa 14 testes (CT-100 e 13 casos CT-101).",
+  "errosComuns": [
+    "Escrever documentação à mão e esquecer de atualizar.",
+    "Testar só o status e não o corpo.",
+    "Documentar só o caminho feliz."
+  ],
+  "exercicio": "Adicione um campo opcional à resposta no schema, rode openapi:check, regenere e confira que CT-101 continua válido.",
+  "perguntas": [
+    {
+      "pergunta": "O que é um teste de contrato?",
+      "resposta": "Um teste que confere que a API real responde como o contrato descreve: status, formato e tipos."
+    },
+    {
+      "pergunta": "Qual a diferença entre PUT e POST?",
+      "resposta": "POST cria ou executa uma ação; PUT substitui um recurso inteiro e é idempotente."
+    },
+    {
+      "pergunta": "Por que gerar o contrato do código?",
+      "resposta": "Para que a documentação seja uma consequência do código, não uma segunda verdade."
+    }
+  ],
+  "referencias": [
+    "OpenAPI Specification 3.0"
+  ],
+  "estudo": [
+    "qa-api:estudo/02-api-rest.md",
+    "qa-api:docs/openapi.json"
+  ]
+}

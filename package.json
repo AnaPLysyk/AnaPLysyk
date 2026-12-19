@@ -1,0 +1,36 @@
+{
+  "name": "portfolio-ana-lysyk",
+  "version": "1.0.0",
+  "description": "Testes de regressão do portfólio (GitHub Pages) com Playwright + Gherkin. O site em si é HTML, CSS e JavaScript puros em docs/.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "servir": "node scripts/servir-portfolio.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "bddgen && playwright test --grep-invert @integracao-real",
+    "test:rapido": "bddgen && playwright test --grep-invert @integracao-real --project=chromium --project=android-chrome-emulado",
+    "test:integracao-real": "bddgen && playwright test --grep @integracao-real",
+    "test:relatorio": "playwright show-report",
+    "validar": "node scripts/validar-estatico.mjs && node scripts/aprendizado.mjs verificar && node pdf/verificar-documentos.mjs",
+    "swagger:copiar": "node scripts/copiar-swagger-ui.mjs",
+    "aprendizado:atualizar": "node scripts/aprendizado.mjs atualizar",
+    "aprendizado:verificar": "node scripts/aprendizado.mjs verificar",
+    "sonar:conferir": "node scripts/conferir-sonar.mjs",
+    "favicons:gerar": "node scripts/gerar-favicons.mjs",
+    "pdf:gerar": "node pdf/gerar-documentos.mjs",
+    "pdf:verificar": "node pdf/verificar-documentos.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "pdfkit": "^0.17.2",
+    "playwright-bdd": "^9.2.1",
+    "sharp": "^0.35.6",
+    "swagger-ui-dist": "^5.36.0",
+    "typescript": "^5.9.3"
+  }
+}

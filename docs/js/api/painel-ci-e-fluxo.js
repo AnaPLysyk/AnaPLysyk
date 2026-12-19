@@ -59,14 +59,14 @@
 
   // A chamada que o CT-002 espera recusar: a primeira com status 409.
   function chamadaDeConflito() {
-    var c = resumo && resumo.exemplo && resumo.exemplo.chamadas;
+    var c = resumo?.exemplo?.chamadas;
     if (!Array.isArray(c)) return null;
-    for (var i = 0; i < c.length; i++) if (c[i] && c[i].status === 409) return c[i];
+    for (const chamada of c) if (chamada?.status === 409) return chamada;
     return null;
   }
 
   function dadosDaExecucao() {
-    return resumo && resumo.execucao ? "Execução real de " + dataCurta(resumo.inicioDosTestes) + ", commit " + String(resumo.commit).slice(0, 7) + "." : "";
+    return resumo?.execucao ? "Execução real de " + dataCurta(resumo.inicioDosTestes) + ", commit " + String(resumo.commit).slice(0, 7) + "." : "";
   }
 
   var PASSOS = {
@@ -93,7 +93,7 @@
       return { legenda: "O teste confere o status e o código de erro, e que a resposta de erro não traz um agendamento.", codigo: ASSERCAO, fonte: [RAIZ + "tests/utils/validacoes.ts", "validacoes.ts"] };
     },
     evidencia: function () {
-      var c = resumo && resumo.exemplo && resumo.exemplo.chamadas;
+      var c = resumo?.exemplo?.chamadas;
       if (!Array.isArray(c)) return { legenda: SEM_EXECUCAO, codigo: "" };
       var linhas = c.map(function (x, i) { return (i + 1) + ". " + String(x.chamada).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "{id}") + "  →  " + x.status; });
       return { legenda: "Tudo que o cenário enviou e recebeu fica anexado ao relatório HTML como evidencia-http.json. " + dadosDaExecucao(), codigo: linhas.join("\n") + "\n\n(o relatório HTML completo é artefato do GitHub Actions)" };
@@ -122,7 +122,7 @@
       b.tabIndex = ativa ? 0 : -1;
     });
     painel.setAttribute("aria-labelledby", aba.id);
-    mostrarPasso(aba.getAttribute("data-passo"));
+    mostrarPasso(aba.dataset.passo);
     if (foco) aba.focus();
   }
 
@@ -133,14 +133,14 @@
       if (e.key === "ArrowRight" || e.key === "ArrowDown") destino = abas[(i + 1) % abas.length];
       else if (e.key === "ArrowLeft" || e.key === "ArrowUp") destino = abas[(i - 1 + abas.length) % abas.length];
       else if (e.key === "Home") destino = abas[0];
-      else if (e.key === "End") destino = abas[abas.length - 1];
+      else if (e.key === "End") destino = abas.at(-1);
       if (destino) { e.preventDefault(); selecionar(destino, true); }
     });
   });
 
   function dataCurta(iso) {
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return "data indisponível";
+    if (Number.isNaN(d.getTime())) return "data indisponível";
     return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(d) + " (Brasília)";
   }
 
@@ -153,8 +153,16 @@
       typeof r.execucao === "string" && r.execucao.indexOf(PREFIXO_EXECUCAO) === 0 && Array.isArray(r.cenarios);
   }
 
+  // Resultado com mais de 30 dias não é apresentado como atual: continua visível, mas com aviso.
+  var DIAS_ATE_FICAR_ANTIGO = 30;
+  function idadeEmDias(iso) { return (Date.now() - new Date(iso).getTime()) / 86400000; }
+
   function mostrarExecucao(r) {
     estado.hidden = true;
+    var antigo = document.getElementById("ci-antigo");
+    var dias = idadeEmDias(r.inicioDosTestes);
+    antigo.hidden = dias <= DIAS_ATE_FICAR_ANTIGO;
+    antigo.textContent = antigo.hidden ? "" : "Resultado antigo: esta execução tem " + Math.floor(dias) + " dias. É o último resultado publicado, não um resultado atual.";
     document.getElementById("ci-dados").hidden = false;
     var res = document.getElementById("ci-resultado");
     res.textContent = r.resultado === "passou" ? "✓ Passou" : "✗ Falhou";
@@ -177,14 +185,17 @@
   }
 
   function recarregarPasso() {
-    var ativa = abas.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0];
-    mostrarPasso(ativa.getAttribute("data-passo"));
+    var ativa = abas.find(function (b) { return b.getAttribute("aria-selected") === "true"; });
+    mostrarPasso(ativa.dataset.passo);
   }
 
   mostrarPasso("requisito");
 
   fetch(URL_RESUMO, { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then(function (r) {
       if (!valido(r)) throw new Error("formato inesperado");
       resumo = r;

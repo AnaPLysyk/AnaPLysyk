@@ -1,0 +1,102 @@
+{
+  "numero": 6,
+  "slug": "arquitetura-backend",
+  "grupo": "Arquitetura e HTTP",
+  "titulo": "Arquitetura backend",
+  "resumo": "Rotas, controller, service, repository e schema: cada camada com uma responsabilidade.",
+  "conceito": "A API é organizada por domínio. Dentro de cada módulo: routes (mapa de endpoints), controller (traduz HTTP), service (regras de negócio, sem HTTP), repository (guarda e consulta dados) e schema (valida a entrada e documenta). Em compartilhado ficam os erros. A montagem é de baixo para cima: repository, depois service, depois rotas.",
+  "objetivo": "Saber, para qualquer comportamento, qual arquivo é o responsável, e por que o service não conhece HTTP.",
+  "quandoUsar": "Ao localizar a origem de um defeito, ao acrescentar uma regra ou ao explicar a arquitetura em entrevista.",
+  "exemploReal": "Cancelar um agendamento passa por: rota POST /api/v1/agendamentos/:id/cancelamento, controller.cancelar, service.cancelar (decide se pode) e repository.marcarComoCancelado (grava).",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.routes.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.controller.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.service.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "src/modulos/agendamentos/agendamentos.repository.ts",
+      "nota": ""
+    },
+    {
+      "repo": "api",
+      "caminho": "src/app.ts",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "src/modulos/agendamentos/agendamentos.routes.ts",
+      "linhas": [
+        8,
+        14
+      ],
+      "explicacao": "O mapa do módulo: método, caminho, schema e quem atende.",
+      "trecho": "export function registrarRotasDeAgendamentos(app: FastifyInstance, servico: ServicoDeAgendamentos) {\n  const controlador = criarControladorDeAgendamentos(servico)\n\n  app.post('/api/v1/agendamentos', { schema: rotaCriarAgendamento }, controlador.criar)\n  app.get('/api/v1/agendamentos/:id', { schema: rotaConsultarAgendamento }, controlador.consultar)\n  app.post('/api/v1/agendamentos/:id/cancelamento', { schema: rotaCancelarAgendamento }, controlador.cancelar)\n}"
+    },
+    {
+      "repo": "api",
+      "arquivo": "src/modulos/agendamentos/agendamentos.controller.ts",
+      "linhas": [
+        7,
+        12
+      ],
+      "explicacao": "O controller só lê a requisição, chama o service e escolhe o status.",
+      "trecho": "export function criarControladorDeAgendamentos(servico: ServicoDeAgendamentos) {\n  return {\n    criar(requisicao: FastifyRequest<{ Body: NovoAgendamento }>, resposta: FastifyReply) {\n      const agendamento = servico.criar(requisicao.body)\n      return resposta.status(201).send(agendamento)\n    },"
+    },
+    {
+      "repo": "api",
+      "arquivo": "src/app.ts",
+      "linhas": [
+        37,
+        42
+      ],
+      "explicacao": "A montagem de baixo para cima.",
+      "trecho": "  // Montagem de baixo para cima: repository -> service -> rotas (que criam o controller).\n  const repositorio = new RepositorioDeAgendamentos()\n  const servico = new ServicoDeAgendamentos(repositorio)\n\n  app.get('/api/v1/saude', { schema: rotaSaude }, () => ({ status: 'ok' }))\n  registrarRotasDeAgendamentos(app, servico)"
+    }
+  ],
+  "comoExecutar": [
+    "npm start (API)",
+    "curl http://127.0.0.1:3000/api/v1/saude"
+  ],
+  "resultadoEsperado": "A API responde {\"status\":\"ok\"}. Em src/ cada pasta tem nome ligado à responsabilidade.",
+  "errosComuns": [
+    "Regra de negócio dentro do controller.",
+    "Service que conhece request e reply.",
+    "Repository decidindo se pode agendar."
+  ],
+  "exercicio": "Acrescente a regra \"não permitir cancelar menos de 1 hora antes\" e diga em qual camada ela entra e por quê.",
+  "perguntas": [
+    {
+      "pergunta": "Por que separar controller e service?",
+      "resposta": "O service guarda as regras sem depender de HTTP; pode ser testado direto e reusado por outra entrada."
+    },
+    {
+      "pergunta": "O que o repository deve saber?",
+      "resposta": "Guardar e consultar. Decidir se pode agendar é do service."
+    },
+    {
+      "pergunta": "Onde ficam as regras de negócio?",
+      "resposta": "No service."
+    }
+  ],
+  "referencias": [],
+  "estudo": [
+    "qa-api:estudo/03-da-requisicao-a-rota.md",
+    "qa-api:estudo/04-controller.md",
+    "qa-api:estudo/05-service-e-regras-de-negocio.md",
+    "qa-api:estudo/06-repository.md"
+  ]
+}

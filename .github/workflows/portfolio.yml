@@ -1,0 +1,143 @@
+name: Portfólio
+
+# Pipeline didática, na ordem em que um problema deve ser pego (do mais barato ao mais caro):
+#   1. validar          checkout, npm ci, validação estática, PDFs, tipos
+#   2. testes           Playwright em cada navegador/emulação (em paralelo), com relatório
+#   3. quality-gate     resultado do SonarCloud para ESTE commit (sem token, sem ferramenta paga)
+#   4. publicar-pages   só na main, só se tudo acima passou e só se a publicação por Actions estiver ligada
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'tests/**', 'scripts/**', 'pdf/**', 'package*.json', 'playwright.config.ts', 'tsconfig.json', 'sonar-project.properties', '.github/workflows/portfolio.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Em pull request o commit testado é o da branch, não o do merge temporário.
+  COMMIT_TESTADO: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      # A central de aprendizado cita trechos reais do repositório da API. Para conferi-los, o CI usa a mesma
+      # branch da API quando ela existe (trabalho em par) e a main caso contrário.
+      - name: Baixar o repositório da API (para conferir os trechos citados)
+        run: |
+          REF="${{ github.head_ref || github.ref_name }}"
+          URL=https://github.com/AnaPLysyk/qa-api-node-playwright.git
+          git ls-remote --exit-code --heads "$URL" "$REF" >/dev/null 2>&1 || REF=main
+          echo "Usando a branch $REF da API"
+          git clone --depth 1 --branch "$REF" "$URL" ../qa-api-node-playwright
+
+      - name: Validação estática (HTML, ícones, central de aprendizado, PDFs)
+        run: npm run validar
+      - name: Tipos
+        run: npm run typecheck
+
+  testes:
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false   # um navegador quebrado não esconde o resultado dos outros
+      matrix:
+        projeto: [chromium, firefox, webkit, android-chrome-emulado, iphone-safari-emulado, tablet-emulado]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Cada job instala só o navegador de que precisa (as emulações de iPhone/iPad usam WebKit; Pixel usa Chromium).
+      - name: Instalar o navegador
+        run: |
+          case "${{ matrix.projeto }}" in
+            firefox) MOTOR=firefox ;;
+            webkit|iphone-safari-emulado|tablet-emulado) MOTOR=webkit ;;
+            *) MOTOR=chromium ;;
+          esac
+          node_modules/.bin/playwright install --with-deps "$MOTOR"
+      - name: Testes (${{ matrix.projeto }})
+        env:
+          # O WebKit travava na missão 4 com animações ligadas (ver estudo/05-navegadores-e-dispositivos.md).
+          PF_MOVIMENTO_REDUZIDO: '1'
+        run: node_modules/.bin/bddgen && node_modules/.bin/playwright test --project=${{ matrix.projeto }} --grep-invert @integracao-real
+      - name: Teste de integração real (lê o resumo publicado de verdade)
+        # Só na main e só em um projeto: depende da rede e do último resumo publicado pela API.
+        if: github.ref == 'refs/heads/main' && matrix.projeto == 'chromium'
+        run: npm run test:integracao-real
+      - name: Publicar relatório
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright-${{ matrix.projeto }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  qualitygate:
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Quality Gate do SonarCloud
+        env:
+          COMMIT: ${{ env.COMMIT_TESTADO }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+        run: node scripts/conferir-sonar.mjs
+
+  # Porta de aprovação: um único check que resume todos. É ele que a proteção de branch deve exigir.
+  aprovado:
+    needs: [validar, testes, qualitygate]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir resultados
+        run: |
+          echo "validar=${{ needs.validar.result }} testes=${{ needs.testes.result }} qualitygate=${{ needs.qualitygate.result }}"
+          test "${{ needs.validar.result }}" = success && test "${{ needs.testes.result }}" = success && test "${{ needs.qualitygate.result }}" = success
+
+  # Publicação do GitHub Pages condicionada à aprovação. Hoje o Pages publica direto da pasta docs/ da main,
+  # sem esperar o CI. Para o deploy passar a depender destes checks: em Settings > Pages, trocar a origem para
+  # "GitHub Actions" e criar a variável de repositório PAGES_VIA_ACTIONS=true. Sem a variável este job não roda.
+  publicar-pages:
+    needs: aprovado
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_VIA_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

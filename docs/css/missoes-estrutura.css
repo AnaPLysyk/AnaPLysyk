@@ -1,0 +1,9 @@
+/* ---------- Missões: estrutura ---------- */
+.missao{position:relative;overflow-x:clip;padding:clamp(4.5rem,8vw,7rem) var(--lado) clamp(3rem,6vw,5rem)}
+.missao::before{content:attr(data-num);position:absolute;right:calc(var(--lado)*.4);top:clamp(2rem,6vw,5rem);font:700 clamp(9rem,30vw,28rem)/.8 var(--titulo);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(120,160,255,.12);pointer-events:none;z-index:-1}
+.cabeca{max-width:52rem;margin-bottom:clamp(2rem,4vw,3.4rem)}
+.proxima{margin:clamp(2rem,4vw,3.4rem) 0 0;text-align:right}
+.proxima a{font:600 .95rem var(--titulo);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--linha-forte);color:var(--azul-2)}
+.proxima a:hover{border-color:var(--rosa)}
+.revela{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.revela.visivel{opacity:1;transform:none}

@@ -1,0 +1,58 @@
+{
+  "numero": 23,
+  "slug": "sonarcloud",
+  "grupo": "Entrega e qualidade contínua",
+  "titulo": "SonarCloud",
+  "resumo": "Análise estática, quality gate e o que ela não substitui.",
+  "conceito": "SonarCloud analisa o código sem executá-lo: bugs prováveis, vulnerabilidades, pontos de atenção de segurança (hotspots), code smells, duplicação e cobertura. O quality gate é o conjunto de condições (por exemplo, sem novos bugs) que aprova ou barra a mudança. Análise estática pega padrões; não substitui teste, porque não sabe a regra de negócio.",
+  "objetivo": "Entender o que a análise estática oferece e como tratar um alerta sem simplesmente suprimi-lo.",
+  "quandoUsar": "Como camada extra de revisão automática, principalmente em código novo.",
+  "exemploReal": "Os repositórios não têm sonar-project.properties: a análise é configurada no serviço SonarCloud, não no código. Um commit anterior corrigiu apontamentos do Sonar. Os resultados atuais (quality gate e os 56 apontamentos menores do frontend) serão investigados e registrados na fase de CI, com evidência. Até lá, nada é afirmado sobre o resultado.",
+  "arquivos": [
+    {
+      "repo": "portfolio",
+      "caminho": "docs/js/perfil/visao-geral.js",
+      "nota": "exemplo de código que um teste, não o Sonar, protegeu"
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "portfolio",
+      "arquivo": "docs/js/perfil/visao-geral.js",
+      "linhas": [
+        27,
+        27
+      ],
+      "explicacao": "Um defeito real (o índice do map virava o nível do título) foi pego por um teste de acessibilidade/estrutura, e não por análise estática: por isso as duas camadas se complementam.",
+      "trecho": "      el(\"div\", { class: \"grade\" }, perfil.projetos.filter((p) => p.destaque).map((p) => cartaoDeProjeto(p, 3))),"
+    }
+  ],
+  "comoExecutar": [
+    "abrir o projeto no SonarCloud (a ser vinculado e verificado na fase de CI)"
+  ],
+  "resultadoEsperado": "Cada alerta tem uma decisão registrada: corrigido (com teste, se for comportamento) ou justificado. Nada é escondido com comentário de supressão por conveniência.",
+  "errosComuns": [
+    "Suprimir alerta sem entender a regra.",
+    "Perseguir cobertura em vez de qualidade.",
+    "Declarar quality gate aprovado sem ver o relatório."
+  ],
+  "exercicio": "Escolha um code smell hipotético, descreva a regra, a correção e o teste que prova que o comportamento não mudou.",
+  "perguntas": [
+    {
+      "pergunta": "O que o Sonar encontra?",
+      "resposta": "Bugs prováveis, vulnerabilidades, hotspots, code smells e duplicação."
+    },
+    {
+      "pergunta": "Análise estática substitui testes?",
+      "resposta": "Não. Ela não conhece a regra de negócio."
+    },
+    {
+      "pergunta": "Como tratar um alerta?",
+      "resposta": "Entender a regra, corrigir a causa e, se for falso positivo, justificar por escrito."
+    }
+  ],
+  "referencias": [
+    "SonarCloud (documentação oficial)"
+  ],
+  "estudo": []
+}

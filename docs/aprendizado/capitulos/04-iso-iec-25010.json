@@ -1,0 +1,64 @@
+{
+  "numero": 4,
+  "slug": "iso-iec-25010",
+  "grupo": "Fundamentos",
+  "titulo": "ISO/IEC 25010",
+  "resumo": "Modelo de qualidade do produto: oito características, ligadas a testes concretos.",
+  "conceito": "A ISO/IEC 25010 (edição de 2011) define o modelo de qualidade do produto com oito características: adequação funcional, eficiência de desempenho, compatibilidade, usabilidade, confiabilidade, segurança, manutenibilidade e portabilidade. Uma revisão de 2023 reorganiza o modelo (por exemplo, acrescenta proteção/safety e renomeia usabilidade e portabilidade); este capítulo usa a versão de 2011 como vocabulário e não afirma conformidade.",
+  "objetivo": "Usar as características como lista de verificação de lacunas: o que o projeto testa e o que ainda não testa.",
+  "quandoUsar": "Ao planejar a estratégia de teste ou explicar por que um tipo de teste existe.",
+  "exemploReal": "Adequação funcional: CT-001 a CT-007. Confiabilidade: CT-008 e CT-010 (concorrência) e o tratador de erros que impede o 500 por culpa do cliente. Usabilidade e acessibilidade: axe e alvos de toque no portfólio. Compatibilidade: navegadores (hoje só Chromium rodado). Segurança: validação estrita de entrada. Eficiência de desempenho: não coberta por teste. Portabilidade: não coberta.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "src/compartilhado/erros/erros.ts",
+      "nota": "confiabilidade: nunca 500 por erro do cliente"
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "tests/portfolio/steps/site.steps.ts",
+      "nota": "acessibilidade automática"
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "src/compartilhado/erros/erros.ts",
+      "linhas": [
+        53,
+        58
+      ],
+      "explicacao": "Erros 4xx viram resposta de cliente; só o inesperado vira 500 com mensagem genérica (sem vazar detalhes).",
+      "trecho": "    const status = 'statusCode' in erro ? erro.statusCode : undefined\n    if (status && status >= 400 && status < 500) {\n      return resposta.status(status).send({ codigo: CODIGO_POR_STATUS[status] ?? 'REQUISICAO_INVALIDA', mensagem: 'A requisição não pôde ser processada.' })\n    }\n    app.log.error(erro)\n    return resposta.status(500).send({ codigo: 'ERRO_INTERNO', mensagem: 'Erro inesperado no servidor.' })"
+    }
+  ],
+  "comoExecutar": [
+    "npm test (API)",
+    "npm test (portfólio)"
+  ],
+  "resultadoEsperado": "Você consegue preencher uma tabela com as oito características: coberta por teste, coberta parcialmente ou não coberta, apontando o arquivo.",
+  "errosComuns": [
+    "Achar que qualidade é só funcionalidade.",
+    "Declarar \"conforme a ISO 25010\" por listar as características.",
+    "Esquecer as características não cobertas e não registrar a lacuna."
+  ],
+  "exercicio": "Monte a tabela das oito características para o portfólio, marcando honestamente as não cobertas (desempenho, portabilidade).",
+  "perguntas": [
+    {
+      "pergunta": "Quais as características da ISO 25010?",
+      "resposta": "Adequação funcional, eficiência de desempenho, compatibilidade, usabilidade, confiabilidade, segurança, manutenibilidade e portabilidade (edição 2011)."
+    },
+    {
+      "pergunta": "Um teste de acessibilidade cobre qual característica?",
+      "resposta": "Usabilidade (acessibilidade é uma subcaracterística dela no modelo de 2011)."
+    },
+    {
+      "pergunta": "O projeto é conforme a ISO 25010?",
+      "resposta": "Não declaramos conformidade. Usamos o modelo para achar lacunas, e listamos as que ficam sem cobertura."
+    }
+  ],
+  "referencias": [
+    "ISO/IEC 25010 (modelo de qualidade do produto)"
+  ],
+  "estudo": []
+}

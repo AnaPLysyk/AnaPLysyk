@@ -1,0 +1,64 @@
+{
+  "numero": 16,
+  "slug": "testes-de-interface",
+  "grupo": "Playwright e automação",
+  "titulo": "Testes de interface",
+  "resumo": "Seletores acessíveis, esperas por condição e nenhum sleep.",
+  "conceito": "Teste de interface automatiza o navegador. Boas práticas: localizar por papel e nome acessível; esperar por condição (o conteúdo existir) e não por tempo; não depender de ordem; isolar dados. Regra de negócio deve ser provada na API; a interface fica com o fluxo da pessoa.",
+  "objetivo": "Escrever testes de UI estáveis e que também verificam acessibilidade de graça.",
+  "quandoUsar": "Para fluxos de usuário e comportamento que só existe no navegador (menu, foco, rolagem).",
+  "exemploReal": "O menu mobile: o teste abre a página, espera body[data-pronto=\"true\"], clica no botão, confere aria-expanded, navega e fecha com Esc. Nenhum waitForTimeout.",
+  "arquivos": [
+    {
+      "repo": "portfolio",
+      "caminho": "tests/portfolio/features/site-profissional.feature",
+      "nota": ""
+    },
+    {
+      "repo": "portfolio",
+      "caminho": "tests/portfolio/steps/site.steps.ts",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "portfolio",
+      "arquivo": "tests/portfolio/features/site-profissional.feature",
+      "linhas": [
+        41,
+        58
+      ],
+      "explicacao": "O menu do celular em 320 e 390 pixels, descrito em passos de negócio.",
+      "trecho": "  @PF-063\n  Esquema do Cenário: O menu do celular abre, navega e fecha com Esc em <largura> pixels\n    Dado que a tela é celular com <largura> por 740 pixels\n    Quando a pessoa abre a página \"index.html\" do site\n    Então o menu está fechado\n    Quando abre o menu pelo botão\n    Então o menu está aberto\n    E o menu mostra os 9 itens de navegação\n    Quando pressiona Esc no menu\n    Então o menu está fechado\n    Quando abre o menu pelo botão\n    E escolhe \"Projetos\" no menu\n    Então o título da página é \"Projetos\"\n\n    Exemplos:\n      | largura |\n      | 320     |\n      | 390     |"
+    }
+  ],
+  "comoExecutar": [
+    "npm test",
+    "npx playwright test --grep @PF-063 --headed"
+  ],
+  "resultadoEsperado": "O menu abre e fecha; ao final, a página de Projetos aparece com o título certo.",
+  "errosComuns": [
+    "sleep/waitForTimeout.",
+    "Clicar em coordenadas.",
+    "Teste de UI cobrindo regra que a API já cobre."
+  ],
+  "exercicio": "Escreva um cenário que verifique que o menu fecha ao tocar fora dele (e implemente o comportamento se faltar).",
+  "perguntas": [
+    {
+      "pergunta": "Como esperar sem sleep?",
+      "resposta": "Esperando por uma condição observável: elemento visível, atributo, resposta de rede."
+    },
+    {
+      "pergunta": "Por que getByRole?",
+      "resposta": "Reflete o que a pessoa vê e exige nomes acessíveis."
+    },
+    {
+      "pergunta": "Teste de UI é lento por quê?",
+      "resposta": "Sobe navegador, renderiza, espera rede; por isso fica para o fluxo, não para cada regra."
+    }
+  ],
+  "referencias": [],
+  "estudo": [
+    "portfolio:estudo/03-features-steps-e-dados.md"
+  ]
+}

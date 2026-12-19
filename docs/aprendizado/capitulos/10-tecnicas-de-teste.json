@@ -1,0 +1,76 @@
+{
+  "numero": 10,
+  "slug": "tecnicas-de-teste",
+  "grupo": "Arquitetura e HTTP",
+  "titulo": "Técnicas de teste",
+  "resumo": "Partição, valor limite, tabela de decisão, transição de estado, risco, exploratório, negativo.",
+  "conceito": "Técnicas de caixa-preta derivam testes do comportamento esperado, sem olhar o código: partição de equivalência, análise de valor limite, tabela de decisão e transição de estado. Teste baseado em risco decide o que testar primeiro. Teste exploratório investiga sem roteiro fixo. Teste negativo confere que entradas inválidas são recusadas do jeito certo.",
+  "objetivo": "Escolher a técnica certa para cada tipo de regra e conseguir mostrar a aplicação.",
+  "quandoUsar": "Ao projetar casos: regra com faixas pede valor limite; combinação de condições pede tabela de decisão; ciclo de vida pede transição de estado.",
+  "exemploReal": "CT-004: uma classe por exemplo. CT-011: 1, 2, 80, 81. CT-003: percorre confirmado para cancelado e a transição proibida. CT-009: três tipos de corpo inválido. O exploratório achou os defeitos de 500 e cada achado virou cenário.",
+  "arquivos": [
+    {
+      "repo": "api",
+      "caminho": "docs/estrategia-de-qualidade.md",
+      "nota": "seções 3, 4 e 5"
+    },
+    {
+      "repo": "api",
+      "caminho": "tests/agendamentos/features/agendamentos.feature",
+      "nota": ""
+    }
+  ],
+  "codigo": [
+    {
+      "repo": "api",
+      "arquivo": "tests/agendamentos/features/agendamentos.feature",
+      "linhas": [
+        85,
+        93
+      ],
+      "explicacao": "Teste negativo e tabela: corpo inválido e o status esperado para cada um.",
+      "trecho": "  @CT-009\n  Esquema do Cenário: Recusar corpo que não é um JSON válido\n    Quando o cliente envia o corpo \"<corpo>\" com o tipo de conteúdo \"<tipo>\"\n    Então a API responde com status <status> e o código \"<codigo>\"\n\n    Exemplos:\n      | corpo        | tipo             | status | codigo                         |\n      | {cliente:    | application/json | 400    | REQUISICAO_INVALIDA            |\n      | texto solto  | text/plain       | 400    | DADOS_INVALIDOS                |"
+    },
+    {
+      "repo": "api",
+      "arquivo": "tests/agendamentos/features/agendamentos.feature",
+      "linhas": [
+        97,
+        108
+      ],
+      "explicacao": "Valor limite do tamanho do nome.",
+      "trecho": "  @CT-011\n  Esquema do Cenário: Limites do tamanho do nome do cliente\n    Dado que existe um horário disponível para um profissional\n    Quando o cliente envia um agendamento com nome de <tamanho> caracteres\n    Então a API responde com status <status>\n\n    Exemplos:\n      | tamanho | status |\n      | 1       | 400    |\n      | 2       | 201    |\n      | 80      | 201    |\n      | 81      | 400    |"
+    }
+  ],
+  "comoExecutar": [
+    "npx playwright test --grep \"@CT-004|@CT-009|@CT-011\""
+  ],
+  "resultadoEsperado": "CT-004 gera 8 testes, CT-009 gera 3 e CT-011 gera 4. Cada exemplo tem nome que diz o problema.",
+  "errosComuns": [
+    "Testar só valores do meio da faixa.",
+    "Tabela de decisão incompleta e combinação esquecida.",
+    "Exploratório sem registro do que foi feito."
+  ],
+  "exercicio": "Monte a tabela de decisão da regra \"cancelar\" (existe, já cancelado, no passado) e diga quais linhas já têm teste.",
+  "perguntas": [
+    {
+      "pergunta": "Quando usar tabela de decisão?",
+      "resposta": "Quando o resultado depende da combinação de várias condições."
+    },
+    {
+      "pergunta": "Dê um exemplo de valor limite.",
+      "resposta": "Nome com 1 caractere recusado, 2 aceito, 80 aceito, 81 recusado."
+    },
+    {
+      "pergunta": "O que é teste baseado em risco?",
+      "resposta": "Priorizar os testes pelo impacto e pela probabilidade de falha."
+    }
+  ],
+  "referencias": [
+    "ISTQB CTFL 4.0.1, capítulo 4",
+    "ISO/IEC/IEEE 29119-4"
+  ],
+  "estudo": [
+    "qa-api:estudo/14-tecnicas-de-teste.md"
+  ]
+}
