@@ -20,7 +20,7 @@ Dado('que o resumo do CI está indisponível', async ({ contexto }) => {
 })
 ```
 
-## Quatro arquivos de feature
+## Cinco arquivos de feature
 
 | Feature | Cobre |
 |---|---|

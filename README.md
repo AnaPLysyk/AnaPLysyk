@@ -51,6 +51,27 @@ O único código público é uma **API Node.js de demonstração** (Fastify + Ty
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/abordagem-escuro.svg"><img src="assets/abordagem-claro.svg" alt="Abordagem: Teste na camada certa. Regra de negócio se valida na API ou no banco; a interface fica com o fluxo do usuário. Tudo rastreável. Requisito → cenário → teste → evidência, sempre com o resultado do relatório real da execução. Falha intermitente é defeito. Corrijo a espera e o isolamento do teste; não uso retry nem aumento o tempo limite para esconder instabilidade." width="100%"></picture>
 
+## Engenharia deste portfólio
+
+O site em `docs/` (HTML, CSS e JavaScript puros, publicado pelo GitHub Pages) tem uma suíte de regressão com **Playwright + Gherkin + Page Object Model**.
+
+```bash
+npm ci
+npx playwright install chromium
+npm test                      # 41 cenários, resumo do CI simulado
+npm run test:integracao-real  # 1 cenário que lê o resumo real publicado pela API
+npm run validar               # validação estática (arquivos, imports, sintaxe)
+```
+
+| Pasta | O que tem |
+|---|---|
+| `docs/js/`, `docs/css/` | frontend dividido por responsabilidade |
+| `tests/portfolio/features` | cenários em português (`@PF-NNN`) |
+| `tests/portfolio/steps`, `paginas`, `fixtures`, `utils` | steps, Page Objects, mocks e dados controlados |
+| `estudo/` | [guia de estudo do frontend e dos testes](ESTUDO-FRONTEND-E-TESTES.md) |
+
+O CI ([portfolio.yml](.github/workflows/portfolio.yml)) roda em pull requests. Limitações, incluindo o fato de o GitHub Pages ainda ser publicado de forma independente do CI, estão documentadas em [estudo/04](estudo/04-acessibilidade-ci-e-limites.md).
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-contato-escuro.svg"><img src="assets/secao-contato-claro.svg" alt="Contato" width="100%"></picture>
 
 
