@@ -229,24 +229,31 @@ h1 span{display:block}
 .links a:hover{box-shadow:inset 0 0 0 1px var(--azul);background:rgba(77,155,255,.1)}
 
 /* ---------- Missão 03: rota ---------- */
-.rota{position:relative;padding:3.5rem 0 1rem}
+.rota{position:relative;padding:1rem 0 0}
 .rota-fio{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .rota-fio path{fill:none;stroke-width:2;stroke-linecap:round}
+.rota-fio .luz{stroke-width:2.4}
 .rota-fio .base{stroke:var(--linha-forte)}
 .rota-fio .luz{stroke:url(#grad-rota);stroke:var(--azul-2);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease;}
 .rota-fio .luz.on{stroke-dashoffset:0}
 .rota-nos{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.4rem}
 .rota-nos li{display:flex;justify-content:center}
-.rota-nos li:nth-child(even){transform:translateY(2.8rem)}
 .rota-nos button{display:flex;flex-direction:column;align-items:center;gap:.7rem;border:0;background:none;color:var(--suave);padding:.2rem}
-.no{position:relative;width:3.4rem;height:3.4rem;display:grid;place-items:center;border-radius:50%;background:var(--grafite);font:500 .85rem var(--mono);color:var(--azul-2);box-shadow:0 0 0 1px var(--linha-forte);transition:all .4s}
-.rota-nos button:hover .no{box-shadow:0 0 0 1.5px var(--azul),0 0 22px -2px var(--azul);color:#fff}
-.nome-no{font:600 .88rem var(--titulo);text-align:center;transition:color .3s}
-.rota-nos button.visto .no{box-shadow:0 0 0 1.5px var(--azul),0 0 16px -4px var(--azul);color:#fff}
-.rota-nos button[aria-pressed=true] .no{background:var(--azul);color:#04101f;box-shadow:0 0 0 4px rgba(77,155,255,.22);transform:scale(1.14)}
+.no{position:relative;width:3.6rem;height:3.6rem;display:grid;place-items:center;border-radius:50%;background:var(--grafite);color:var(--azul-2);box-shadow:0 0 0 1px var(--linha-forte);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.no svg{width:1.5rem;height:1.5rem}
+.rota-nos button:hover .no{box-shadow:0 0 0 1.5px var(--azul-2);color:#fff}
+.nome-no{font:600 .9rem var(--titulo);text-align:center;transition:color .3s;color:var(--suave)}
+.nome-no small{display:block;font:500 .72rem var(--mono);color:var(--mudo);margin-bottom:.1rem}
+.rota-nos button.visto .no{box-shadow:0 0 0 1.5px var(--azul);color:#fff}
+.rota-nos button.visto .nome-no{color:var(--texto)}
+.rota-nos button[aria-pressed=true] .no{background:var(--azul);color:#04101f;box-shadow:none;transform:scale(1.08)}
+.rota-nos button[aria-pressed=true] .no::after{content:"";position:absolute;inset:-.5rem;border-radius:50%;border:1px dashed rgba(140,196,255,.6);animation:anel 22s linear infinite}
+@keyframes anel{to{transform:rotate(360deg)}}
 .rota-nos button[aria-pressed=true] .nome-no{color:#fff}
-.etapa{margin-top:5.5rem;min-height:18rem}
-.etapa-vazio{color:var(--mudo);text-align:center;margin-top:3rem}
+.etapa{margin-top:3rem;min-height:15rem}
+.etapa-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;min-height:12rem;border-radius:var(--raio);border:1px dashed var(--linha-forte);background:rgba(5,7,13,.35);color:var(--suave)}
+.etapa-vazio img{width:3.5rem;height:3.5rem}
+.etapa-vazio p{margin:0}
 .etapa-grade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;animation:entra .6s ease both}
 .etapa-texto h3{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1}
 .etapa-texto h3 span{display:block;font:500 .75rem var(--mono);letter-spacing:.2em;color:var(--rosa-2);margin-bottom:.7rem}
@@ -371,10 +378,11 @@ h1 span{display:block}
   .rota-fio{display:none}
   .rota-nos{grid-template-columns:1fr;gap:0;padding-left:1.7rem;position:relative}
   .rota-nos::before{content:"";position:absolute;left:1.7rem;top:1.7rem;bottom:1.7rem;width:2px;background:var(--linha-forte)}
-  .rota-nos li:nth-child(even){transform:none}
   .rota-nos li{justify-content:flex-start}
   .rota-nos button{flex-direction:row;gap:1rem;width:100%;padding:.55rem 0;text-align:left}
   .no{flex:none;width:3rem;height:3rem;margin-left:-1.5rem}
+  .nome-no{text-align:left}
+  .nome-no small{display:inline;margin:0 .5rem 0 0}
   .etapa{margin-top:2rem}
   .tri{grid-template-columns:1fr}
   .faixa{margin-left:calc(var(--i)*.9rem);flex-wrap:wrap}

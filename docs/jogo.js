@@ -368,6 +368,17 @@
     { nome: "Validação", texto: "Reteste do defeito e regressão antes da entrega.",
       exemplo: "<ul><li><b>RETESTE</b><span><span class=\"marca-ok\">PASS</span> CT-07.2 passou a negar o desconto</span></li><li><b>REGRESSÃO</b><span><span class=\"marca-ok\">PASS</span> CT-07.1, CT-07.3 e RF-08 seguem corretos</span></li><li><b>FECHAMENTO</b><span>Defeito encerrado com a evidência anexada.</span></li></ul>" }
   ];
+  // Um ícone por etapa (traços de 24x24, desenhados para este projeto).
+  var iconesDasEtapas = [
+    "<path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M9.5 12h5M9.5 16h5\"/>",
+    "<path d=\"M12 3 2.5 20h19z\"/><path d=\"M12 10v4.5M12 17.5v.01\"/>",
+    "<path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2\"/>",
+    "<path d=\"m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14\"/>",
+    "<path d=\"M8 5v14l11-7z\"/>",
+    "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10.5\" r=\"1.5\"/><path d=\"m4 17 5-4 3 2.5 3-3 5 4\"/>",
+    "<rect x=\"7.5\" y=\"8.5\" width=\"9\" height=\"10\" rx=\"4.5\"/><path d=\"M9 8.5a3 3 0 0 1 6 0M12 12v6M3.5 12.5h4M16.5 12.5h4M4.5 6.5 8 9.5M19.5 6.5 16 9.5M4.5 18 8 15.5M19.5 18 16 15.5\"/>",
+    "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.8 2.8L16 9.5\"/>"
+  ];
   var etapasVistas = {};
   var etapaAtual = -1;
 
@@ -375,8 +386,9 @@
     var lista = $("#fluxo");
     etapas.forEach(function (e, i) {
       var li = document.createElement("li");
-      li.innerHTML = "<button type=\"button\" aria-pressed=\"false\"><span class=\"no\" aria-hidden=\"true\">" + (i + 1) +
-        "</span><span class=\"nome-no\">" + e.nome + "</span></button>";
+      li.innerHTML = "<button type=\"button\" aria-pressed=\"false\"><span class=\"no\" aria-hidden=\"true\">" +
+        "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">" + iconesDasEtapas[i] + "</svg></span>" +
+        "<span class=\"nome-no\"><small aria-hidden=\"true\">0" + (i + 1) + "</small>" + e.nome + "</span></button>";
       $("button", li).addEventListener("click", function () { mostrarEtapa(i); });
       lista.appendChild(li);
     });
