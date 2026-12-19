@@ -204,7 +204,7 @@
       "<div class=\"laudo-topo\"><h3>Laudo</h3><span class=\"selo " + (acertou ? "certo" : "outro") + "\">" +
       (acertou ? "Você encontrou" : "O defeito estava em outra evidência") + "</span><span class=\"rf\">" + r.rf + "</span></div>" +
       "<div class=\"vs\"><div class=\"esp\"><b>Esperado</b>" + r.esperado + "</div><div class=\"obs\"><b>Observado</b>" + r.observado + "</div></div>" +
-      "<div class=\"bloco\"><h4>Causa provável</h4><p>" + r.causa + "</p></div>" +
+      "<div class=\"bloco\"><h4>Hipótese a confirmar</h4><p>" + r.causa + "</p></div>" +
       "<div class=\"bloco\"><h4>Como eu investigaria</h4><p>" + r.investigacao + "</p></div>" +
       "<div class=\"bloco\"><h4>Onde testar</h4><ul class=\"camadas-ch\">" + camadas + "</ul></div>" +
       "<div class=\"bloco largo\"><h4>Regressão a acrescentar</h4><ul class=\"regressao\">" +
@@ -246,7 +246,7 @@
       facetas: {
         desafio: "<p>Qualquer pessoa montar e publicar o próprio site, com conta, dados e endereço só dela.</p>",
         construcao: "<p>React e TypeScript no front, Fastify na API e PostgreSQL. Código dividido em plataforma, sites gerados e compartilhado.</p>",
-        testes: "<div class=\"numeros\"><div><b>828</b><span>cenários<br>@CT-</span></div><div><b>112</b><span>arquivos de<br>feature</span></div><div><b>11</b><span>já executam<br>em Gherkin</span></div></div><p class=\"nota-num\">Contagem do repositório, não de uma rodada.</p>",
+        testes: "<div class=\"numeros\"><div><b>828</b><span>cenários<br>@CT-</span></div><div><b>112</b><span>arquivos de<br>feature</span></div><div><b>11</b><span>já executam<br>em Gherkin</span></div></div><p class=\"nota-num\">Contagem do repositório, não de uma rodada. As demais features documentam specs que seguem em código.</p>",
         tecnologias: ["React", "TypeScript", "Fastify", "PostgreSQL", "Playwright", "Gherkin / BDD", "OpenAPI"]
       },
       links: [["Abrir o Prumo G3", "https://prumog3.onrender.com"]]
@@ -345,7 +345,7 @@
     { nome: "Cenários", texto: "Casos objetivos, com valores de fronteira e identificador.",
       exemplo: "<ul><li><b>CT-07.1</b><span>R$ 99,99 não recebe desconto.</span></li><li><b>CT-07.2</b><span>R$ 100,00 não recebe desconto.</span></li><li><b>CT-07.3</b><span>R$ 100,01 recebe 10% de desconto.</span></li></ul>" },
     { nome: "Automação", texto: "Na camada mais barata que prova a regra: API antes da interface.",
-      exemplo: "<pre><span class=\"k\">test</span>(<span class=\"s\">\"R$ 100,00 não recebe desconto\"</span>, <span class=\"k\">async</span> ({ request }) =&gt; {\n  <span class=\"k\">const</span> resposta = <span class=\"k\">await</span> request.post(<span class=\"s\">\"/pedidos/simular\"</span>, {\n    data: { cupom: <span class=\"s\">\"BEMVINDO\"</span>, total: 100.0 },\n  });\n  expect(resposta.status()).toBe(200);\n  expect((<span class=\"k\">await</span> resposta.json()).desconto).toBe(0);\n});</pre>" },
+      exemplo: "<pre><span class=\"k\">test</span>(<span class=\"s\">\"R$ 100,00 não recebe desconto\"</span>, <span class=\"k\">async</span> ({ request }) =&gt; {\n  <span class=\"k\">const</span> resposta = <span class=\"k\">await</span> request.post(<span class=\"s\">\"/pedidos/simular\"</span>, {\n    data: { cupom: <span class=\"s\">\"BEMVINDO\"</span>, totalEmCentavos: 10000 },\n  });\n  expect(resposta.status()).toBe(200);\n  expect((<span class=\"k\">await</span> resposta.json()).descontoEmCentavos).toBe(0);\n});</pre>" },
     { nome: "Execução", texto: "Por tipo e módulo, com dados de teste isolados.",
       exemplo: "<ul><li><b>CT-07.1</b><span><span class=\"marca-ok\">PASS</span> sem desconto em R$ 99,99</span></li><li><b>CT-07.2</b><span><span class=\"marca-no\">FAIL</span> desconto de R$ 10,00 em R$ 100,00</span></li><li><b>CT-07.3</b><span><span class=\"marca-ok\">PASS</span> desconto em R$ 100,01</span></li></ul>" },
     { nome: "Evidências", texto: "O resultado vem do relatório real da execução.",

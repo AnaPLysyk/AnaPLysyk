@@ -451,3 +451,14 @@ h1 span{display:block}
 .resumo-rh .botao-fantasma{justify-self:start}
 @media (max-width:900px){.resumo-rh dl{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.resumo-rh dl{grid-template-columns:1fr}}
+
+/* Ajustes da avaliação: orbe menor e contador visível no celular, trajetória alinhada ao topo */
+.trajetoria{align-items:start}
+.historia{position:sticky;top:7rem}
+.missao{padding-top:clamp(3.8rem,6.5vw,5.5rem)}
+@media (max-width:1100px){.historia{position:static}}
+@media (max-width:720px){
+  .contador{display:inline}
+  .palco-orbe{width:min(64%,15rem);margin-bottom:-2rem}
+  .aviso-missao{left:1rem;right:1rem;width:auto}
+}
