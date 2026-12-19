@@ -294,6 +294,24 @@ test.describe("interações", () => {
     await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
   });
 
+  test("depoimento: os dois links apontam para o mesmo post do Instagram e o clique abre o Reel num modal vertical", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page, 1366);
+    const links = await page.locator('a[href*="instagram.com/p/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(links).toEqual(Array(links.length).fill("https://www.instagram.com/p/DMXw4iyOtz7/"));
+    expect(links.length).toBeGreaterThanOrEqual(2);
+    await page.locator(".registro-video").scrollIntoViewIfNeeded();
+    await page.locator(".registro-video").click();
+    const modal = page.locator("dialog.modal-video");
+    await expect(modal).toHaveAttribute("open", "");
+    await expect(modal).toHaveClass(/modal-video-vertical/);
+    expect(await modal.locator("iframe").getAttribute("src")).toBe("https://www.instagram.com/p/DMXw4iyOtz7/embed/");
+    const medida = await modal.evaluate((m) => { const r = m.getBoundingClientRect(); return { dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, centrado: Math.abs((r.left + r.right) / 2 - innerWidth / 2) < 2 }; });
+    expect(medida).toEqual({ dentro: true, centrado: true });
+    await page.keyboard.press("Escape");
+    await expect(modal.locator("iframe")).toHaveCount(0);
+    await expect(page.locator(".registro-video")).toBeFocused();
+  });
+
   test("vídeo: com reduzir movimento a prévia não roda, mas o modal continua funcionando", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page, 1366);
@@ -307,6 +325,15 @@ test.describe("interações", () => {
 
   test.describe("sem mouse (toque)", () => {
     test.use({ hasTouch: true, isMobile: true });
+    test("depoimento: tocar abre o post do Instagram em outra aba, sem modal", async ({ page }) => {
+      await page.context().route("https://www.instagram.com/**", (rota) => rota.fulfill({ body: "ok", contentType: "text/html" }));
+      await abrir(page, 390);
+      await page.locator(".registro-video").scrollIntoViewIfNeeded();
+      const [aba] = await Promise.all([page.waitForEvent("popup"), page.locator(".registro-video").tap()]);
+      expect(aba.url()).toBe("https://www.instagram.com/p/DMXw4iyOtz7/");
+      await expect(page.locator("dialog.modal-video[open]")).toHaveCount(0);
+    });
+
     test("vídeo: tocar abre direto o modal, sem prévia", { tag: "@webkit" }, async ({ page }) => {
       await abrir(page, 390);
       await page.locator(".video-play").scrollIntoViewIfNeeded();
