@@ -109,7 +109,7 @@
     if (p.fonte) {
       fonte.appendChild(document.createTextNode("Trecho de "));
       var a = document.createElement("a");
-      a.href = p.fonte[0]; a.textContent = p.fonte[1];
+      a.href = p.fonte[0]; a.rel = "noopener noreferrer"; a.textContent = p.fonte[1];
       fonte.appendChild(a);
       fonte.appendChild(document.createTextNode(" no repositório público."));
     }
@@ -161,7 +161,7 @@
     res.className = r.resultado === "passou" ? "ci-ok" : "ci-falha";
     texto("ci-totais", r.totais.passaram + " passaram · " + r.totais.falharam + " falharam" + (r.totais.instaveis ? " · " + r.totais.instaveis + " instáveis" : ""));
     var link = document.createElement("a");
-    link.href = "https://github.com/" + REPO + "/commit/" + r.commit;
+    link.href = "https://github.com/" + REPO + "/commit/" + r.commit; link.rel = "noopener noreferrer";
     link.textContent = r.commit.slice(0, 7);
     var c = document.getElementById("ci-commit"); c.textContent = ""; c.appendChild(link);
     texto("ci-data", dataCurta(r.inicioDosTestes));

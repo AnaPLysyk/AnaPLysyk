@@ -19,7 +19,7 @@
       var quadro = document.createElement("iframe");
       quadro.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
       quadro.title = titulo;
-      quadro.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      quadro.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       quadro.allowFullscreen = true;
       quadro.referrerPolicy = "strict-origin-when-cross-origin";
       caixa.replaceChildren(quadro);
@@ -27,14 +27,15 @@
     });
   });
 
-  // Foto: aparece só se o arquivo existir (img/ana.webp), sem imagem quebrada.
-  var figura = document.getElementById("retrato");
-  var foto = document.getElementById("retrato-img");
-  if (figura && foto) {
-    var teste = new Image();
-    teste.onload = function () { foto.src = teste.src; figura.hidden = false; };
-    teste.src = "img/ana.webp";
-  }
+  // O retrato profissional é um recurso local do portfólio (img/arena-tc-depoimento-ana-paula.webp).
+  // A imagem é carregada sob demanda e não depende de serviços externos.
+
+  // Detalhes recolhíveis: abertos em telas largas, fechados em telas estreitas (página mais curta no celular).
+  var detalhes = document.querySelectorAll("details.recolhe");
+  var larga = window.matchMedia("(min-width: 900px)");
+  function ajustarDetalhes() { detalhes.forEach(function (d) { d.open = larga.matches; }); }
+  ajustarDetalhes();
+  if (larga.addEventListener) larga.addEventListener("change", ajustarDetalhes);
 
   // Entrada suave das seções
   if (!reduzido && "IntersectionObserver" in window) {
@@ -44,4 +45,27 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     alvos.forEach(function (a) { a.classList.add("revela"); obs.observe(a); });
   }
+
+  // Navegação por âncora: mostra a seção alvo na hora, sem esperar o IntersectionObserver.
+  function revelarAlvo() {
+    var id = decodeURIComponent((location.hash || "").slice(1));
+    if (!id) return;
+    var alvo = document.getElementById(id);
+    if (!alvo) return;
+    if (alvo.classList.contains("revela")) alvo.classList.add("visivel");
+    alvo.querySelectorAll(".revela").forEach(function (e) { e.classList.add("visivel"); });
+    var d = alvo.closest("details.recolhe");
+    if (d) d.open = true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    var alvo = id && document.getElementById(id);
+    if (!alvo) return;
+    alvo.querySelectorAll(".revela").forEach(function (x) { x.classList.add("visivel"); });
+    if (alvo.classList.contains("revela")) alvo.classList.add("visivel");
+  });
+  window.addEventListener("hashchange", revelarAlvo);
+  revelarAlvo();
 })();

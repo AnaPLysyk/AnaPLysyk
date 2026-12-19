@@ -1,0 +1,37 @@
+name: Testes do portfólio
+
+# Um único workflow: valida os scripts, roda a suíte Playwright (funcional, responsividade e
+# acessibilidade com axe-core) e guarda prints e relatório como evidência.
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RESULTADOS_PLAYWRIGHT: ${{ github.workspace }}/resultados
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Validar sintaxe dos scripts
+        run: npm run validar
+      - name: Instalar Chromium e WebKit do Playwright
+        run: npm run instalar-navegadores
+      - name: Rodar os testes
+        run: npm test
+      - name: Guardar evidências (relatório e prints)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-playwright
+          path: |
+            resultados/
+            relatorio-html/
+          retention-days: 14

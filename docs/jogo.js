@@ -38,7 +38,7 @@
     $$("#trilha a").forEach(function (a) {
       var feito = !!memoria[a.dataset.passo];
       if (feito) { total++; a.setAttribute("data-feito", ""); } else { a.removeAttribute("data-feito"); }
-      a.setAttribute("aria-label", "Missão " + a.dataset.passo + ": " + a.textContent.replace(/^\d+/, "").trim() + (feito ? " (concluída)" : ""));
+      a.setAttribute("aria-label", "Missão 0" + a.dataset.passo + ": " + a.textContent.replace(/^\d+/, "").trim() + (feito ? " (concluída)" : ""));
     });
     $("#trilha").style.setProperty("--pct", total * 25);
     $("#contador").innerHTML = "<b>" + total + "</b>/4";
@@ -256,11 +256,11 @@
   var projetosVistos = {};
 
   function montarProjetos() {
-    var abas = $$("#projetos button");
+    var abas = $$("#lista-projetos button");
     abas.forEach(function (b) {
       b.addEventListener("click", function () { escolherProjeto(b.dataset.projeto, true); });
     });
-    navegarComSetas($("#projetos"), "button", function (b) { escolherProjeto(b.dataset.projeto, true); });
+    navegarComSetas($("#lista-projetos"), "button", function (b) { escolherProjeto(b.dataset.projeto, true); });
     var facetas = $$("#facetas button");
     facetas.forEach(function (b) {
       b.addEventListener("click", function () { escolherFaceta(b.dataset.faceta); });
@@ -273,7 +273,7 @@
   }
 
   function escolherProjeto(id, marcarVisto) {
-    var abas = $$("#projetos button");
+    var abas = $$("#lista-projetos button");
     if (marcarVisto) marcarProjetoVisto(projetoAtual); // o projeto que estava na tela até aqui também foi visto
     var ativo = abas.filter(function (b) { return b.dataset.projeto === id; })[0];
     marcarAba(abas, ativo);
@@ -283,7 +283,7 @@
     $("#resumo").textContent = p.resumo;
     $("#moldura-titulo").textContent = p.moldura;
     $("#moldura").setAttribute("data-tipo", "app");
-    $("#links-projeto").innerHTML = p.links.map(function (l) { return "<a href=\"" + l[1] + "\">" + l[0] + "</a>"; }).join("");
+    $("#links-projeto").innerHTML = p.links.map(function (l) { return "<a href=\"" + l[1] + "\" rel=\"noopener noreferrer\">" + l[0] + "</a>"; }).join("");
     var mini = $("#miniaturas");
     mini.innerHTML = "";
     p.imagens.forEach(function (im, k) {
