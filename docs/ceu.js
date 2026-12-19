@@ -48,10 +48,11 @@
       ctx.arc(a.x, a.y, a.r, 0, 6.283);
       ctx.fill();
       if (a.p > .88) { // estrelas maiores ganham um halo suave
-        ctx.beginPath();
-        ctx.fillStyle = "rgba(" + a.cor + "," + (brilho * .12).toFixed(3) + ")";
-        ctx.arc(a.x, a.y, a.r * 5, 0, 6.283);
-        ctx.fill();
+        var brilhoSuave = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r * 6);
+        brilhoSuave.addColorStop(0, "rgba(" + a.cor + "," + (brilho * .35).toFixed(3) + ")");
+        brilhoSuave.addColorStop(1, "rgba(" + a.cor + ",0)");
+        ctx.fillStyle = brilhoSuave;
+        ctx.fillRect(a.x - a.r * 6, a.y - a.r * 6, a.r * 12, a.r * 12);
       }
       for (j = i + 1; j < pontos.length; j++) {
         b = pontos[j];
