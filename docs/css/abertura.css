@@ -1,0 +1,30 @@
+/* ---------- Abertura ---------- */
+main{position:relative}
+.heroi{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:2rem;padding:7.5rem var(--lado) 4rem}
+h1{font-size:clamp(3rem,7.4vw,6.4rem);line-height:.96;letter-spacing:-.045em;margin:.4rem 0 1.6rem}
+h1 span{display:block}
+.nome-1{color:#fff}
+.nome-2{color:var(--azul-2)}
+.apresentacao{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:34rem;color:var(--suave)}
+.apresentacao strong{color:#fff;font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0 1.4rem}
+.nota-heroi{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font:400 .85rem var(--corpo);color:var(--mudo);margin:0}
+.nota-heroi span::before{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:var(--azul);margin-right:.5rem}
+.aviso{color:var(--rosa-2)}
+.palco-orbe{position:relative;aspect-ratio:600/470;width:min(100%,46rem);justify-self:center}
+.orbe-camada{position:absolute;inset:0}
+.orbe{width:100%;height:100%;overflow:visible;animation:flutua 9s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(77,155,255,.14))}
+.trilha-o{stroke-width:1.4;opacity:.3}
+.arco{stroke-width:2.6;stroke-dasharray:15 85;animation:giro 14s linear infinite}
+.azul{stroke:var(--azul-2)}.branca{stroke:#aab4cc}.vermelha{stroke:var(--vermelho)}
+.arco.azul{filter:drop-shadow(0 0 3px rgba(140,196,255,.55))}
+.arco.branca{animation-duration:19s;stroke-dasharray:13 87}
+.arco.vermelha{animation-duration:24s;animation-direction:reverse;filter:drop-shadow(0 0 3px rgba(255,82,108,.55))}
+.trilha-o.branca{stroke-dasharray:3 6;opacity:.38}
+.particula{animation:pulso 4.5s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.2}}
+@keyframes giro{to{stroke-dashoffset:-100}}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+.rolar{position:absolute;left:50%;bottom:1.4rem;width:1.6rem;height:2.6rem;margin-left:-.8rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--linha-forte)}
+.rolar span{position:absolute;left:50%;top:.55rem;width:.3rem;height:.5rem;margin-left:-.15rem;border-radius:var(--raio-btn);background:var(--azul-2);animation:desce 2.2s ease-in-out infinite}
+@keyframes desce{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(.9rem)}}

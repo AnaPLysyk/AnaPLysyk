@@ -1,0 +1,80 @@
+/* ---------- Extra: API por trás dos testes ---------- */
+.extra-api .lead{max-width:44rem;color:var(--suave)}
+.api-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.2rem;margin-bottom:2.2rem}
+.api-bloco{background:var(--vidro);border:1px solid var(--linha);border-radius:var(--raio);padding:1.3rem 1.5rem;backdrop-filter:blur(8px)}
+.api-bloco h3,.api-simulador h3{font:600 1.15rem var(--titulo);margin:0 0 .7rem}
+.api-endpoints{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
+.api-endpoints code{display:block;font-size:.82rem;color:var(--azul-2);overflow-wrap:anywhere}
+.api-endpoints b{color:var(--rosa-2);font-weight:500}
+.api-endpoints span{display:block;color:var(--suave);font-size:.9rem}
+.api-fluxo{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;counter-reset:passo}
+.api-fluxo li{counter-increment:passo;display:flex;gap:.8rem;align-items:baseline;color:var(--suave)}
+.api-fluxo li::before{content:counter(passo);font:500 .8rem var(--mono);color:var(--rosa-2);min-width:1.2rem}
+.api-fluxo b{color:var(--texto);font-family:var(--titulo);min-width:7.5rem;font-weight:600}
+.api-aviso{border-left:3px solid var(--rosa);padding:.4rem 0 .4rem 1rem;color:var(--suave);max-width:48rem}
+.api-aviso strong{color:var(--rosa-2)}
+.api-botoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
+.api-botoes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--rosa);background:rgba(255,63,158,.1)}
+.api-saida{margin:0;min-height:7rem;padding:1rem 1.2rem;border:1px solid var(--linha);border-radius:14px;background:rgba(5,7,13,.8);font-size:.82rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--suave)}
+.api-saida .l-titulo{color:var(--rosa-2)}
+.api-saida .l-passo{color:var(--texto);font-weight:500;display:block;margin-top:.5rem}
+.api-saida .l-req{color:var(--mudo)}
+.api-saida .l-ok{color:#7be0a8}
+.api-saida .l-falha{color:var(--rosa-2)}
+.api-nota{margin-top:1.4rem;color:var(--mudo);font-size:.9rem;max-width:48rem}
+
+/* Missão 1: passos numerados e botão de marcar claramente clicável */
+.pasta small b,.passo-dica b{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;margin-right:.5rem;border-radius:50%;background:var(--rosa);color:#14040c;font:700 .78rem var(--corpo);letter-spacing:0}
+.passo-dica{margin:0 0 1rem;color:var(--texto);font:500 1.02rem var(--corpo)}
+.ev-legenda{padding:.8rem 1rem 1rem;border-top:0}
+.ev-acao{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:0;padding:.7rem 1rem;border-radius:var(--raio-btn);background:rgba(77,155,255,.14);box-shadow:inset 0 0 0 1px var(--azul);color:#fff;font:600 .88rem var(--corpo);letter-spacing:0;text-transform:none;transition:background .25s,color .25s}
+.ev-acao svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.evidencia:not(:disabled):hover .ev-acao{background:var(--azul);color:#04101f}
+.evidencia:disabled .ev-acao{background:transparent;box-shadow:none;color:var(--mudo)}
+.evidencia.defeito .ev-acao{background:rgba(255,63,158,.14);box-shadow:inset 0 0 0 1px var(--rosa)}
+.evidencia.defeito .ev-acao svg{display:none}
+.evidencia.defeito .ev-acao::after{font:600 .88rem var(--corpo);content:"Este era o defeito"}
+.evidencia.escolhida .ev-acao::before{font:600 .88rem var(--corpo);content:"Sua escolha · "}
+
+/* Missão 4: camadas lisas, competência vista ganha ✓ e a meta fica visível */
+.faixa{margin-left:0}
+.faixa::before,.atravessa::before{transform:none;border-radius:var(--raio);background:rgba(19,26,40,.6);box-shadow:inset 0 0 0 1px var(--linha),inset 3px 0 0 var(--azul)}
+.faixa:nth-child(2)::before{background:rgba(19,26,40,.6);box-shadow:inset 0 0 0 1px var(--linha),inset 3px 0 0 #8a4dff}
+.faixa:nth-child(3)::before{background:rgba(19,26,40,.6);box-shadow:inset 0 0 0 1px var(--linha),inset 3px 0 0 var(--rosa)}
+.atravessa::before{box-shadow:inset 0 0 0 1px var(--linha),inset 3px 0 0 var(--azul-2)}
+.comp{display:inline-flex;align-items:center;gap:.55rem}
+.comp::before{content:"";flex:none;width:.95rem;height:.95rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mudo)}
+.comp[data-visto]::before{content:"✓";display:grid;place-items:center;background:var(--rosa);box-shadow:none;color:#14040c;font:700 .62rem var(--corpo)}
+.comp[aria-pressed=true]::before{box-shadow:inset 0 0 0 1.5px #04101f}
+.comp[aria-pressed=true][data-visto]::before{background:#04101f;color:var(--azul-2)}
+.pilha-dica{color:var(--suave);font:500 .92rem var(--corpo)}
+.medidor{display:inline-flex;gap:.3rem;margin-right:.7rem;vertical-align:middle}
+.medidor i{width:1.6rem;height:.4rem;border-radius:3px;background:var(--linha-forte)}
+.medidor i.on{background:var(--rosa)}
+.evidencia:disabled:not(.defeito) .ev-acao{font-size:0;min-height:2.6rem}
+.evidencia:disabled:not(.defeito) .ev-acao svg{display:none}
+.evidencia.escolhida:not(.defeito) .ev-acao::before{content:"Sua escolha"}
+
+/* Resumo para recrutamento: o essencial antes das missões */
+.resumo-rh{padding:2.2rem var(--lado);display:grid;gap:1.2rem;border-block:1px solid var(--linha)}
+.resumo-rh h2{margin:0;font:600 .78rem var(--corpo);letter-spacing:.14em;text-transform:uppercase;color:var(--azul-2)}
+.resumo-rh dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem;margin:0}
+.resumo-rh dt{font:600 .75rem var(--corpo);color:var(--mudo);margin-bottom:.3rem}
+.resumo-rh dd{margin:0;color:var(--texto);font:500 1rem/1.45 var(--corpo)}
+.resumo-rh dd a{color:var(--azul-2)}
+.resumo-rh .botao-fantasma{justify-self:start}
+
+/* Ajustes da avaliação: orbe menor e contador visível no celular, trajetória alinhada ao topo */
+.trajetoria{align-items:start}
+.historia{position:sticky;top:7rem}
+.missao{padding-top:clamp(3.8rem,6.5vw,5.5rem)}
+@media (max-width:1100px){.historia{position:static}}
+@media (max-width:720px){
+  .contador{display:inline}
+  .palco-orbe{width:min(64%,15rem);margin-bottom:-2rem}
+  .aviso-missao{left:1rem;right:1rem;width:auto}
+}
+
+/* Resumo rápido visível já na primeira tela (desktop) */
+@media (min-width:1101px){.heroi{min-height:calc(100svh - 11rem)}}
+.resumo-rh .o-que-e{margin:0;max-width:46rem;color:var(--suave);font:400 1rem/1.5 var(--corpo)}

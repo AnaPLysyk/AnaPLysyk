@@ -1,0 +1,21 @@
+/* ---------- API: última execução e do requisito à evidência ---------- */
+.ci-estado{margin:0;color:var(--suave)}
+.ci-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1rem;margin:.2rem 0 1rem}
+.ci-dados dt{font:600 .72rem var(--corpo);letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
+.ci-dados dd{margin:0;font:500 .95rem var(--mono);overflow-wrap:anywhere}
+.ci-ok{color:#7be0a8}.ci-falha{color:var(--rosa-2)}
+.ci-cenarios{list-style:none;margin:0 0 .9rem;padding:0;display:grid;gap:.25rem;font:400 .82rem/1.45 var(--mono)}
+.ci-link{margin:0}
+.api-trilha{margin-bottom:2.2rem}
+.api-trilha h3{font:600 1.15rem var(--titulo);margin:0 0 .7rem}
+.api-passos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.api-passos button{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem 1rem;border-radius:var(--raio-btn);border:0;background:rgba(5,7,13,.5);box-shadow:inset 0 0 0 1px var(--linha-forte);color:var(--suave);font:500 .88rem var(--corpo);cursor:pointer}
+.api-passos button i{font:500 .72rem var(--mono);font-style:normal;color:var(--mudo)}
+.api-passos button:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--azul-2)}
+.api-passos button[aria-selected=true]{background:rgba(77,155,255,.14);box-shadow:inset 0 0 0 1px var(--azul);color:#fff}
+.api-passos button[aria-selected=true] i{color:var(--azul-2)}
+.api-passo-painel{max-width:56rem}
+.api-legenda{margin:0 0 .8rem;color:var(--suave);font-size:.98rem}
+.api-passo-painel .api-saida{min-height:0;overflow-x:auto;white-space:pre}
+.api-fonte{margin:.6rem 0 0;color:var(--mudo);font-size:.88rem}
+@media (max-width:560px){.ci-dados{grid-template-columns:1fr}.api-passos button{flex:1 1 calc(50% - .5rem);justify-content:flex-start}}

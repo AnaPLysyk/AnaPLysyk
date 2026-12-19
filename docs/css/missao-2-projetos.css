@@ -1,0 +1,42 @@
+/* ---------- Missão 02: vitrine ---------- */
+.vitrine{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.palco{position:relative;perspective:1600px}
+.palco::before{content:"";position:absolute;inset:-12% -8%;background:radial-gradient(closest-side,rgba(138,77,255,.3),transparent 75%),radial-gradient(closest-side at 80% 80%,rgba(255,63,158,.2),transparent 70%);z-index:-1;filter:blur(20px)}
+.moldura{border-radius:16px;overflow:hidden;background:var(--grafite);box-shadow:0 0 0 1px var(--linha-forte),0 50px 90px -30px #000,0 0 70px -20px rgba(77,155,255,.45);transform:rotateY(calc(-9deg + var(--px)*5deg)) rotateX(calc(3deg - var(--py)*4deg));transition:transform .4s ease-out}
+.moldura-barra{display:flex;align-items:center;gap:.45rem;padding:.65rem 1rem;background:var(--grafite-2);font:400 .72rem var(--mono);color:var(--mudo)}
+.moldura-barra i{width:.7rem;height:.7rem;border-radius:50%;background:#2a3550}
+.moldura-barra i:nth-child(1){background:#ff5d8f}.moldura-barra i:nth-child(2){background:#ffc65d}.moldura-barra i:nth-child(3){background:#5de0a2}
+.moldura-barra span{margin-left:.6rem;padding:.2rem .8rem;border-radius:var(--raio-btn);background:rgba(255,255,255,.05)}
+.moldura-tela{position:relative;aspect-ratio:1280/800;background:#05070d}
+.moldura-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .45s ease,transform .6s ease}
+.moldura-tela img.troca{opacity:0;transform:scale(1.03)}
+.miniaturas{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.miniaturas button{width:5.6rem;aspect-ratio:16/10;padding:0;border:0;border-radius:9px;overflow:hidden;background:var(--grafite);box-shadow:0 0 0 1px var(--linha);opacity:.6;transition:opacity .3s,box-shadow .3s,transform .3s}
+.miniaturas button img{width:100%;height:100%;object-fit:cover;object-position:top}
+.miniaturas button:hover{opacity:1;transform:translateY(-2px)}
+.miniaturas button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--azul),0 0 24px -4px var(--azul)}
+.projetos{display:grid;gap:.2rem;margin-bottom:1.6rem}
+.projetos button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:.5rem 0 .5rem 1.4rem;border:0;background:none;position:relative;color:var(--mudo);transition:color .3s,transform .3s}
+.projetos button b{font:650 clamp(1.5rem,2.6vw,2rem)/1.15 var(--titulo);letter-spacing:-.03em}
+.projetos button span{font:400 .9rem var(--corpo);color:var(--mudo)}
+.projetos button::before{content:"";position:absolute;left:0;top:.9rem;bottom:.9rem;width:3px;border-radius:3px;background:var(--linha);transition:background .3s,box-shadow .3s}
+.projetos button:hover{color:var(--suave)}
+.projetos button[aria-selected=true]{color:#fff;transform:translateX(.4rem)}
+.projetos button[aria-selected=true]::before{background:var(--azul);box-shadow:none}
+.projetos button[aria-selected=true] span{color:var(--azul-2)}
+.resumo{color:var(--suave);font-size:1rem}
+.facetas{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 1rem}
+.facetas button{padding:.4rem 1rem;border-radius:var(--raio-btn);border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--linha);color:var(--suave);font:500 .85rem var(--titulo);transition:all .3s}
+.facetas button[aria-selected=true]{background:rgba(77,155,255,.15);box-shadow:inset 0 0 0 1px var(--azul);color:#fff}
+.faceta-texto{min-height:6rem;font-size:1rem}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.numeros div{padding:.9rem 1rem;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--linha)}
+.numeros b{display:block;font:650 2.1rem/1 var(--titulo);letter-spacing:-.04em;color:#fff}
+.numeros span{display:block;margin-top:.4rem;font:400 .82rem/1.35 var(--corpo);color:var(--suave)}
+.nota-num{margin:.8rem 0 0;color:var(--mudo);font-size:.85rem}
+.faceta-texto>*{animation:entra .5s ease both}
+.tec{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.tec li{padding:.3rem .8rem;border-radius:var(--raio-btn);font:400 .82rem var(--mono);color:var(--azul-2);background:rgba(77,155,255,.1)}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+.links a{padding:.45rem 1.05rem;border-radius:var(--raio-btn);text-decoration:none;box-shadow:inset 0 0 0 1px var(--linha-forte);font-weight:600;font-size:.9rem;color:var(--texto)}
+.links a:hover{box-shadow:inset 0 0 0 1px var(--azul);background:rgba(77,155,255,.1)}

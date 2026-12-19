@@ -1,0 +1,70 @@
+/* Portfólio da Ana: HTML, CSS e JavaScript puros. Fontes hospedadas aqui (licença OFL), sem requisições externas. */
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --fundo:#05070d;--grafite:#0c111b;--grafite-2:#131a28;--vidro:rgba(16,23,38,.62);
+  --linha:rgba(140,175,255,.16);--linha-forte:rgba(140,175,255,.34);
+  --texto:#e9eefb;--suave:#9fb1cf;--mudo:#8396b6;
+  --azul:#4d9bff;--azul-2:#8cc4ff;--rosa:#ff3f9e;--rosa-2:#ff7ab9;--violeta:#8a4dff;
+  --titulo:"Inter","Segoe UI",system-ui,sans-serif;
+  --corpo:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --vermelho:#ff526c;--raio:12px;--raio-btn:8px;--lado:clamp(1.25rem,5vw,5rem);
+  --px:0;--py:0;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:5.5rem;color-scheme:dark}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 1.0625rem/1.65 var(--corpo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--azul-2);text-underline-offset:.2em}
+a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa-2);outline-offset:3px;border-radius:6px}
+p{margin:0 0 1rem}
+em{font-style:normal}
+code,pre{font-family:var(--mono)}
+
+#ceu{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.nebulosa{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(64rem 42rem at 86% -8%,rgba(138,77,255,.38),transparent 66%),
+  radial-gradient(52rem 38rem at -6% 42%,rgba(77,155,255,.32),transparent 66%),
+  radial-gradient(44rem 32rem at 96% 92%,rgba(255,63,158,.26),transparent 66%),
+  radial-gradient(40rem 26rem at 40% 60%,rgba(77,155,255,.12),transparent 70%)}
+
+.pular{position:absolute;left:-999px;top:0;background:var(--rosa);color:#000;padding:.6rem 1rem;z-index:50;font-weight:700}
+.pular:focus{left:0}
+
+/* ---------- Topo e progresso ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.65rem var(--lado);background:rgba(5,7,13,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--linha)}
+.marca{display:flex;align-items:center;gap:.6rem;color:var(--texto);text-decoration:none;font:600 1rem var(--titulo);letter-spacing:-.01em;white-space:nowrap}
+.marca-esfera{width:1.8rem;height:1.8rem}
+.progresso{display:flex;align-items:center;gap:1rem}
+.trilha{position:relative;display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.trilha a{position:relative;display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;color:var(--suave);text-decoration:none;font-size:.85rem;transition:color .25s}
+.trilha a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:-.7rem;height:2px;background:var(--azul);transform:scaleX(0);transition:transform .3s}
+.trilha i{font:500 .72rem var(--mono);font-style:normal;color:var(--mudo);transition:color .3s}
+.trilha a:hover{color:#fff}
+.trilha a[data-atual]{color:#fff}
+.trilha a[data-atual]::after{transform:scaleX(1)}
+.trilha a[data-atual] i{color:var(--azul-2)}
+.trilha a[data-feito] i{color:var(--rosa-2);font-size:0}
+.trilha a[data-feito] i::before{content:"✓";font:700 .85rem var(--corpo)}
+.contador{font:500 .8rem var(--mono);color:var(--mudo);white-space:nowrap}
+.contador b{color:var(--texto);font-weight:500}
+.botao-fantasma{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border-radius:var(--raio-btn);background:rgba(5,7,13,.55);color:var(--texto);text-decoration:none;font-weight:600;font-size:.95rem;box-shadow:inset 0 0 0 1px var(--linha-forte);transition:box-shadow .25s,background .25s,color .25s}
+.botao-fantasma:hover{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--azul-2);color:#fff}
+.botao{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border-radius:var(--raio-btn);border:0;color:#04101f;text-decoration:none;font-weight:600;font-size:.95rem;background:var(--azul);transition:background .25s}
+.botao:hover{color:#04101f;background:var(--azul-2)}
+
+/* ---------- Tipografia comum ---------- */
+.rotulo{font:600 .85rem var(--corpo);letter-spacing:.01em;color:var(--azul-2);margin:0 0 1rem}
+h1,h2,h3{font-family:var(--titulo);margin:0;letter-spacing:-.035em;font-weight:650}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.04}
+h2 em{color:var(--azul-2)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--suave);max-width:40rem;margin-top:1.3rem}
+.lead strong{color:var(--texto);font-weight:600}
+.status{color:var(--rosa-2);font:500 .85rem var(--mono);min-height:1.3em}
