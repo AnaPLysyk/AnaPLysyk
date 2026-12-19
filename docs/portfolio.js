@@ -1,10 +1,56 @@
-// Portfólio: vídeo do YouTube sob demanda, foto opcional e entrada suave das seções.
+// Portfólio: vídeo do YouTube (prévia ao passar o mouse e modal ao clicar), retrato e entrada suave das seções.
 (function () {
   "use strict";
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Vídeo: mostra a miniatura oficial do YouTube; o player (youtube-nocookie) só carrega ao clicar,
-  // então a página não faz requisição ao player antes de a pessoa querer assistir.
+  // Vídeo: a página mostra a miniatura oficial do YouTube. Com mouse (e sem "reduzir movimento"), ao passar o
+  // ponteiro uma prévia muda começa a rodar na própria miniatura; ao clicar, o vídeo completo abre num modal,
+  // com som. O player (youtube-nocookie) só é carregado nesses dois casos, nunca antes.
+  var comMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var modal = null;
+  var origemDoModal = null;
+
+  function criarQuadro(id, titulo, previa) {
+    var quadro = document.createElement("iframe");
+    var parametros = "?rel=0&playsinline=1&autoplay=1";
+    if (previa) parametros += "&mute=1&controls=0&disablekb=1&modestbranding=1&loop=1&playlist=" + encodeURIComponent(id);
+    quadro.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + parametros;
+    quadro.title = titulo;
+    quadro.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    quadro.allowFullscreen = !previa;
+    quadro.referrerPolicy = "strict-origin-when-cross-origin";
+    return quadro;
+  }
+
+  function obterModal() {
+    if (modal) return modal;
+    modal = document.createElement("dialog");
+    modal.className = "modal-video";
+    modal.setAttribute("aria-labelledby", "modal-video-titulo");
+    modal.innerHTML = '<div class="modal-video-cabeca"><p id="modal-video-titulo"></p>' +
+      '<button type="button" class="modal-video-fechar" aria-label="Fechar vídeo">×</button></div>' +
+      '<div class="modal-video-tela"></div>';
+    modal.querySelector(".modal-video-fechar").addEventListener("click", function () { modal.close(); });
+    // Clique no fundo escuro (o conteúdo do modal ocupa todo o dialog, então só o fundo chega aqui).
+    modal.addEventListener("click", function (evento) { if (evento.target === modal) modal.close(); });
+    modal.addEventListener("close", function () {
+      modal.querySelector(".modal-video-tela").replaceChildren(); // remove o player e para o vídeo
+      document.documentElement.classList.remove("modal-aberto");
+      if (origemDoModal) origemDoModal.focus();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function abrirModal(id, titulo, origem) {
+    var caixaDoModal = obterModal();
+    origemDoModal = origem;
+    caixaDoModal.querySelector("#modal-video-titulo").textContent = titulo;
+    caixaDoModal.querySelector(".modal-video-tela").replaceChildren(criarQuadro(id, titulo, false));
+    document.documentElement.classList.add("modal-aberto");
+    caixaDoModal.showModal();
+  }
+
   document.querySelectorAll(".video[data-yt]").forEach(function (caixa) {
     var id = caixa.getAttribute("data-yt");
     var titulo = caixa.getAttribute("data-titulo") || "Vídeo do YouTube";
@@ -15,18 +61,33 @@
     }
     var botao = caixa.querySelector(".video-play");
     if (!botao) return;
+
+    var espera = null;
+    var previa = null;
+    function pararPrevia() {
+      clearTimeout(espera);
+      if (previa) { previa.remove(); previa = null; }
+      caixa.classList.remove("com-previa");
+    }
+    caixa.addEventListener("mouseenter", function () {
+      if (!comMouse.matches || reduzido || previa || (modal && modal.open)) return;
+      // Pequena espera, para o ponteiro que só passa por cima não carregar o player à toa.
+      espera = setTimeout(function () {
+        previa = criarQuadro(id, titulo, true);
+        previa.className = "video-previa";
+        previa.tabIndex = -1;
+        previa.setAttribute("aria-hidden", "true");
+        previa.addEventListener("load", function () { previa && previa.classList.add("pronta"); });
+        caixa.insertBefore(previa, botao);
+        caixa.classList.add("com-previa");
+      }, 300);
+    });
+    caixa.addEventListener("mouseleave", pararPrevia);
     botao.addEventListener("click", function () {
-      var quadro = document.createElement("iframe");
-      quadro.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
-      quadro.title = titulo;
-      quadro.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      quadro.allowFullscreen = true;
-      quadro.referrerPolicy = "strict-origin-when-cross-origin";
-      caixa.replaceChildren(quadro);
-      quadro.focus();
+      pararPrevia();
+      abrirModal(id, titulo, botao);
     });
   });
-
   // O retrato profissional é um recurso local do portfólio (img/ana-perfil.webp).
   // A imagem é carregada sob demanda e não depende de serviços externos.
 

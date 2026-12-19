@@ -590,6 +590,21 @@ h1 span{display:block}
 .video-play:hover svg{transform:scale(1.08)}
 .video-play:focus-visible{outline:3px solid var(--azul-2);outline-offset:-6px}
 .video-legenda{margin:.7rem 0 0;color:var(--mudo);font-size:.82rem}
+/* Prévia muda ao passar o mouse e modal do vídeo completo (portfolio.js) */
+/* o player é ampliado dentro da moldura (overflow oculto) para cortar a barra de título e os controles do YouTube */
+.video .video-previa{inset:-20%;width:140%;height:140%;pointer-events:none;opacity:0;transition:opacity .4s}
+.video-previa.pronta{opacity:1}
+.video.com-previa .video-play{align-items:flex-end;padding-bottom:1rem;background:linear-gradient(0deg,rgba(5,7,13,.5),transparent 35%)}
+.video.com-previa .video-play svg{opacity:0}
+.modal-video{padding:0;border:0;background:transparent;color:var(--texto);max-width:none;overflow:visible;width:min(94vw,64rem,calc((100svh - 6rem) * 16 / 9))}
+.modal-video::backdrop{background:rgba(3,5,10,.84);backdrop-filter:blur(4px)}
+.modal-video-cabeca{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+.modal-video-cabeca p{margin:0;font:600 .95rem var(--corpo)}
+.modal-video-fechar{flex:none;min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:400 1.7rem/1 var(--corpo);cursor:pointer}
+.modal-video-fechar:hover{background:rgba(255,255,255,.22)}
+.modal-video-tela{aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--linha-forte)}
+.modal-video-tela iframe{display:block;width:100%;height:100%;border:0}
+html.modal-aberto{overflow:hidden}
 .meta-evento{margin:0 0 1rem;color:var(--suave);font-size:.92rem;line-height:1.7}
 .meta-evento b{display:inline-block;margin-right:.4rem;font:600 .72rem var(--corpo);letter-spacing:.08em;text-transform:uppercase;color:var(--azul-2)}
 .meta-evento b:not(:first-child){margin-left:1rem}
