@@ -25,6 +25,43 @@ test.describe("estrutura e conteúdo", () => {
     expect(await page.locator("#projetos").count()).toBe(1);
   });
 
+  test("Sobre mim mostra o retrato da Ana ao lado do texto, sem deformar", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page, 1366);
+    const foto = page.locator("#retrato-img");
+    await foto.scrollIntoViewIfNeeded();
+    await expect(foto).toHaveAttribute("src", "img/ana-perfil.webp");
+    await expect(foto).toHaveAttribute("alt", /Ana Paula Lysyk/);
+    await page.waitForFunction(() => document.querySelector("#retrato-img").complete);
+    const medida = await page.evaluate(() => {
+      const i = document.querySelector("#retrato-img"), c = i.getBoundingClientRect(), t = document.querySelector(".sobre-corpo").getBoundingClientRect();
+      return { carregou: i.naturalWidth > 0, objectFit: getComputedStyle(i).objectFit, fotoAEsquerda: c.right <= t.left };
+    });
+    expect(medida).toEqual({ carregou: true, objectFit: "cover", fotoAEsquerda: true });
+  });
+
+  test("orbe fica atrás da página e as órbitas giram quando a página rola", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    const estilo = await page.locator(".palco-orbe").evaluate((e) => { const s = getComputedStyle(e); return { posicao: s.position, camada: s.zIndex, cliques: s.pointerEvents }; });
+    expect(estilo).toEqual({ posicao: "fixed", camada: "-1", cliques: "none" });
+    const giros = () => page.evaluate(() => ["anel-azul", "anel-branco", "anel-vermelho"].map((id) => document.getElementById(id).getAttribute("transform")));
+    const antes = await giros();
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 1500); });
+    await page.waitForFunction((a) => document.getElementById("anel-azul").getAttribute("transform") !== a, antes[0]);
+    const depois = await giros();
+    antes.forEach((valor, i) => expect(depois[i], `anel ${i + 1} deve girar`).not.toBe(valor));
+    expect(await page.locator("#anel-azul .particula").count()).toBeGreaterThan(0); // as partículas giram junto com o anel
+  });
+
+  test("com reduzir movimento o orbe não gira nem se desloca", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page);
+    const antes = await page.evaluate(() => [document.getElementById("anel-azul").getAttribute("transform"), document.querySelector(".palco-orbe").style.getPropertyValue("--orbe-x")]);
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 1500); });
+    await page.waitForTimeout(500);
+    const depois = await page.evaluate(() => [document.getElementById("anel-azul").getAttribute("transform"), document.querySelector(".palco-orbe").style.getPropertyValue("--orbe-x")]);
+    expect(depois).toEqual(antes);
+  });
+
   test("registro do depoimento na Arena TC tem título e contexto antes do cartão", async ({ page }) => {
     await abrir(page);
     const bloco = page.locator("#arena-tc .arena-registros");
@@ -196,19 +233,90 @@ test.describe("âncoras", () => {
 });
 
 test.describe("interações", () => {
-  test("player: miniatura carrega e 'Assistir aqui' cria iframe youtube-nocookie com title", { tag: "@webkit" }, async ({ page }) => {
+  test("vídeo: miniatura carrega e, sem mouse por cima, nenhum player é carregado", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
     const mini = page.locator(".video-miniatura");
     await mini.scrollIntoViewIfNeeded();
     await expect.poll(() => mini.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator(".video iframe")).toHaveCount(0);
-    await page.locator(".video-play").click();
-    const f = page.locator(".video iframe");
-    await expect(f).toHaveCount(1);
-    expect(await f.getAttribute("src")).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/h5PbhC7EE7s/);
-    expect((await f.getAttribute("title")).length).toBeGreaterThan(5);
+    await expect(page.locator("dialog.modal-video")).toHaveCount(0);
   });
 
+  test("vídeo: clicar abre o modal com o player completo; Esc fecha, para o vídeo e devolve o foco ao botão", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    await page.locator(".video-play").scrollIntoViewIfNeeded();
+    await page.locator(".video-play").click();
+    const modal = page.locator("dialog.modal-video");
+    await expect(modal).toHaveAttribute("open", "");
+    const f = modal.locator("iframe");
+    await expect(f).toHaveCount(1);
+    const src = await f.getAttribute("src");
+    expect(src).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/h5PbhC7EE7s\?/);
+    expect(src).toContain("autoplay=1");
+    expect(src, "o vídeo completo abre com som").not.toContain("mute=1");
+    expect((await f.getAttribute("title")).length).toBeGreaterThan(5);
+    await expect(modal.getByRole("button", { name: "Fechar vídeo" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(modal).not.toHaveAttribute("open", "");
+    await expect(modal.locator("iframe")).toHaveCount(0);
+    await expect(page.locator(".video-play")).toBeFocused();
+  });
+
+  test("vídeo: o modal fecha pelo botão × e pelo fundo escuro", async ({ page }) => {
+    await abrir(page);
+    await page.locator(".video-play").scrollIntoViewIfNeeded();
+    const modal = page.locator("dialog.modal-video");
+    await page.locator(".video-play").click();
+    await modal.getByRole("button", { name: "Fechar vídeo" }).click();
+    await expect(modal).not.toHaveAttribute("open", "");
+    await page.locator(".video-play").click();
+    await expect(modal).toHaveAttribute("open", "");
+    await page.mouse.click(5, 5); // fora do conteúdo: fundo escuro do modal
+    await expect(modal).not.toHaveAttribute("open", "");
+  });
+
+  test("vídeo: no mouse, passar por cima roda a prévia muda e sair a remove; o clique abre o modal", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page, 1366);
+    await page.locator(".video").scrollIntoViewIfNeeded();
+    await page.locator(".video").hover();
+    const previa = page.locator(".video iframe.video-previa");
+    await expect(previa).toHaveCount(1);
+    const src = await previa.getAttribute("src");
+    expect(src).toContain("mute=1");
+    expect(src).toContain("controls=0");
+    await expect(previa).toHaveAttribute("aria-hidden", "true");
+    await page.mouse.move(2, 2);
+    await expect(previa).toHaveCount(0);
+    await page.locator(".video").hover();
+    await expect(previa).toHaveCount(1);
+    await page.locator(".video-play").click();
+    await expect(previa).toHaveCount(0);
+    await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
+  });
+
+  test("vídeo: com reduzir movimento a prévia não roda, mas o modal continua funcionando", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page, 1366);
+    await page.locator(".video").scrollIntoViewIfNeeded();
+    await page.locator(".video").hover();
+    await page.waitForTimeout(900);
+    await expect(page.locator(".video iframe")).toHaveCount(0);
+    await page.locator(".video-play").click();
+    await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
+  });
+
+  test.describe("sem mouse (toque)", () => {
+    test.use({ hasTouch: true, isMobile: true });
+    test("vídeo: tocar abre direto o modal, sem prévia", { tag: "@webkit" }, async ({ page }) => {
+      await abrir(page, 390);
+      await page.locator(".video-play").scrollIntoViewIfNeeded();
+      await page.locator(".video-play").tap();
+      await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
+      await expect(page.locator(".video iframe.video-previa")).toHaveCount(0);
+      const medida = await page.locator(".modal-video").evaluate((m) => { const r = m.getBoundingClientRect(); return { cabe: r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight }; });
+      expect(medida.cabe, "modal inteiro dentro da tela").toBe(true);
+    });
+  });
   test("teclado (375px): Tab alcança o menu, um <summary> e o botão do vídeo, com foco visível", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page, 375);
     const achados = { menu: false, summary: false, video: false };
@@ -284,7 +392,7 @@ test.describe("rodada 2", () => {
     expect(pequenos).toEqual([]);
   });
 
-  test("0 avisos no console ao clicar 'Assistir aqui'", async ({ page }) => {
+  test("0 avisos no console ao abrir o vídeo no modal", async ({ page }) => {
     const msgs = [];
     // Avisos gerados DENTRO do iframe do YouTube (ex.: WebGPU do Chromium headless no Windows) não são do site e são ignorados (mensagens de WebGPU sem URL de origem são filtradas por texto).
     page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/youtube|google|gstatic|ytimg/.test(m.location().url) && !/powerPreference|No available adapters/.test(m.text())) msgs.push(m.text() + " @" + m.location().url); });

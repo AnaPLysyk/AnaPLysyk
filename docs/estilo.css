@@ -82,7 +82,9 @@ h1 span{display:block}
 .nota-heroi{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font:400 .85rem var(--corpo);color:var(--mudo);margin:0}
 .nota-heroi span::before{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:var(--azul);margin-right:.5rem}
 .aviso{color:var(--rosa-2)}
-.palco-orbe{position:relative;aspect-ratio:600/470;width:min(100%,46rem);justify-self:center}
+:root{--orbe-largura:min(40vw,36rem)}
+/* Orbe fixo atrás da página; orbe-na-rolagem.js define --orbe-x/y/esc/op conforme a rolagem. Sem JS fica à direita, esmaecido. */
+.palco-orbe{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;width:var(--orbe-largura);aspect-ratio:600/470;opacity:var(--orbe-op,.35);transform:translate3d(var(--orbe-x,calc(100vw - var(--orbe-largura) - 3vw)),var(--orbe-y,calc(50vh - var(--orbe-largura)*.39)),0) scale(var(--orbe-esc,1))}
 .orbe-camada{position:absolute;inset:0}
 .orbe{width:100%;height:100%;overflow:visible;animation:flutua 9s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(77,155,255,.14))}
 .trilha-o{stroke-width:1.4;opacity:.3}
@@ -330,7 +332,7 @@ h1 span{display:block}
 /* ---------- Tablet ---------- */
 @media (max-width:1100px){
   .heroi{grid-template-columns:1fr;padding-top:7rem}
-  .palco-orbe{order:-1;width:min(100%,32rem);margin-bottom:-1rem}
+  :root{--orbe-largura:min(70vw,24rem)}
   .heroi-texto{max-width:42rem}
   .evidencias{grid-template-columns:1fr 1fr}
   .vitrine,.trajetoria,.perfil{grid-template-columns:1fr}
@@ -352,7 +354,7 @@ h1 span{display:block}
   .marca span,.contador{display:none}
   .botao-fantasma.topo-perfil,.topo>.botao-fantasma{padding:.45rem .9rem;font-size:.82rem}
   .heroi{padding-top:6.2rem;padding-bottom:3rem;min-height:auto}
-  .palco-orbe{width:min(86%,22rem)}
+  :root{--orbe-largura:min(70vw,20rem)}
   .acoes .botao,.acoes .botao-fantasma{flex:1 1 100%}
   .evidencias{grid-template-columns:1fr}
   .vs{grid-template-columns:1fr}
@@ -457,7 +459,7 @@ h1 span{display:block}
 @media (max-width:1100px){.historia{position:static}}
 @media (max-width:720px){
   .contador{display:inline}
-  .palco-orbe{width:min(64%,15rem);margin-bottom:-2rem}
+  :root{--orbe-largura:min(64vw,15rem)}
   .aviso-missao{left:1rem;right:1rem;width:auto}
 }
 
@@ -588,6 +590,21 @@ h1 span{display:block}
 .video-play:hover svg{transform:scale(1.08)}
 .video-play:focus-visible{outline:3px solid var(--azul-2);outline-offset:-6px}
 .video-legenda{margin:.7rem 0 0;color:var(--mudo);font-size:.82rem}
+/* Prévia muda ao passar o mouse e modal do vídeo completo (portfolio.js) */
+/* o player é ampliado dentro da moldura (overflow oculto) para cortar a barra de título e os controles do YouTube */
+.video .video-previa{inset:-20%;width:140%;height:140%;pointer-events:none;opacity:0;transition:opacity .4s}
+.video-previa.pronta{opacity:1}
+.video.com-previa .video-play{align-items:flex-end;padding-bottom:1rem;background:linear-gradient(0deg,rgba(5,7,13,.5),transparent 35%)}
+.video.com-previa .video-play svg{opacity:0}
+.modal-video{padding:0;border:0;background:transparent;color:var(--texto);max-width:none;overflow:visible;width:min(94vw,64rem,calc((100svh - 6rem) * 16 / 9))}
+.modal-video::backdrop{background:rgba(3,5,10,.84);backdrop-filter:blur(4px)}
+.modal-video-cabeca{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+.modal-video-cabeca p{margin:0;font:600 .95rem var(--corpo)}
+.modal-video-fechar{flex:none;min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:400 1.7rem/1 var(--corpo);cursor:pointer}
+.modal-video-fechar:hover{background:rgba(255,255,255,.22)}
+.modal-video-tela{aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--linha-forte)}
+.modal-video-tela iframe{display:block;width:100%;height:100%;border:0}
+html.modal-aberto{overflow:hidden}
 .meta-evento{margin:0 0 1rem;color:var(--suave);font-size:.92rem;line-height:1.7}
 .meta-evento b{display:inline-block;margin-right:.4rem;font:600 .72rem var(--corpo);letter-spacing:.08em;text-transform:uppercase;color:var(--azul-2)}
 .meta-evento b:not(:first-child){margin-left:1rem}
@@ -726,11 +743,11 @@ details.recolhe>summary:focus-visible{outline:3px solid var(--rosa-2);outline-of
   .secoes-faixa a{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;color:var(--suave);text-decoration:none;font:500 .9rem var(--corpo);white-space:nowrap;background:rgba(16,23,38,.7);box-shadow:inset 0 0 0 1px var(--linha)}
   .secoes-faixa a:hover,.secoes-faixa a:focus-visible{background:rgba(77,155,255,.16);color:#fff}
   html{scroll-padding-top:9rem}
-  .heroi{padding-top:9.5rem}
+  .heroi{padding-top:calc(9.5rem + var(--orbe-largura)*.7833)} /* reserva o lugar do orbe, que agora é fixo */
 }
 @media (max-width:720px){
   html{scroll-padding-top:8.6rem}
-  .heroi{padding-top:9rem}
+  .heroi{padding-top:calc(9rem + var(--orbe-largura)*.7833)}
 }
 
 /* ---------- Rodada 2: header numa linha (1101–1440) e alvos de toque ---------- */

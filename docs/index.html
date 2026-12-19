@@ -17,11 +17,11 @@
 <meta property="og:image" content="https://anaplysyk.github.io/AnaPLysyk/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=20261226">
+<link rel="stylesheet" href="estilo.css?v=20261229">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ana Paula Lysyk","jobTitle":"QA Engineer","url":"https://anaplysyk.github.io/AnaPLysyk/","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}
 </script>
-<link rel="stylesheet" href="arena-tc.css?v=20261226">
+<link rel="stylesheet" href="arena-tc.css?v=20261229">
 </head>
 <body>
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -78,12 +78,11 @@
       <svg class="orbe" viewBox="0 0 600 470" focusable="false">
         <circle cx="300" cy="235" r="190" fill="url(#g-halo)"/>
         <g transform="translate(300 235)" fill="none" stroke-linecap="round">
-          <g transform="rotate(-6)"><ellipse rx="232" ry="58" class="trilha-o azul"/><ellipse rx="232" ry="58" class="arco azul" pathLength="100"/></g>
-          <g transform="rotate(-59)"><ellipse rx="192" ry="92" class="trilha-o branca"/><ellipse rx="192" ry="92" class="arco branca" pathLength="100"/></g>
-          <g transform="rotate(47)"><ellipse rx="210" ry="74" class="trilha-o vermelha"/><ellipse rx="210" ry="74" class="arco vermelha" pathLength="100"/></g>
-          <g id="particulas-orbe"></g>
+          <g id="anel-azul" transform="rotate(-6)"><ellipse rx="232" ry="58" class="trilha-o azul"/><ellipse rx="232" ry="58" class="arco azul" pathLength="100"/></g>
+          <g id="anel-branco" transform="rotate(-59)"><ellipse rx="192" ry="92" class="trilha-o branca"/><ellipse rx="192" ry="92" class="arco branca" pathLength="100"/></g>
+          <g id="anel-vermelho" transform="rotate(47)"><ellipse rx="210" ry="74" class="trilha-o vermelha"/><ellipse rx="210" ry="74" class="arco vermelha" pathLength="100"/></g>
         </g>
-        <image href="img/mascote.webp" x="189" y="124" width="222" height="222"/>
+        <image id="mascote-orbe" href="img/mascote.webp" x="189" y="124" width="222" height="222"/>
       </svg>
     </div>
   </div>
@@ -104,8 +103,8 @@
 <!-- ============ SOBRE ============ -->
 <section class="secao-pf sobre" id="sobre" aria-labelledby="t-sobre" tabindex="-1">
   <figure class="retrato" id="retrato">
-    <img id="retrato-img" src="img/arena-tc-depoimento-ana-paula.webp" alt="Ana Paula Lysyk em registro de vídeo publicado pela Testing Company." width="320" height="400" loading="lazy" decoding="async">
-    <figcaption>Registro de participação publicado pela Testing Company</figcaption>
+    <img id="retrato-img" src="img/ana-perfil.webp" alt="Ana Paula Lysyk sorrindo, de cabelo castanho ondulado e blazer bege, em frente a um painel colorido." width="320" height="400" loading="lazy" decoding="async">
+    <figcaption>Ana Paula Lysyk · QA Engineer</figcaption>
   </figure>
   <div class="sobre-corpo">
     <p class="rotulo">Sobre mim</p>
@@ -607,10 +606,11 @@
   <p><span>© Ana Paula Lysyk</span><span>Exemplos fictícios</span></p>
   <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">GitHub</a><a href="https://prumo-qa-docs.onrender.com/manual.html" rel="noopener noreferrer">Prumo QA (documentação)</a><a href="https://prumog3.onrender.com" rel="noopener noreferrer">Prumo G3</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright" rel="noopener noreferrer">API de testes</a></p>
 </footer>
-<script src="ceu.js?v=20261226"></script>
-<script src="jogo.js?v=20261226"></script>
-<script src="api-simulada.js?v=20261226"></script>
-<script src="api-evidencias.js?v=20261226"></script>
-<script src="portfolio.js?v=20261226"></script>
+<script src="ceu.js?v=20261229"></script>
+<script src="jogo.js?v=20261229"></script>
+<script src="api-simulada.js?v=20261229"></script>
+<script src="api-evidencias.js?v=20261229"></script>
+<script src="portfolio.js?v=20261229"></script>
+<script src="orbe-na-rolagem.js?v=20261229"></script>
 </body>
 </html>
