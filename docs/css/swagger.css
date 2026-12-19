@@ -1,4 +1,0 @@
-/* O Swagger UI tem tema claro próprio; ele fica em um painel claro dentro do site escuro. */
-.swagger-painel{background:#fff;color:#222;border-radius:var(--raio);padding:var(--espaco-4);overflow-x:auto}
-.swagger-painel .swagger-ui .info{margin:var(--espaco-4) 0}
-.aviso-info{border:1px solid var(--linha-forte);border-radius:var(--raio);padding:var(--espaco-3) var(--espaco-4)}
