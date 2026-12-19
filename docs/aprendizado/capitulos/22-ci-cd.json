@@ -39,7 +39,7 @@
         34
       ],
       "explicacao": "A sequência do portfólio: validação estática, PDFs, tipos e testes.",
-      "trecho": "      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci --ignore-scripts\n      - run: node_modules/.bin/playwright install --with-deps chromium firefox webkit\n      - name: Validação estática\n        run: npm run validar\n      - name: PDFs atualizados e com texto selecionável\n        run: npm run pdf:verificar\n      - name: Tipos\n        run: npm run typecheck\n      - name: Testes (Chromium, Firefox, WebKit e emulações de celular e tablet)\n        run: npm test"
+      "trecho": "      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci --ignore-scripts\n      - run: node_modules/.bin/playwright install --with-deps chromium firefox webkit\n      - name: Validação estática\n        run: npm run validar\n      - name: PDFs atualizados e com texto selecionável\n        run: npm run pdf:verificar\n      - name: Tipos\n        run: npm run typecheck\n      - name: Testes (Chromium, Firefox, WebKit e emulações de celular e tablet)\n        env:"
     }
   ],
   "comoExecutar": [
