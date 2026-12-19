@@ -25,6 +25,15 @@ test.describe("estrutura e conteúdo", () => {
     expect(await page.locator("#projetos").count()).toBe(1);
   });
 
+  test("registro do depoimento na Arena TC tem título e contexto antes do cartão", async ({ page }) => {
+    await abrir(page);
+    const bloco = page.locator("#arena-tc .arena-registros");
+    await expect(bloco.getByRole("heading", { level: 3, name: "Depoimento na Testing Company" })).toBeVisible();
+    await expect(bloco.locator(".arena-registros-intro p").last()).toContainText("relato da minha trajetória profissional");
+    const ordem = await bloco.evaluate((b) => b.firstElementChild.className);
+    expect(ordem).toBe("arena-registros-intro");
+  });
+
   test("toda âncora interna (#x) aponta para um id existente", async ({ page }) => {
     await abrir(page);
     const quebradas = await page.evaluate(() =>
