@@ -82,7 +82,7 @@ jobs:
       - name: Teste de integração real (lê o resumo publicado de verdade)
         # Só na main e só em um projeto: depende da rede e do último resumo publicado pela API.
         if: github.ref == 'refs/heads/main' && matrix.projeto == 'chromium'
-        run: npm run test:integracao-real
+        run: npm run test:integracao-real -- --project=chromium
       - name: Publicar relatório
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
