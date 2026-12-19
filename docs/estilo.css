@@ -83,7 +83,7 @@ h1 span{display:block}
 .nota-heroi span::before{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:var(--azul);margin-right:.5rem}
 .aviso{color:var(--rosa-2)}
 .palco-orbe{position:relative;aspect-ratio:600/470;width:min(100%,46rem);justify-self:center}
-.orbe-camada{position:absolute;inset:0;transform:translate3d(calc(var(--px)*22px),calc(var(--py)*16px),0);transition:transform .25s ease-out}
+.orbe-camada{position:absolute;inset:0}
 .orbe{width:100%;height:100%;overflow:visible;animation:flutua 9s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(77,155,255,.14))}
 .trilha-o{stroke-width:1.4;opacity:.3}
 .arco{stroke-width:2.6;stroke-dasharray:15 85;animation:giro 14s linear infinite}
