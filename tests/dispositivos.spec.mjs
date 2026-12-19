@@ -100,7 +100,12 @@ for (const perfil of PERFIS) {
         await page.waitForLoadState("load");
         await page.locator(`${seletorMenu}[href="${href}"]`).evaluate((a) => a.scrollIntoView({ inline: "center", block: "nearest" }));
         await page.locator(`${seletorMenu}[href="${href}"]`).click();
-        await page.waitForTimeout(1300);
+        // espera a rolagem suave parar (tempo fixo falhava em runner lento)
+        await page.waitForFunction(() => {
+          const parada = window.__ultimoY === window.scrollY;
+          window.__ultimoY = window.scrollY;
+          return parada;
+        }, null, { polling: 200, timeout: 8000 });
         const medida = await page.evaluate((h) => {
           const secao = document.querySelector(h);
           const cabecalho = (secao.querySelector("h2,h3,p") || secao).getBoundingClientRect().top;

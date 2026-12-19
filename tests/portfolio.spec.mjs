@@ -165,7 +165,12 @@ test.describe("âncoras", () => {
       for (const h of hrefs) {
         await abrir(page, w);
         await page.locator(`${seletor}[href="${h}"]`).click();
-        await page.waitForTimeout(1300);
+        // espera a rolagem suave parar e os blocos da seção terminarem o fade (tempo fixo falhava em runner lento)
+        await page.waitForFunction((h) => {
+          const parada = window.__ultimoY === window.scrollY;
+          window.__ultimoY = window.scrollY;
+          return parada && [...document.querySelector(h).querySelectorAll('.revela')].every((x) => getComputedStyle(x).opacity === '1');
+        }, h, { polling: 200, timeout: 8000 });
         const r = await page.evaluate((h) => {
           const e = document.querySelector(h);
           const t = document.querySelector(".topo").getBoundingClientRect().bottom;
