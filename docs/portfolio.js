@@ -27,7 +27,7 @@
     });
   });
 
-  // O retrato profissional é um recurso local do portfólio (img/arena-tc-depoimento-ana-paula.webp).
+  // O retrato profissional é um recurso local do portfólio (img/ana-perfil.webp).
   // A imagem é carregada sob demanda e não depende de serviços externos.
 
   // Detalhes recolhíveis: abertos em telas largas, fechados em telas estreitas (página mais curta no celular).

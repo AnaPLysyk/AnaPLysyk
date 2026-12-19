@@ -25,6 +25,43 @@ test.describe("estrutura e conteúdo", () => {
     expect(await page.locator("#projetos").count()).toBe(1);
   });
 
+  test("Sobre mim mostra o retrato da Ana ao lado do texto, sem deformar", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page, 1366);
+    const foto = page.locator("#retrato-img");
+    await foto.scrollIntoViewIfNeeded();
+    await expect(foto).toHaveAttribute("src", "img/ana-perfil.webp");
+    await expect(foto).toHaveAttribute("alt", /Ana Paula Lysyk/);
+    await page.waitForFunction(() => document.querySelector("#retrato-img").complete);
+    const medida = await page.evaluate(() => {
+      const i = document.querySelector("#retrato-img"), c = i.getBoundingClientRect(), t = document.querySelector(".sobre-corpo").getBoundingClientRect();
+      return { carregou: i.naturalWidth > 0, objectFit: getComputedStyle(i).objectFit, fotoAEsquerda: c.right <= t.left };
+    });
+    expect(medida).toEqual({ carregou: true, objectFit: "cover", fotoAEsquerda: true });
+  });
+
+  test("orbe fica atrás da página e as órbitas giram quando a página rola", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    const estilo = await page.locator(".palco-orbe").evaluate((e) => { const s = getComputedStyle(e); return { posicao: s.position, camada: s.zIndex, cliques: s.pointerEvents }; });
+    expect(estilo).toEqual({ posicao: "fixed", camada: "-1", cliques: "none" });
+    const giros = () => page.evaluate(() => ["anel-azul", "anel-branco", "anel-vermelho"].map((id) => document.getElementById(id).getAttribute("transform")));
+    const antes = await giros();
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 1500); });
+    await page.waitForFunction((a) => document.getElementById("anel-azul").getAttribute("transform") !== a, antes[0]);
+    const depois = await giros();
+    antes.forEach((valor, i) => expect(depois[i], `anel ${i + 1} deve girar`).not.toBe(valor));
+    expect(await page.locator("#anel-azul .particula").count()).toBeGreaterThan(0); // as partículas giram junto com o anel
+  });
+
+  test("com reduzir movimento o orbe não gira nem se desloca", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page);
+    const antes = await page.evaluate(() => [document.getElementById("anel-azul").getAttribute("transform"), document.querySelector(".palco-orbe").style.getPropertyValue("--orbe-x")]);
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 1500); });
+    await page.waitForTimeout(500);
+    const depois = await page.evaluate(() => [document.getElementById("anel-azul").getAttribute("transform"), document.querySelector(".palco-orbe").style.getPropertyValue("--orbe-x")]);
+    expect(depois).toEqual(antes);
+  });
+
   test("registro do depoimento na Arena TC tem título e contexto antes do cartão", async ({ page }) => {
     await abrir(page);
     const bloco = page.locator("#arena-tc .arena-registros");

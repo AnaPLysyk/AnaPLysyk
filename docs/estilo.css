@@ -82,7 +82,9 @@ h1 span{display:block}
 .nota-heroi{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font:400 .85rem var(--corpo);color:var(--mudo);margin:0}
 .nota-heroi span::before{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:var(--azul);margin-right:.5rem}
 .aviso{color:var(--rosa-2)}
-.palco-orbe{position:relative;aspect-ratio:600/470;width:min(100%,46rem);justify-self:center}
+:root{--orbe-largura:min(40vw,36rem)}
+/* Orbe fixo atrás da página; orbe-na-rolagem.js define --orbe-x/y/esc/op conforme a rolagem. Sem JS fica à direita, esmaecido. */
+.palco-orbe{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;width:var(--orbe-largura);aspect-ratio:600/470;opacity:var(--orbe-op,.35);transform:translate3d(var(--orbe-x,calc(100vw - var(--orbe-largura) - 3vw)),var(--orbe-y,calc(50vh - var(--orbe-largura)*.39)),0) scale(var(--orbe-esc,1))}
 .orbe-camada{position:absolute;inset:0}
 .orbe{width:100%;height:100%;overflow:visible;animation:flutua 9s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(77,155,255,.14))}
 .trilha-o{stroke-width:1.4;opacity:.3}
@@ -330,7 +332,7 @@ h1 span{display:block}
 /* ---------- Tablet ---------- */
 @media (max-width:1100px){
   .heroi{grid-template-columns:1fr;padding-top:7rem}
-  .palco-orbe{order:-1;width:min(100%,32rem);margin-bottom:-1rem}
+  :root{--orbe-largura:min(70vw,24rem)}
   .heroi-texto{max-width:42rem}
   .evidencias{grid-template-columns:1fr 1fr}
   .vitrine,.trajetoria,.perfil{grid-template-columns:1fr}
@@ -352,7 +354,7 @@ h1 span{display:block}
   .marca span,.contador{display:none}
   .botao-fantasma.topo-perfil,.topo>.botao-fantasma{padding:.45rem .9rem;font-size:.82rem}
   .heroi{padding-top:6.2rem;padding-bottom:3rem;min-height:auto}
-  .palco-orbe{width:min(86%,22rem)}
+  :root{--orbe-largura:min(70vw,20rem)}
   .acoes .botao,.acoes .botao-fantasma{flex:1 1 100%}
   .evidencias{grid-template-columns:1fr}
   .vs{grid-template-columns:1fr}
@@ -457,7 +459,7 @@ h1 span{display:block}
 @media (max-width:1100px){.historia{position:static}}
 @media (max-width:720px){
   .contador{display:inline}
-  .palco-orbe{width:min(64%,15rem);margin-bottom:-2rem}
+  :root{--orbe-largura:min(64vw,15rem)}
   .aviso-missao{left:1rem;right:1rem;width:auto}
 }
 
@@ -726,11 +728,11 @@ details.recolhe>summary:focus-visible{outline:3px solid var(--rosa-2);outline-of
   .secoes-faixa a{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;color:var(--suave);text-decoration:none;font:500 .9rem var(--corpo);white-space:nowrap;background:rgba(16,23,38,.7);box-shadow:inset 0 0 0 1px var(--linha)}
   .secoes-faixa a:hover,.secoes-faixa a:focus-visible{background:rgba(77,155,255,.16);color:#fff}
   html{scroll-padding-top:9rem}
-  .heroi{padding-top:9.5rem}
+  .heroi{padding-top:calc(9.5rem + var(--orbe-largura)*.7833)} /* reserva o lugar do orbe, que agora é fixo */
 }
 @media (max-width:720px){
   html{scroll-padding-top:8.6rem}
-  .heroi{padding-top:9rem}
+  .heroi{padding-top:calc(9rem + var(--orbe-largura)*.7833)}
 }
 
 /* ---------- Rodada 2: header numa linha (1101–1440) e alvos de toque ---------- */
