@@ -8,7 +8,7 @@
 <title>Ana Paula Lysyk, QA Engineer · Explore o universo da Ana</title>
 <meta name="description" content="Ana Paula Lysyk, QA Engineer: quatro missões curtas para conhecer como ela pensa. Encontre o bug, explore o Prumo QA e o Prumo G3, veja o método de trabalho e a trajetória.">
 <link rel="canonical" href="https://anaplysyk.github.io/AnaPLysyk/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Ana Paula Lysyk, QA Engineer">
@@ -29,18 +29,15 @@
 <!-- Símbolos reutilizados: a esfera do Prumo -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id="g-esfera" cx="38%" cy="26%" r="88%"><stop offset="0" stop-color="#1b2238"/><stop offset=".5" stop-color="#05080f"/><stop offset="1" stop-color="#010207"/></radialGradient>
-    <radialGradient id="g-brilho" cx="12%" cy="94%" r="46%"><stop offset="0" stop-color="#ff526c" stop-opacity=".8"/><stop offset=".6" stop-color="#ff526c" stop-opacity=".18"/><stop offset="1" stop-color="#ff526c" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g-realce" cx="30%" cy="20%" r="42%"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4d9bff" stop-opacity=".24"/><stop offset=".5" stop-color="#8a4dff" stop-opacity=".08"/><stop offset="1" stop-color="#4d9bff" stop-opacity="0"/></radialGradient>
-    <symbol id="esfera-mini" viewBox="-32 -32 64 64"><circle r="30" fill="url(#g-esfera)"/><circle r="30" fill="url(#g-brilho)"/><circle r="30" fill="url(#g-realce)"/><circle r="29.5" fill="none" stroke="#9cc4ff" stroke-opacity=".22"/><path d="M-12 1-7-4-2 1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 0h8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></symbol>
+
   </defs>
 </svg>
 
 <a class="pular" href="#perfil">Pular para o perfil técnico</a>
 
 <header class="topo" id="topo">
-  <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><svg class="marca-esfera" aria-hidden="true"><use href="#esfera-mini"/></svg><span>Ana Lysyk</span></a>
+  <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><img class="marca-esfera" src="img/mascote-64.png" alt="" width="29" height="29"><span>Ana Lysyk</span></a>
   <nav class="progresso" aria-label="Missões e progresso">
     <ol class="trilha" id="trilha" style="--pct:0">
       <li><a href="#missao-1" data-passo="1"><i aria-hidden="true">01</i><span>Bug</span></a></li>
@@ -73,23 +70,14 @@
       <svg class="orbe" viewBox="0 0 600 470" focusable="false">
         <circle cx="300" cy="235" r="190" fill="url(#g-halo)"/>
         <g transform="translate(300 235)" fill="none" stroke-linecap="round">
-          <g transform="rotate(-6)"><ellipse rx="272" ry="66" class="trilha-o azul"/><ellipse rx="272" ry="66" class="arco azul" pathLength="100"/></g>
-          <g transform="rotate(-59)"><ellipse rx="222" ry="106" class="trilha-o branca"/><ellipse rx="222" ry="106" class="arco branca" pathLength="100"/></g>
-          <g transform="rotate(47)"><ellipse rx="246" ry="84" class="trilha-o vermelha"/><ellipse rx="246" ry="84" class="arco vermelha" pathLength="100"/></g>
+          <g transform="rotate(-6)"><ellipse rx="232" ry="58" class="trilha-o azul"/><ellipse rx="232" ry="58" class="arco azul" pathLength="100"/></g>
+          <g transform="rotate(-59)"><ellipse rx="192" ry="92" class="trilha-o branca"/><ellipse rx="192" ry="92" class="arco branca" pathLength="100"/></g>
+          <g transform="rotate(47)"><ellipse rx="210" ry="74" class="trilha-o vermelha"/><ellipse rx="210" ry="74" class="arco vermelha" pathLength="100"/></g>
           <g id="particulas-orbe"></g>
         </g>
-        <g transform="translate(300 235)"><circle r="98" fill="url(#g-esfera)"/><circle r="98" fill="url(#g-brilho)"/><circle r="98" fill="url(#g-realce)"/>
-          <circle r="97" fill="none" stroke="#9cc4ff" stroke-opacity=".2"/>
-          <g transform="translate(0 -8)"><path d="M-32 5-20-7-8 5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4h17" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></g></g>
+        <image href="img/mascote.webp" x="189" y="124" width="222" height="222"/>
       </svg>
     </div>
-    <ul class="flutuantes">
-      <li style="--x:-4%;--y:10%;--z:1.5;--d:0s">Playwright</li>
-      <li style="--x:72%;--y:-3%;--z:.8;--d:-2s">TypeScript</li>
-      <li style="--x:91%;--y:47%;--z:1.2;--d:-4s">APIs</li>
-      <li style="--x:58%;--y:95%;--z:1.6;--d:-1s">PostgreSQL</li>
-      <li style="--x:-2%;--y:80%;--z:.9;--d:-3s">CI/CD</li>
-    </ul>
   </div>
   <a class="rolar" href="#missao-1" aria-label="Rolar para a missão 01"><span></span></a>
 </section>

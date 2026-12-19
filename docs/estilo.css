@@ -96,10 +96,6 @@ h1 span{display:block}
 @keyframes pulso{50%{opacity:.2}}
 @keyframes giro{to{stroke-dashoffset:-100}}
 @keyframes flutua{50%{transform:translateY(-12px)}}
-.flutuantes{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
-.flutuantes li{position:absolute;left:var(--x);top:var(--y);padding:.3rem .75rem;border-radius:var(--raio-btn);background:rgba(10,15,28,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1px var(--linha-forte);font:500 .74rem var(--mono);color:var(--azul-2);
-  transform:translate3d(calc(var(--px)*var(--z)*-26px),calc(var(--py)*var(--z)*-18px),0);animation:boia 7s ease-in-out var(--d) infinite}
-@keyframes boia{50%{margin-top:-10px}}
 .rolar{position:absolute;left:50%;bottom:1.4rem;width:1.6rem;height:2.6rem;margin-left:-.8rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--linha-forte)}
 .rolar span{position:absolute;left:50%;top:.55rem;width:.3rem;height:.5rem;margin-left:-.15rem;border-radius:var(--raio-btn);background:var(--azul-2);animation:desce 2.2s ease-in-out infinite}
 @keyframes desce{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(.9rem)}}
@@ -362,7 +358,6 @@ h1 span{display:block}
   .botao-fantasma.topo-perfil,.topo>.botao-fantasma{padding:.45rem .9rem;font-size:.82rem}
   .heroi{padding-top:6.2rem;padding-bottom:3rem;min-height:auto}
   .palco-orbe{width:min(86%,22rem)}
-  .flutuantes li{font-size:.68rem;padding:.25rem .65rem}
   .acoes .botao,.acoes .botao-fantasma{flex:1 1 100%}
   .evidencias{grid-template-columns:1fr}
   .vs{grid-template-columns:1fr}
@@ -392,7 +387,7 @@ h1 span{display:block}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .revela{opacity:1;transform:none}
-  .orbe-camada,.flutuantes li,.moldura{transform:none !important}
+  .orbe-camada,.moldura{transform:none !important}
   .rolar span{animation:none}
 }
 

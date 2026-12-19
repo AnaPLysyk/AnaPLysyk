@@ -496,7 +496,7 @@
   function montarParticulasDaOrbe() {
     var alvo = $("#particulas-orbe");
     if (!alvo) return;
-    var orbitas = [[272, 66, -6, "#8cc4ff", 8], [222, 106, -59, "#f2f6ff", 6], [246, 84, 47, "#ff526c", 7]];
+    var orbitas = [[232, 58, -6, "#8cc4ff", 8], [192, 92, -59, "#aab4cc", 6], [210, 74, 47, "#ff526c", 7]];
     var html = "";
     orbitas.forEach(function (o, i) {
       var rot = o[2] * Math.PI / 180;
