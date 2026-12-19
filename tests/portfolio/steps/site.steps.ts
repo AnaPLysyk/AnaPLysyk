@@ -158,9 +158,10 @@ Entao('o botão do menu e os links do menu têm pelo menos {int} pixels de altur
   const alturas = [await pagina.botaoMenu.boundingBox(), ...(await Promise.all((await pagina.menu.getByRole('link').all()).map((l) => l.boundingBox())))]
   for (const caixa of alturas) {
     expect(caixa, 'controle visível').not.toBeNull()
-    expect(caixa!.height).toBeGreaterThanOrEqual(minimo)
+    // Tolerância de meio pixel: o Firefox mede 2,75rem como 43,99999 (arredondamento de ponto flutuante).
+    expect(caixa!.height).toBeGreaterThanOrEqual(minimo - 0.5)
   }
-  expect((await pagina.botaoMenu.boundingBox())!.width).toBeGreaterThanOrEqual(minimo)
+  expect((await pagina.botaoMenu.boundingBox())!.width).toBeGreaterThanOrEqual(minimo - 0.5)
 })
 
 Quando('gira o aparelho para a horizontal', async ({ page }) => {

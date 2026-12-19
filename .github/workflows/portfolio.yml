@@ -31,6 +31,8 @@ jobs:
       - name: Tipos
         run: npm run typecheck
       - name: Testes (Chromium, Firefox, WebKit e emulações de celular e tablet)
+        env:
+          PF_MOVIMENTO_REDUZIDO: '1' # EXPERIMENTO: confirmar se o travamento do WebKit vem da animação
         run: npm test
       - name: Teste de integração real (lê o resumo publicado de verdade)
         # Só na main: depende da rede e do último resumo publicado pela API.

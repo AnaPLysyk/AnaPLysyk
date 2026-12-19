@@ -35,6 +35,8 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${porta}`,
     trace: 'retain-on-failure',
+    // Diagnóstico: PF_MOVIMENTO_REDUZIDO=1 emula prefers-reduced-motion (desliga o céu animado e transições).
+    ...(process.env.PF_MOVIMENTO_REDUZIDO ? { contextOptions: { reducedMotion: 'reduce' as const } } : {}),
     // Em máquinas sem o Chromium do Playwright, CHROME_PATH aponta para um Chrome instalado.
     launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
   },
