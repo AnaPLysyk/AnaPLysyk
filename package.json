@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-ana-lysyk",
+  "version": "1.0.0",
+  "description": "Testes de regressão do portfólio (GitHub Pages) com Playwright + Gherkin. O site em si é HTML, CSS e JavaScript puros em docs/.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "servir": "node scripts/servir-portfolio.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "bddgen && playwright test --grep-invert @integracao-real",
+    "test:integracao-real": "bddgen && playwright test --grep @integracao-real",
+    "test:relatorio": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "playwright-bdd": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}

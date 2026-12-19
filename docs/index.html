@@ -40,10 +40,10 @@
   <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><img class="marca-esfera" src="img/mascote-64.png" alt="" width="29" height="29"><span>Ana Lysyk</span></a>
   <nav class="progresso" aria-label="Missões e progresso">
     <ol class="trilha" id="trilha" style="--pct:0">
-      <li><a href="#missao-1" data-passo="1"><i aria-hidden="true">01</i><span>Bug</span></a></li>
-      <li><a href="#missao-2" data-passo="2"><i aria-hidden="true">02</i><span>Projetos</span></a></li>
-      <li><a href="#missao-3" data-passo="3"><i aria-hidden="true">03</i><span>Método</span></a></li>
-      <li><a href="#missao-4" data-passo="4"><i aria-hidden="true">04</i><span>Trajetória</span></a></li>
+      <li><a href="#missao-1" data-passo="1"><i aria-hidden="true">01</i> <span>Bug</span></a></li>
+      <li><a href="#missao-2" data-passo="2"><i aria-hidden="true">02</i> <span>Projetos</span></a></li>
+      <li><a href="#missao-3" data-passo="3"><i aria-hidden="true">03</i> <span>Método</span></a></li>
+      <li><a href="#missao-4" data-passo="4"><i aria-hidden="true">04</i> <span>Trajetória</span></a></li>
     </ol>
     <span class="contador" id="contador" aria-live="polite"><b>0</b>/4</span>
   </nav>
@@ -231,8 +231,8 @@
         <li><code><b>GET</b> /api/v1/saude</code><span>API no ar · 200</span></li>
       </ul>
     </div>
-    <div class="api-bloco" id="ci-bloco">
-      <h3>Última execução no GitHub Actions</h3>
+    <div class="api-bloco" id="ci-bloco" role="group" aria-labelledby="t-ci">
+      <h3 id="t-ci">Última execução no GitHub Actions</h3>
       <p class="ci-estado" id="ci-estado" role="status">Carregando o resultado…</p>
       <dl class="ci-dados" id="ci-dados" hidden>
         <div><dt>Resultado</dt><dd id="ci-resultado"></dd></div>
