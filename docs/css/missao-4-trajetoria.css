@@ -22,3 +22,4 @@
 .comp[aria-pressed=true]{background:var(--azul);color:#04101f;box-shadow:none}
 .leitura{min-height:5.5rem;margin-top:1.4rem;padding-left:1.2rem;border-left:2px solid var(--rosa);color:var(--suave);font-size:1rem}
 .leitura b{display:block;color:#fff;font:700 1.05rem var(--titulo);margin-bottom:.2rem}
+@media (prefers-reduced-motion:reduce){.comp{transition:none}}

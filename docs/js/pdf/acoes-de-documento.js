@@ -14,8 +14,8 @@ async function compartilharOuBaixar(documento, avisar) {
       avisar("Compartilhado.");
       return;
     }
-  } catch (falha) {
-    if (falha.name === "AbortError") { avisar("Compartilhamento cancelado."); return; }
+  } catch (error_) {
+    if (error_.name === "AbortError") { avisar("Compartilhamento cancelado."); return; }
   }
   // Fallback: este navegador não compartilha arquivos, então o download começa.
   const ancora = el("a", { href: url, download: nome });

@@ -34,7 +34,7 @@
         34
       ],
       "explicacao": "O fluxo de toda página: lê data-pagina, monta o cabeçalho, carrega o perfil e chama o módulo da página; em erro, mostra um alerta.",
-      "trecho": "const pagina = document.body.dataset.pagina;\nconst principal = document.getElementById(\"conteudo\");\ndocument.body.prepend(montarCabecalho(pagina));\ntry {\n  const perfil = await carregarPerfil();\n  await modulos[pagina](perfil, principal);\n  principal.after(montarRodape(perfil));\n  document.body.dataset.pronto = \"true\";\n} catch (falha) {\n  principal.append(el(\"p\", { class: \"erro\", role: \"alert\", texto: \"Não foi possível carregar esta página. Tente recarregar.\" }));\n  console.error(falha);\n}"
+      "trecho": "const pagina = document.body.dataset.pagina;\nconst principal = document.getElementById(\"conteudo\");\ndocument.body.prepend(montarCabecalho(pagina));\ntry {\n  const perfil = await carregarPerfil();\n  await modulos[pagina](perfil, principal);\n  principal.after(montarRodape(perfil));\n  document.body.dataset.pronto = \"true\";\n} catch (error_) {\n  principal.append(el(\"p\", { class: \"erro\", role: \"alert\", texto: \"Não foi possível carregar esta página. Tente recarregar.\" }));\n  console.error(error_);\n}"
     },
     {
       "repo": "portfolio",
