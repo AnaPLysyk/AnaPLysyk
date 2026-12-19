@@ -64,7 +64,7 @@
         42
       ],
       "explicacao": "A montagem de baixo para cima.",
-      "trecho": "  // Montagem de baixo para cima: repository -> service -> rotas (que criam o controller).\n  const repositorio = new RepositorioDeAgendamentos()\n  const servico = new ServicoDeAgendamentos(repositorio)\n\n  app.get('/api/v1/saude', { schema: rotaSaude }, async () => ({ status: 'ok' }))\n  registrarRotasDeAgendamentos(app, servico)"
+      "trecho": "  // Montagem de baixo para cima: repository -> service -> rotas (que criam o controller).\n  const repositorio = new RepositorioDeAgendamentos()\n  const servico = new ServicoDeAgendamentos(repositorio)\n\n  app.get('/api/v1/saude', { schema: rotaSaude }, () => ({ status: 'ok' }))\n  registrarRotasDeAgendamentos(app, servico)"
     }
   ],
   "comoExecutar": [

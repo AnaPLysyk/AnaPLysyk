@@ -49,7 +49,7 @@
         19
       ],
       "explicacao": "--check falha se o arquivo versionado diferir do que a API expõe.",
-      "trecho": "if (process.argv.includes('--check')) {\n  let versionado = ''\n  try { versionado = readFileSync(caminho, 'utf8') } catch { /* arquivo ausente conta como diferente */ }\n  if (versionado.replace(/\\r\\n/g, '\\n') !== atual) {\n    console.error('docs/openapi.json está diferente da API. Rode: npm run openapi:gerar')\n    process.exit(1)\n  }"
+      "trecho": "if (process.argv.includes('--check')) {\n  let versionado = ''\n  try { versionado = readFileSync(caminho, 'utf8') } catch { /* arquivo ausente conta como diferente */ }\n  if (versionado.replaceAll('\\r\\n', '\\n') !== atual) {\n    console.error('docs/openapi.json está diferente da API. Rode: npm run openapi:gerar')\n    process.exit(1)\n  }"
     },
     {
       "repo": "api",

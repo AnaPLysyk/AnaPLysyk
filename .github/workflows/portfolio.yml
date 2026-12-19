@@ -78,7 +78,7 @@ jobs:
         env:
           # O WebKit travava na missão 4 com animações ligadas (ver estudo/05-navegadores-e-dispositivos.md).
           PF_MOVIMENTO_REDUZIDO: '1'
-        run: npx bddgen && npx playwright test --project=${{ matrix.projeto }} --grep-invert @integracao-real
+        run: node_modules/.bin/bddgen && node_modules/.bin/playwright test --project=${{ matrix.projeto }} --grep-invert @integracao-real
       - name: Teste de integração real (lê o resumo publicado de verdade)
         # Só na main e só em um projeto: depende da rede e do último resumo publicado pela API.
         if: github.ref == 'refs/heads/main' && matrix.projeto == 'chromium'

@@ -39,7 +39,7 @@
         24
       ],
       "explicacao": "Dois \"Dado\" e um \"Quando\": os passos viram chamadas ao cliente da API.",
-      "trecho": "Dado('que existe um horário disponível para um profissional', async () => {\n  // Nada a criar: o pedido único da fixture já é um horário que ninguém reservou.\n})\n\nDado('que existe um agendamento confirmado para um profissional', async ({ agendamentos, contexto }) => {\n  const resposta = await agendamentos.criar(contexto.pedido)\n  expect(resposta.status(), 'a preparação do cenário precisa criar o agendamento').toBe(201)\n  contexto.primeiro = await resposta.json()\n})\n\n// ---------- Quando ----------\n\nQuando('o cliente solicita um agendamento válido para esse horário', async ({ agendamentos, contexto }) => {\n  contexto.resposta = await agendamentos.criar(contexto.pedido)\n  contexto.corpo = await contexto.resposta.json()\n})"
+      "trecho": "Dado('que existe um horário disponível para um profissional', () => {\n  // Nada a criar: o pedido único da fixture já é um horário que ninguém reservou.\n})\n\nDado('que existe um agendamento confirmado para um profissional', async ({ agendamentos, contexto }) => {\n  const resposta = await agendamentos.criar(contexto.pedido)\n  expect(resposta.status(), 'a preparação do cenário precisa criar o agendamento').toBe(201)\n  contexto.primeiro = await resposta.json()\n})\n\n// ---------- Quando ----------\n\nQuando('o cliente solicita um agendamento válido para esse horário', async ({ agendamentos, contexto }) => {\n  contexto.resposta = await agendamentos.criar(contexto.pedido)\n  contexto.corpo = await contexto.resposta.json()\n})"
     }
   ],
   "comoExecutar": [
