@@ -201,3 +201,70 @@ Funcionalidade: Páginas profissionais do site
       | aprendizado.html                           | 320     |
       | capitulo.html?c=testes-de-concorrencia     | 320     |
       | capitulo.html?c=testes-de-concorrencia     | 390     |
+
+  # Responsividade: larguras pedidas (320, 360, 375, 390, 412, 768, 1024, 1440), toque e orientação.
+  # Isto é EMULAÇÃO de viewport; não substitui teste em iPhone ou Android físicos.
+  @PF-110
+  Esquema do Cenário: Sem rolagem horizontal em <largura> pixels de largura
+    Dado que a tela é <tela> com <largura> por <altura> pixels
+    Quando a pessoa abre a página "<arquivo>" do site
+    Então o site não tem rolagem horizontal
+
+    Exemplos:
+      | tela    | largura | altura | arquivo                         |
+      | celular | 320     | 568    | index.html                      |
+      | celular | 360     | 740    | projetos.html                   |
+      | celular | 375     | 667    | competencias.html               |
+      | celular | 390     | 844    | documentacao.html               |
+      | celular | 412     | 915    | capitulo.html?c=playwright      |
+      | tablet  | 768     | 1024   | aprendizado.html                |
+      | tablet  | 1024    | 768    | laboratorio-qa.html             |
+      | desktop | 1440    | 900    | index.html                      |
+
+  @PF-111
+  Cenário: No celular, os controles do menu têm área de toque de pelo menos 44 pixels
+    Dado que a tela é celular com 390 por 844 pixels
+    Quando a pessoa abre a página "index.html" do site
+    E abre o menu pelo botão
+    Então o botão do menu e os links do menu têm pelo menos 44 pixels de altura
+
+  @PF-112
+  Cenário: Girar o aparelho para a horizontal mantém menu e layout funcionando
+    Dado que a tela é celular com 390 por 844 pixels
+    Quando a pessoa abre a página "projetos.html" do site
+    E gira o aparelho para a horizontal
+    Então o site não tem rolagem horizontal
+    Quando abre o menu pelo botão
+    E escolhe "Contato" no menu
+    Então o título da página é "Contato"
+
+  @PF-113
+  Esquema do Cenário: A página declara viewport-fit=cover para usar as áreas seguras do iPhone: <arquivo>
+    Quando a pessoa abre a página "<arquivo>" do site
+    Então o viewport da página declara viewport-fit=cover
+
+    Exemplos:
+      | arquivo           |
+      | index.html        |
+      | contato.html      |
+      | aprendizado.html  |
+      | design-system.html|
+
+  # Favicon do robô: ICO e PNG de fallback, SVG com animação discreta (só sem "reduzir movimento"), Apple Touch Icon e manifest.
+  @PF-114
+  Esquema do Cenário: <arquivo> declara os ícones do robô
+    Quando a pessoa abre a página "<arquivo>" do site
+    Então a página declara os ícones ico, svg, apple-touch-icon e manifest
+
+    Exemplos:
+      | arquivo           |
+      | index.html        |
+      | swagger.html      |
+      | design-system.html|
+
+  @PF-115
+  Cenário: Os arquivos de ícone existem, carregam como imagem e o manifest é válido
+    Quando a pessoa abre a página "index.html" do site
+    Então os ícones carregam como imagem nos tamanhos esperados
+    E o favicon SVG só anima quando o movimento não está reduzido
+    E o manifest lista ícones existentes

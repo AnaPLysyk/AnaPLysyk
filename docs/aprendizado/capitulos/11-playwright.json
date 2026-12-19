@@ -35,11 +35,11 @@
       "repo": "portfolio",
       "arquivo": "playwright.config.ts",
       "linhas": [
-        14,
-        26
+        15,
+        29
       ],
-      "explicacao": "retries: 0 de propósito, e reporter diferente no CI.",
-      "trecho": "  workers: process.env.CI ? 2 : undefined,\n  forbidOnly: !!process.env.CI,\n  // Sem retry de propósito: teste instável é defeito a corrigir, não a esconder.\n  retries: 0,\n  reporter: [\n    process.env.CI ? ['github'] : ['list'],\n    ['html', { open: 'never', outputFolder: 'playwright-report' }],\n    ['json', { outputFile: 'test-results/resultado.json' }],\n  ],\n  use: {\n    baseURL: `http://127.0.0.1:${porta}`,\n    viewport: { width: 1366, height: 850 },\n    trace: 'retain-on-failure',"
+      "explicacao": "Três navegadores de desktop e três emulações de aparelho; retries: 0 de propósito.",
+      "trecho": "  // Desktop: a suíte inteira nos três motores. Celular e tablet: EMULAÇÃO (viewport, user agent e toque do Playwright),\n  // só com as páginas do site profissional (@PF-06x em diante). Emulação não é aparelho físico.\n  projects: [\n    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 850 } } },\n    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1366, height: 850 } } },\n    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1366, height: 850 } } },\n    { name: 'android-chrome-emulado', grep: SO_SITE, use: { ...devices['Pixel 7'] } },\n    { name: 'iphone-safari-emulado', grep: SO_SITE, use: { ...devices['iPhone 14'] } },\n    { name: 'tablet-emulado', grep: SO_SITE, use: { ...devices['iPad (gen 7)'] } },\n  ],\n  fullyParallel: true,\n  workers: process.env.CI ? 2 : undefined,\n  forbidOnly: !!process.env.CI,\n  // Sem retry de propósito: teste instável é defeito a corrigir, não a esconder.\n  retries: 0,"
     }
   ],
   "comoExecutar": [

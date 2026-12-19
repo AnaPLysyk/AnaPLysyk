@@ -150,3 +150,58 @@ Quando('marca o capítulo como estudado', async ({ page }) => {
 Entao('o capítulo continua marcado como estudado', async ({ page }) => {
   await expect(page.getByLabel(/Marcar como estudado/)).toBeChecked()
 })
+
+// ---------- Toque, orientação e áreas seguras ----------
+
+Entao('o botão do menu e os links do menu têm pelo menos {int} pixels de altura', async ({ page }, minimo: number) => {
+  const pagina = new PaginaDoSite(page)
+  const alturas = [await pagina.botaoMenu.boundingBox(), ...(await Promise.all((await pagina.menu.getByRole('link').all()).map((l) => l.boundingBox())))]
+  for (const caixa of alturas) {
+    expect(caixa, 'controle visível').not.toBeNull()
+    expect(caixa!.height).toBeGreaterThanOrEqual(minimo)
+  }
+  expect((await pagina.botaoMenu.boundingBox())!.width).toBeGreaterThanOrEqual(minimo)
+})
+
+Quando('gira o aparelho para a horizontal', async ({ page }) => {
+  const { width, height } = page.viewportSize()!
+  await page.setViewportSize({ width: height, height: width })
+})
+
+Entao('o viewport da página declara viewport-fit=cover', async ({ page }) => {
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/)
+})
+
+// ---------- Favicon ----------
+
+Entao('a página declara os ícones ico, svg, apple-touch-icon e manifest', async ({ page }) => {
+  await expect(page.locator('link[rel="icon"][href="favicon.ico"]')).toHaveCount(1)
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"][href="favicon.svg"]')).toHaveCount(1)
+  await expect(page.locator('link[rel="apple-touch-icon"][href="apple-touch-icon.png"]')).toHaveCount(1)
+  await expect(page.locator('link[rel="manifest"][href="site.webmanifest"]')).toHaveCount(1)
+})
+
+Entao('os ícones carregam como imagem nos tamanhos esperados', async ({ page }) => {
+  const tamanhos = await page.evaluate(async (arquivos) => Promise.all(arquivos.map((a) => new Promise<[string, number]>((ok, erro) => {
+    const img = new Image()
+    img.onload = () => ok([a, img.naturalWidth])
+    img.onerror = () => erro(new Error(`não carregou: ${a}`))
+    img.src = a
+  }))), ['favicon.png', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'])
+  expect(Object.fromEntries(tamanhos)).toMatchObject({ 'favicon.png': 48, 'apple-touch-icon.png': 180, 'icon-192.png': 192, 'icon-512.png': 512, 'icon-maskable-512.png': 512 })
+  expect(Object.fromEntries(tamanhos)['favicon.svg']).toBeGreaterThan(0)
+})
+
+Entao('o favicon SVG só anima quando o movimento não está reduzido', async ({ page }) => {
+  const svg = await (await page.request.get('/favicon.svg')).text()
+  expect(svg).toMatch(/@media \(prefers-reduced-motion:no-preference\)\{\.robo\{animation:/)
+  expect(svg.replace(/@media \(prefers-reduced-motion:no-preference\)\{[^}]*\}\}/, '')).not.toMatch(/animation:/)
+})
+
+Entao('o manifest lista ícones existentes', async ({ page }) => {
+  const resposta = await page.request.get('/site.webmanifest')
+  expect(resposta.headers()['content-type']).toContain('manifest+json')
+  const manifest = await resposta.json()
+  expect(manifest.icons.length).toBeGreaterThanOrEqual(3)
+  for (const icone of manifest.icons) expect((await page.request.get(`/${icone.src}`)).status(), icone.src).toBe(200)
+})

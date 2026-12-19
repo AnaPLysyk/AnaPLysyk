@@ -15,7 +15,7 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,14 +23,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node_modules/.bin/playwright install --with-deps chromium
+      - run: node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Validação estática
         run: npm run validar
       - name: PDFs atualizados e com texto selecionável
         run: npm run pdf:verificar
       - name: Tipos
         run: npm run typecheck
-      - name: Testes (resumo do CI simulado)
+      - name: Testes (Chromium, Firefox, WebKit e emulações de celular e tablet)
         run: npm test
       - name: Teste de integração real (lê o resumo publicado de verdade)
         # Só na main: depende da rede e do último resumo publicado pela API.

@@ -11,6 +11,9 @@ const problemas = []
 // Toda página .html de docs/ só pode referenciar arquivos locais que existam.
 for (const pagina of readdirSync(docs).filter((n) => n.endsWith('.html'))) {
   const html = readFileSync(join(docs, pagina), 'utf8')
+  for (const exigido of ['rel="icon" href="favicon.ico"', 'rel="icon" href="favicon.svg"', 'rel="apple-touch-icon"', 'rel="manifest"', 'viewport-fit=cover']) {
+    if (!html.includes(exigido)) problemas.push(`${pagina} não declara ${exigido}`)
+  }
   for (const [, caminho] of html.matchAll(/(?:href|src)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
     if (/^(https?:|mailto:|data:)/.test(caminho)) continue
     if (!existsSync(join(docs, caminho))) problemas.push(`${pagina} referencia "${caminho}", que não existe em docs/`)
