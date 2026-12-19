@@ -6,7 +6,7 @@ export function el(tag, atributos = {}, filhos = []) {
     if (chave === "texto") no.textContent = valor;
     else no.setAttribute(chave, valor === true ? "" : valor);
   }
-  for (const filho of [].concat(filhos)) {
+  for (const filho of [filhos].flat()) {
     if (filho == null) continue;
     no.append(filho);
   }

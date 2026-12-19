@@ -27,4 +27,5 @@ h1 span{display:block}
 @keyframes flutua{50%{transform:translateY(-12px)}}
 .rolar{position:absolute;left:50%;bottom:1.4rem;width:1.6rem;height:2.6rem;margin-left:-.8rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--linha-forte)}
 .rolar span{position:absolute;left:50%;top:.55rem;width:.3rem;height:.5rem;margin-left:-.15rem;border-radius:var(--raio-btn);background:var(--azul-2);animation:desce 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rolar span{animation:none}}
 @keyframes desce{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(.9rem)}}

@@ -12,6 +12,7 @@
 .moldura-tela img.troca{opacity:0;transform:scale(1.03)}
 .miniaturas{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 .miniaturas button{width:5.6rem;aspect-ratio:16/10;padding:0;border:0;border-radius:9px;overflow:hidden;background:var(--grafite);box-shadow:0 0 0 1px var(--linha);opacity:.6;transition:opacity .3s,box-shadow .3s,transform .3s}
+@media (prefers-reduced-motion:reduce){.miniaturas button{transition:none}}
 .miniaturas button img{width:100%;height:100%;object-fit:cover;object-position:top}
 .miniaturas button:hover{opacity:1;transform:translateY(-2px)}
 .miniaturas button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--azul),0 0 24px -4px var(--azul)}
@@ -26,7 +27,7 @@
 .projetos button[aria-selected=true] span{color:var(--azul-2)}
 .resumo{color:var(--suave);font-size:1rem}
 .facetas{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 1rem}
-.facetas button{padding:.4rem 1rem;border-radius:var(--raio-btn);border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--linha);color:var(--suave);font:500 .85rem var(--titulo);transition:all .3s}
+.facetas button{padding:.4rem 1rem;border-radius:var(--raio-btn);border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--linha);color:var(--suave);font:500 .85rem var(--titulo);transition:background-color .3s,box-shadow .3s,color .3s}
 .facetas button[aria-selected=true]{background:rgba(77,155,255,.15);box-shadow:inset 0 0 0 1px var(--azul);color:#fff}
 .faceta-texto{min-height:6rem;font-size:1rem}
 .numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}

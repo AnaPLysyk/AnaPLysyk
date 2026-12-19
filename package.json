@@ -17,7 +17,8 @@
     "validar": "node scripts/validar-estatico.mjs && node scripts/aprendizado.mjs verificar && node pdf/verificar-documentos.mjs",
     "swagger:copiar": "node scripts/copiar-swagger-ui.mjs",
     "aprendizado:atualizar": "node scripts/aprendizado.mjs atualizar",
-    "aprendizado:verificar": "node scripts/aprendizado.mjs verificar && node pdf/verificar-documentos.mjs",
+    "aprendizado:verificar": "node scripts/aprendizado.mjs verificar",
+    "sonar:conferir": "node scripts/conferir-sonar.mjs",
     "favicons:gerar": "node scripts/gerar-favicons.mjs",
     "pdf:gerar": "node pdf/gerar-documentos.mjs",
     "pdf:verificar": "node pdf/verificar-documentos.mjs"

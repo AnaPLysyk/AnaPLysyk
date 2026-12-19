@@ -76,7 +76,7 @@ Entao('cada um dos {int} documentos PDF tem as ações Visualizar, Baixar e Comp
   await expect(page.getByRole('button', { name: 'Compartilhar' })).toHaveCount(total)
 })
 
-Entao('os {int} arquivos PDF respondem como application\\/pdf', async ({ page }, total: number) => {
+Entao(String.raw`os {int} arquivos PDF respondem como application\/pdf`, async ({ page }, total: number) => {
   const hrefs = await page.getByRole('link', { name: /^Visualizar/ }).evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))
   expect(hrefs).toHaveLength(total)
   for (const href of hrefs) {
@@ -111,7 +111,7 @@ Entao('o Swagger mostra as operações:', async ({ page }, tabela: DataTable) =>
   await expect(blocos).toHaveCount(tabela.raw().length)
   for (const [metodo, caminho] of tabela.raw()) {
     // Texto do caminho inteiro, não só um pedaço: "/agendamentos" também aparece dentro de ".../cancelamento".
-    const exato = new RegExp(`^\\s*${caminho.replace(/[{}/]/g, '\\$&')}\\s*$`)
+    const exato = new RegExp(String.raw`^\s*${caminho.replace(/[{}/]/g, String.raw`\$&`)}\s*$`)
     await expect(page.locator(`.opblock-${metodo.toLowerCase()}`).filter({ has: page.locator('.opblock-summary-path', { hasText: exato }) })).toHaveCount(1)
   }
 })

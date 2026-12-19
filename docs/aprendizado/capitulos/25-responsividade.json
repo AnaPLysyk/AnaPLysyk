@@ -34,7 +34,7 @@
         17
       ],
       "explicacao": "Cabeçalho e rodapé respeitam a área segura do iPhone.",
-      "trecho": ".topo-site{padding-top:max(.65rem,env(safe-area-inset-top));padding-left:max(var(--lado),env(safe-area-inset-left));padding-right:max(var(--lado),env(safe-area-inset-right))}\n.rodape{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}"
+      "trecho": ".topo-site{padding-top:max(.65rem,env(safe-area-inset-top));padding-left:max(var(--lado),env(safe-area-inset-left));padding-right:max(var(--lado),env(safe-area-inset-right))}\n@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}"
     },
     {
       "repo": "portfolio",

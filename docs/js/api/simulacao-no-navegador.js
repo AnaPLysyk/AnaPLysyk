@@ -9,11 +9,15 @@
   if (!saida || !botoes.length) return;
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function confere(linhas, ok, detalhe) {
+    linhas.push({ t: ok ? "ok" : "falha", x: (ok ? "  ✓ " : "  ✗ ") + detalhe });
+    return ok;
+  }
+
   // API simulada, em memória. Cada cenário cria a sua, vazia (é o isolamento entre cenários).
   function criarApiSimulada() {
     var lista = [];
-    function copia(a) { return JSON.parse(JSON.stringify(a)); }
-    function achar(id) { return lista.filter(function (a) { return a.id === id; })[0]; }
+    function achar(id) { return lista.find(function (a) { return a.id === id; }); }
     return {
       criar: function (p) {
         var inicio = new Date(p.inicio).toISOString();
@@ -21,18 +25,18 @@
         if (ocupado) return { status: 409, corpo: { codigo: "HORARIO_INDISPONIVEL" } };
         var a = { id: "sim-000" + (lista.length + 1), cliente: p.cliente, profissional: p.profissional, inicio: inicio, status: "confirmado" };
         lista.push(a);
-        return { status: 201, corpo: copia(a) };
+        return { status: 201, corpo: structuredClone(a) };
       },
       consultar: function (id) {
         var a = achar(id);
-        return a ? { status: 200, corpo: copia(a) } : { status: 404, corpo: { codigo: "AGENDAMENTO_NAO_ENCONTRADO" } };
+        return a ? { status: 200, corpo: structuredClone(a) } : { status: 404, corpo: { codigo: "AGENDAMENTO_NAO_ENCONTRADO" } };
       },
       cancelar: function (id) {
         var a = achar(id);
         if (!a) return { status: 404, corpo: { codigo: "AGENDAMENTO_NAO_ENCONTRADO" } };
         if (a.status === "cancelado") return { status: 409, corpo: { codigo: "AGENDAMENTO_JA_CANCELADO" } };
         a.status = "cancelado";
-        return { status: 200, corpo: copia(a) };
+        return { status: 200, corpo: structuredClone(a) };
       }
     };
   }
@@ -46,12 +50,13 @@
   function montarCenarios() {
     var estado = { api: criarApiSimulada(), pedido: pedidoValido(), primeiro: null, resp: null };
     var chamar = function (linhas, rotulo, corpoEnviado, resposta) {
-      linhas.push({ t: "req", x: "→ " + rotulo + (corpoEnviado ? " " + JSON.stringify(corpoEnviado) : "") });
-      linhas.push({ t: "req", x: "← " + resposta.status + " " + JSON.stringify(resposta.corpo) });
+      linhas.push(
+        { t: "req", x: "→ " + rotulo + (corpoEnviado ? " " + JSON.stringify(corpoEnviado) : "") },
+        { t: "req", x: "← " + resposta.status + " " + JSON.stringify(resposta.corpo) }
+      );
       estado.resp = resposta;
       return resposta;
     };
-    var confere = function (linhas, ok, detalhe) { linhas.push({ t: ok ? "ok" : "falha", x: (ok ? "  ✓ " : "  ✗ ") + detalhe }); return ok; };
     var criarPrimeiro = function (l) { estado.primeiro = chamar(l, "POST /agendamentos", estado.pedido, estado.api.criar(estado.pedido)).corpo; };
     var cancelarPrimeiro = function (l) { chamar(l, "POST /agendamentos/" + estado.primeiro.id + "/cancelamento", null, estado.api.cancelar(estado.primeiro.id)); };
     var status = function (n, codigo) {
@@ -143,14 +148,17 @@
       saida.appendChild(s);
       i += 1;
     }
-    if (reduzido) { while (i < linhas.length) proxima(); return; }
+    if (reduzido) {
+      while (i < linhas.length) proxima();
+      return;
+    }
     temporizador = setInterval(proxima, 120);
   }
 
   botoes.forEach(function (b) {
     b.addEventListener("click", function () {
       botoes.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      rodar(b.getAttribute("data-cenario"));
+      rodar(b.dataset.cenario);
     });
   });
 })();

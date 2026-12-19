@@ -14,9 +14,8 @@ h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05}
 
 /* Cabeçalho do site: topo fixo, respeitando a área segura do iPhone (notch e barra home). */
 .topo-site{padding-top:max(.65rem,env(safe-area-inset-top));padding-left:max(var(--lado),env(safe-area-inset-left));padding-right:max(var(--lado),env(safe-area-inset-right))}
-.rodape{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.6rem var(--lado) 2.2rem;border-top:1px solid var(--linha);color:var(--mudo);font-size:.82rem}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.6rem var(--lado) max(2.2rem,env(safe-area-inset-bottom));border-top:1px solid var(--linha);color:var(--mudo);font-size:.82rem}
 .rodape p{margin:0;display:flex;flex-wrap:wrap;gap:.4rem 1rem}
 .rodape a{min-height:2.75rem;display:inline-flex;align-items:center}
 

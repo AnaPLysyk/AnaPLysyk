@@ -48,6 +48,7 @@
 .campo .mensagem-erro{color:var(--rosa-2);font-size:var(--texto-pequeno)}
 
 /* ---------- Estados de carregamento e erro ---------- */
+output{display:block}
 .carregando{display:inline-block;width:1.4rem;height:1.4rem;border:3px solid var(--linha-forte);border-top-color:var(--azul-2);border-radius:50%;animation:ds-giro .8s linear infinite}
 @keyframes ds-giro{to{transform:rotate(360deg)}}
 .esqueleto{height:1rem;border-radius:6px;background:linear-gradient(90deg,var(--grafite-2),var(--linha),var(--grafite-2));background-size:200% 100%;animation:ds-brilho 1.4s linear infinite}

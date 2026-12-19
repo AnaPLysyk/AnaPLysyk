@@ -26,14 +26,14 @@ export function montarProjetos() {
 function escolherProjeto(id, marcarVisto) {
   var abas = $$("#projetos button");
   if (marcarVisto) marcarProjetoVisto(projetoAtual); // o projeto que estava na tela até aqui também foi visto
-  var ativo = abas.filter(function (b) { return b.dataset.projeto === id; })[0];
+  var ativo = abas.find(function (b) { return b.dataset.projeto === id; });
   marcarAba(abas, ativo);
   $("#painel-info").setAttribute("aria-labelledby", ativo.id);
   projetoAtual = id; imagemAtual = 0;
   var p = projetos[id];
   $("#resumo").textContent = p.resumo;
   $("#moldura-titulo").textContent = p.moldura;
-  $("#moldura").setAttribute("data-tipo", "app");
+  $("#moldura").dataset.tipo = "app";
   $("#links-projeto").innerHTML = p.links.map(function (l) { return "<a href=\"" + l[1] + "\">" + l[0] + "</a>"; }).join("");
   var mini = $("#miniaturas");
   mini.innerHTML = "";
@@ -73,7 +73,7 @@ function mostrarImagem(k) {
 
 function escolherFaceta(f) {
   facetaAtual = f;
-  marcarAba($$("#facetas button"), $$("#facetas button").filter(function (b) { return b.dataset.faceta === f; })[0]);
+  marcarAba($$("#facetas button"), $$("#facetas button").find(function (b) { return b.dataset.faceta === f; }));
   var conteudo = projetos[projetoAtual].facetas[f];
   var alvo = $("#faceta-texto");
   alvo.setAttribute("aria-labelledby", "faceta-" + f);

@@ -16,7 +16,7 @@ function abrirCompetencia(i) {
   competenciasVistas[i] = true;
   $$(".comp").forEach(function (b) {
     b.setAttribute("aria-pressed", +b.dataset.comp === i ? "true" : "false");
-    if (competenciasVistas[+b.dataset.comp]) b.setAttribute("data-visto", "");
+    if (competenciasVistas[+b.dataset.comp]) b.dataset.visto = "";
   });
   var c = competencias[i];
   $("#leitura").innerHTML = "<b>" + c.nome + "</b>" + c.texto;

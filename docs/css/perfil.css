@@ -10,7 +10,7 @@
 .conquistas-bloco h3 span{color:var(--rosa-2);margin-left:.4rem}
 .conquistas{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;gap:.9rem}
 .conquistas li{display:flex;align-items:center;gap:1rem;color:var(--mudo);transition:color .4s}
-.conquistas li i{flex:none;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;font:500 .8rem var(--mono);font-style:normal;box-shadow:inset 0 0 0 1px var(--linha);transition:all .5s}
+.conquistas li i{flex:none;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;font:500 .8rem var(--mono);font-style:normal;box-shadow:inset 0 0 0 1px var(--linha);transition:background-color .5s,box-shadow .5s,color .5s}
 .conquistas li.ganha{color:var(--texto)}
 .conquistas li.ganha i{background:var(--azul);color:#04101f;box-shadow:none}
 .conquistas li small{display:block;font:400 .72rem var(--mono);letter-spacing:.1em;color:var(--mudo)}

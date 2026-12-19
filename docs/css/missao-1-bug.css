@@ -22,17 +22,17 @@
 .recibo li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--linha)}
 .recibo li:last-child{border:0;font:700 1.05rem var(--titulo);padding-top:.8rem}
 .recibo .desc{color:var(--azul-2)}
-.api{margin:0;font:400 .8rem/1.6 var(--mono);color:#c9d8f5;white-space:pre-wrap;word-break:break-word}
+.api{margin:0;font:400 .8rem/1.6 var(--mono);color:#c9d8f5;white-space:pre-wrap;overflow-wrap:anywhere}
 .api .m{color:var(--rosa-2)}.api .ok{color:#6fe3a2}.api .k{color:var(--azul-2)}
 .tela-sim{display:grid;gap:.9rem;place-items:start}
 .tela-sim .btn-sim{padding:.6rem 1.1rem;border-radius:10px;background:var(--azul);color:#04101f;font-weight:700;font-size:.9rem}
-.tela-sim .btn-sim[data-off]{background:#2a3550;color:#7f90b3}
+.tela-sim .btn-sim[data-off]{background:#2a3550;color:#b4c1dd}
 .tela-sim .aviso-sim{padding:.7rem 1rem;border-radius:10px;background:rgba(255,63,158,.12);box-shadow:inset 0 0 0 1px rgba(255,63,158,.4);font-size:.9rem}
 .ev-legenda{padding:.7rem 1.1rem;border-top:1px solid var(--linha)}
 .ev-acao{display:block;margin-top:.5rem;font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--azul-2)}
 .evidencia.defeito{box-shadow:0 0 0 2px var(--rosa)}
-.evidencia.defeito .ev-acao::after{content:"defeito";color:var(--rosa-2)}
-.evidencia.defeito .ev-acao{font-size:0}.evidencia.defeito .ev-acao::after{font-size:.7rem}
+.evidencia.defeito .ev-acao{font-size:0}
+.evidencia.defeito .ev-acao::after{content:"defeito";color:var(--rosa-2);font-size:.7rem}
 .evidencia.escolhida:not(.defeito){opacity:.7;box-shadow:0 0 0 1px var(--linha-forte)}
 .evidencia.escolhida .ev-acao::before{content:"sua escolha · ";font-size:.7rem}
 .resposta{margin-top:2rem}

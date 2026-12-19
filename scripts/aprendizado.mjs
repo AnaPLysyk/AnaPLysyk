@@ -19,7 +19,7 @@ function ler(repo, arquivo) {
   const caminho = join(bases[repo], arquivo)
   if (!existsSync(bases[repo])) { avisos.add(`repositório "${repo}" não encontrado em ${bases[repo]}: itens dele não foram conferidos`); return null }
   if (!existsSync(caminho)) return undefined
-  return readFileSync(caminho, 'utf8').replace(/\r\n/g, '\n')
+  return readFileSync(caminho, 'utf8').replaceAll('\r\n', '\n')
 }
 
 const arquivos = readdirSync(pasta).filter((n) => n.endsWith('.json')).sort()
@@ -51,7 +51,7 @@ for (const nome of arquivos) {
 if (modo === 'atualizar') writeFileSync(join(raiz, 'docs/aprendizado/indice.json'), JSON.stringify(indice, null, 2) + '\n')
 else {
   const atual = existsSync(join(raiz, 'docs/aprendizado/indice.json')) ? readFileSync(join(raiz, 'docs/aprendizado/indice.json'), 'utf8') : ''
-  if (atual.replace(/\r\n/g, '\n') !== JSON.stringify(indice, null, 2) + '\n') problemas.push('docs/aprendizado/indice.json está desatualizado. Rode: npm run aprendizado:atualizar')
+  if (atual.replaceAll('\r\n', '\n') !== JSON.stringify(indice, null, 2) + '\n') problemas.push('docs/aprendizado/indice.json está desatualizado. Rode: npm run aprendizado:atualizar')
   if (indice.length !== 29) problemas.push(`esperados 29 capítulos, encontrados ${indice.length}`)
 }
 for (const a of avisos) console.warn(`Aviso: ${a}`)

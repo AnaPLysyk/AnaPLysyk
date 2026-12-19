@@ -24,5 +24,5 @@ export function montarCurriculo(doc, p) {
     for (const c of p.cursos) paragrafo(doc, `${c.nome} - ${c.instituicao} (${c.ano})`)
   }
   secao(doc, 'Projetos')
-  for (const pr of p.projetos) { negrito(doc, `${pr.nome} (${pr.situacao})`); paragrafo(doc, `${pr.resumo}${pr.tecnologias.length ? ` Tecnologias: ${pr.tecnologias.join(', ')}.` : ''}`) }
+  for (const pr of p.projetos) { negrito(doc, `${pr.nome} (${pr.situacao})`); const tecnologias = pr.tecnologias.length ? ' Tecnologias: ' + pr.tecnologias.join(', ') + '.' : ''; paragrafo(doc, pr.resumo + tecnologias) }
 }

@@ -31,7 +31,7 @@ export function atualizarTrilhaEConquistas() {
   var total = 0;
   $$("#trilha a").forEach(function (a) {
     var feito = !!memoria[a.dataset.passo];
-    if (feito) { total++; a.setAttribute("data-feito", ""); } else { a.removeAttribute("data-feito"); }
+    if (feito) { total++; a.dataset.feito = ""; } else { Reflect.deleteProperty(a.dataset, "feito"); }
     // O nome acessível começa com o texto visível ("01 Bug"), como pede a WCAG 2.5.3.
     a.setAttribute("aria-label", "0" + a.dataset.passo + " " + a.querySelector("span").textContent + ", missão" + (feito ? " concluída" : ""));
   });

@@ -23,7 +23,8 @@ for (const pagina of readdirSync(docs).filter((n) => n.endsWith('.html'))) {
 function arquivosJs(pasta) {
   return readdirSync(pasta).flatMap((nome) => {
     const caminho = join(pasta, nome)
-    return statSync(caminho).isDirectory() ? arquivosJs(caminho) : caminho.endsWith('.js') ? [caminho] : []
+    if (statSync(caminho).isDirectory()) return arquivosJs(caminho)
+    return caminho.endsWith('.js') ? [caminho] : []
   })
 }
 for (const arquivo of arquivosJs(docs)) {

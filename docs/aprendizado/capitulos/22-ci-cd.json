@@ -39,7 +39,7 @@
         34
       ],
       "explicacao": "A sequência do portfólio: validação estática, PDFs, tipos e testes.",
-      "trecho": "      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci --ignore-scripts\n      - run: node_modules/.bin/playwright install --with-deps chromium firefox webkit\n      - name: Validação estática\n        run: npm run validar\n      - name: PDFs atualizados e com texto selecionável\n        run: npm run pdf:verificar\n      - name: Tipos\n        run: npm run typecheck\n      - name: Testes (Chromium, Firefox, WebKit e emulações de celular e tablet)\n        env:"
+      "trecho": "  cancel-in-progress: true\n\nenv:\n  # Em pull request o commit testado é o da branch, não o do merge temporário.\n  COMMIT_TESTADO: ${{ github.event.pull_request.head.sha || github.sha }}\n\njobs:\n  validar:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22"
     }
   ],
   "comoExecutar": [

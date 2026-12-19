@@ -27,8 +27,8 @@ try {
     supportedSubmitMethods: [],
     deepLinking: false,
   });
-} catch (erro) {
+} catch (falha) {
   mostrarErro(raiz, "Não foi possível carregar o contrato agora. Abra o openapi.json pelo link acima ou rode a API localmente.");
-  console.error(erro);
+  console.error(falha);
 }
 document.body.dataset.pronto = "true"; // a página terminou de montar (com sucesso ou com aviso de erro)

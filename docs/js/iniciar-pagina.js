@@ -28,7 +28,7 @@ try {
   await modulos[pagina](perfil, principal);
   principal.after(montarRodape(perfil));
   document.body.dataset.pronto = "true";
-} catch (erro) {
+} catch (falha) {
   principal.append(el("p", { class: "erro", role: "alert", texto: "Não foi possível carregar esta página. Tente recarregar." }));
-  console.error(erro);
+  console.error(falha);
 }

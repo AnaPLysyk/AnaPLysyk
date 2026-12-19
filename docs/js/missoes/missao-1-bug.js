@@ -36,7 +36,7 @@ export function montarRodadas() {
   botoes.forEach(function (b, i) { b.addEventListener("click", function () { mostrarCaso(i); }); });
   navegarComSetas(abas, "button", function (_b, i) { mostrarCaso(i); });
   mostrarCaso(0);
-  if (missaoConcluida(1)) $$("#casos button").forEach(function (b) { b.setAttribute("data-feito", ""); });
+  if (missaoConcluida(1)) $$("#casos button").forEach(function (b) { b.dataset.feito = ""; });
 }
 
 function mostrarCaso(i) {
@@ -57,7 +57,7 @@ function responder(i, escolha) {
     if (k === escolha) b.classList.add("escolhida");
   });
   var camadas = ["Interface", "API", "Banco"].map(function (c) {
-    return "<li" + (r.camadas.indexOf(c) >= 0 ? " class=\"on\"" : "") + ">" + c + "</li>";
+    return "<li" + (r.camadas.includes(c) ? " class=\"on\"" : "") + ">" + c + "</li>";
   }).join("");
   $(".resposta", sec).innerHTML = "<div class=\"laudo\">" +
     "<div class=\"laudo-topo\"><h3>Resultado</h3><span class=\"selo " + (acertou ? "certo" : "outro") + "\">" +
@@ -71,7 +71,7 @@ function responder(i, escolha) {
   var laudo = $(".resposta", sec);
   laudo.setAttribute("tabindex", "-1");
   laudo.focus({ preventScroll: true });
-  $("#casos button:nth-child(" + (i + 1) + ")").setAttribute("data-feito", "");
+  $("#casos button:nth-child(" + (i + 1) + ")").dataset.feito = "";
   if (Object.keys(respondidas).length === rodadas.length) concluirMissao(1);
 }
 // (missões concluídas em visitas anteriores aparecem marcadas nos casos)

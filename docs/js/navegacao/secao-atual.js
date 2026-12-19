@@ -11,8 +11,8 @@ export function observarPagina(aoEntrarNaSecao) {
     itens.forEach(function (it) {
       var link = passos[it.target.id];
       if (it.isIntersecting) {
-        $$("#trilha a").forEach(function (a) { a.removeAttribute("data-atual"); a.removeAttribute("aria-current"); });
-        if (link) { link.setAttribute("data-atual", ""); link.setAttribute("aria-current", "true"); }
+        $$("#trilha a").forEach(function (a) { Reflect.deleteProperty(a.dataset, "atual"); a.removeAttribute("aria-current"); });
+        if (link) { link.dataset.atual = ""; link.setAttribute("aria-current", "true"); }
         aoEntrarNaSecao(it.target.id);
       }
     });

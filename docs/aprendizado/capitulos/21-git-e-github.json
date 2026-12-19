@@ -29,7 +29,7 @@
         12
       ],
       "explicacao": "Quando o pipeline roda: em pull request, em push na main com caminhos relevantes e sob demanda.",
-      "trecho": "name: Portfólio\n\n# Roda em pull requests e em mudanças relevantes na main. A publicação do GitHub Pages\n# continua sendo a configurada no repositório (pasta docs/); este workflow não publica nada.\non:\n  pull_request:\n  push:\n    branches: [main]\n    paths: ['docs/**', 'tests/**', 'scripts/**', 'package*.json', 'playwright.config.ts', 'tsconfig.json', '.github/workflows/portfolio.yml']\n  workflow_dispatch:\n\npermissions:"
+      "trecho": "name: Portfólio\n\n# Pipeline didática, na ordem em que um problema deve ser pego (do mais barato ao mais caro):\n#   1. validar          checkout, npm ci, validação estática, PDFs, tipos\n#   2. testes           Playwright em cada navegador/emulação (em paralelo), com relatório\n#   3. quality-gate     resultado do SonarCloud para ESTE commit (sem token, sem ferramenta paga)\n#   4. publicar-pages   só na main, só se tudo acima passou e só se a publicação por Actions estiver ligada\non:\n  pull_request:\n  push:\n    branches: [main]\n    paths: ['docs/**', 'tests/**', 'scripts/**', 'pdf/**', 'package*.json', 'playwright.config.ts', 'tsconfig.json', 'sonar-project.properties', '.github/workflows/portfolio.yml']"
     }
   ],
   "comoExecutar": [

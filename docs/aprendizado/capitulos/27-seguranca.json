@@ -44,7 +44,7 @@
         13
       ],
       "explicacao": "Texto vira nó com textContent: dados do JSON nunca são interpretados como HTML.",
-      "trecho": "// Cria elementos DOM sem innerHTML: todo texto entra por textContent, então nada é interpretado como HTML.\nexport function el(tag, atributos = {}, filhos = []) {\n  const no = document.createElement(tag);\n  for (const [chave, valor] of Object.entries(atributos)) {\n    if (valor === false || valor == null) continue;\n    if (chave === \"texto\") no.textContent = valor;\n    else no.setAttribute(chave, valor === true ? \"\" : valor);\n  }\n  for (const filho of [].concat(filhos)) {\n    if (filho == null) continue;\n    no.append(filho);\n  }\n  return no;"
+      "trecho": "// Cria elementos DOM sem innerHTML: todo texto entra por textContent, então nada é interpretado como HTML.\nexport function el(tag, atributos = {}, filhos = []) {\n  const no = document.createElement(tag);\n  for (const [chave, valor] of Object.entries(atributos)) {\n    if (valor === false || valor == null) continue;\n    if (chave === \"texto\") no.textContent = valor;\n    else no.setAttribute(chave, valor === true ? \"\" : valor);\n  }\n  for (const filho of [filhos].flat()) {\n    if (filho == null) continue;\n    no.append(filho);\n  }\n  return no;"
     }
   ],
   "comoExecutar": [

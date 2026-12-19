@@ -40,7 +40,7 @@
 </script>
 </head>
 <body>
-<canvas id="ceu" aria-hidden="true"></canvas>
+<canvas id="ceu" role="presentation"></canvas>
 <div class="nebulosa" aria-hidden="true"></div>
 
 <!-- Símbolos reutilizados: a esfera do Prumo -->
@@ -259,8 +259,8 @@
     </div>
     <div class="api-bloco" id="ci-bloco" role="group" aria-labelledby="t-ci">
       <h3 id="t-ci">Última execução no GitHub Actions</h3>
-      <p class="ci-estado" id="ci-estado" role="status">Carregando o resultado…</p>
-      <p class="ci-antigo" id="ci-antigo" role="status" hidden></p>
+      <output class="ci-estado" id="ci-estado">Carregando o resultado…</output>
+      <output class="ci-antigo" id="ci-antigo" hidden></output>
       <dl class="ci-dados" id="ci-dados" hidden>
         <div><dt>Resultado</dt><dd id="ci-resultado"></dd></div>
         <div><dt>Testes</dt><dd id="ci-totais"></dd></div>
@@ -334,7 +334,7 @@
 </section>
 </main>
 
-<div class="aviso-missao" id="aviso-missao" role="status" aria-live="polite" hidden></div>
+<output class="aviso-missao" id="aviso-missao" hidden></output>
 <footer class="rodape">
   <p><span>© Ana Paula Lysyk</span><span>Exemplos fictícios</span></p>
   <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/">LinkedIn</a><a href="https://github.com/AnaPLysyk">GitHub</a><a href="https://prumog3.onrender.com">Prumo G3</a><a href="https://prumo-qa-docs.onrender.com/">Prumo QA</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright">API de testes</a></p>

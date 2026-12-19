@@ -4,23 +4,23 @@ import { criarResumoCi, REPOSITORIO_DA_API } from '../utils/resumo-ci.js'
 
 // ---------- Dado: o que o CI "publicou" (só nos cenários com mock) ----------
 
-Dado('que o resumo do CI informa uma execução que passou', async ({ contexto }) => {
+Dado('que o resumo do CI informa uma execução que passou', ({ contexto }) => {
   contexto.fonteDoResumo = { tipo: 'conteudo', corpo: criarResumoCi() }
 })
 
-Dado('que o resumo do CI informa uma execução com {int} teste reprovado', async ({ contexto }, reprovados: number) => {
+Dado('que o resumo do CI informa uma execução com {int} teste reprovado', ({ contexto }, reprovados: number) => {
   contexto.fonteDoResumo = { tipo: 'conteudo', corpo: criarResumoCi({ reprovados }) }
 })
 
-Dado('que o resumo do CI informa uma execução de {int} dias atrás', async ({ contexto }, dias: number) => {
+Dado('que o resumo do CI informa uma execução de {int} dias atrás', ({ contexto }, dias: number) => {
   contexto.fonteDoResumo = { tipo: 'conteudo', corpo: criarResumoCi({ diasAtras: dias }) }
 })
 
-Dado('que o resumo do CI está indisponível', async ({ contexto }) => {
+Dado('que o resumo do CI está indisponível', ({ contexto }) => {
   contexto.fonteDoResumo = { tipo: 'indisponivel' }
 })
 
-Dado('que o resumo do CI aponta a execução para {string}', async ({ contexto }, endereco: string) => {
+Dado('que o resumo do CI aponta a execução para {string}', ({ contexto }, endereco: string) => {
   contexto.fonteDoResumo = { tipo: 'conteudo', corpo: { ...criarResumoCi(), execucao: endereco } }
 })
 
@@ -97,7 +97,7 @@ Entao('a saída da simulação afirma que não é o resultado do Playwright', as
   await expect(portfolio.api.saidaDaSimulacao).toContainText('Não é o resultado do Playwright')
 })
 
-Entao('nenhuma chamada foi feita à API de agendamentos', async ({ contexto }) => {
+Entao('nenhuma chamada foi feita à API de agendamentos', ({ contexto }) => {
   expect(contexto.requisicoes.filter((url) => url.includes('/api/v1/'))).toEqual([])
 })
 

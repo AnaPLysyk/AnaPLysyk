@@ -7,4 +7,5 @@
 .status-projetos span{color:var(--suave);font-size:.88rem;line-height:1.5}
 
 /* Aviso de resultado do CI com mais de 30 dias */
-.ci-antigo{margin:.6rem 0;padding:.6rem .8rem;border:1px solid #ffd27a;border-radius:10px;color:#ffe6b0;background:rgba(255,190,70,.1);font-size:.9rem}
+.ci-antigo{display:block;margin:.6rem 0;padding:.6rem .8rem;border:1px solid #ffd27a;border-radius:10px;color:#ffe6b0;background:rgba(255,190,70,.1);font-size:.9rem}
+.ci-antigo[hidden]{display:none}
