@@ -1,16 +1,20 @@
-// Validação estática do portfólio, sem navegador: todo arquivo local referenciado pelo
-// index.html existe e todo módulo JavaScript tem sintaxe válida. Falha com código 1 se algo estiver errado.
+// Validação estática do portfólio, sem navegador: todo arquivo local referenciado pelas
+// páginas .html existe e todo módulo JavaScript tem sintaxe válida. Falha com código 1 se algo estiver errado.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
-const docs = new URL('../docs/', import.meta.url).pathname
-const html = readFileSync(join(docs, 'index.html'), 'utf8')
+const docs = fileURLToPath(new URL('../docs/', import.meta.url))
 const problemas = []
 
-for (const [, caminho] of html.matchAll(/(?:href|src)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
-  if (/^(https?:|mailto:|data:)/.test(caminho)) continue
-  if (!existsSync(join(docs, caminho))) problemas.push(`index.html referencia "${caminho}", que não existe em docs/`)
+// Toda página .html de docs/ só pode referenciar arquivos locais que existam.
+for (const pagina of readdirSync(docs).filter((n) => n.endsWith('.html'))) {
+  const html = readFileSync(join(docs, pagina), 'utf8')
+  for (const [, caminho] of html.matchAll(/(?:href|src)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
+    if (/^(https?:|mailto:|data:)/.test(caminho)) continue
+    if (!existsSync(join(docs, caminho))) problemas.push(`${pagina} referencia "${caminho}", que não existe em docs/`)
+  }
 }
 
 function arquivosJs(pasta) {

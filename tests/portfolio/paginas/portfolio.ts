@@ -28,7 +28,7 @@ export class PortfolioPage {
   }
 
   async abrir() {
-    await this.page.goto('/')
+    await this.page.goto('/missoes.html')
   }
 
   async concluirMissao(numero: number) {

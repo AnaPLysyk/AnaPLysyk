@@ -1,0 +1,14 @@
+import { el, link } from "../utils/elemento.js";
+
+export function montarDocumentacao(perfil, raiz) {
+  const docs = [
+    ["Contrato OpenAPI da API", "Contrato que a API publica e que o CI confere contra a implementação.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json"],
+    ["Estratégia de qualidade da API", "Técnicas de teste, riscos e rastreabilidade.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/estrategia-de-qualidade.md"],
+    ["Guia de estudo da API", "Do servidor Node ao Playwright, em capítulos.", "https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/APRENDENDO-API-E-TESTES.md"],
+    ["Guia de estudo do frontend e dos testes", "Organização do frontend, POM e CI.", "https://github.com/AnaPLysyk/AnaPLysyk/blob/main/ESTUDO-FRONTEND-E-TESTES.md"],
+  ];
+  raiz.append(el("section", { class: "bloco", "aria-labelledby": "t-doc" }, [
+    el("h1", { id: "t-doc", texto: "Documentação" }),
+    el("div", { class: "grade" }, docs.map(([t, d, u]) => el("article", { class: "cartao" }, [el("h2", { class: "titulo-cartao", texto: t }), el("p", { texto: d }), link("Abrir", u)]))),
+  ]));
+}
