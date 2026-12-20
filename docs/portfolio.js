@@ -22,6 +22,16 @@
     return quadro;
   }
 
+  function criarQuadroDoInstagram(codigo, titulo) {
+    var quadro = document.createElement("iframe");
+    quadro.src = "https://www.instagram.com/p/" + encodeURIComponent(codigo) + "/embed/";
+    quadro.title = titulo;
+    quadro.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    quadro.allowFullscreen = true;
+    quadro.referrerPolicy = "strict-origin-when-cross-origin";
+    return quadro;
+  }
+
   function obterModal() {
     if (modal) return modal;
     modal = document.createElement("dialog");
@@ -42,11 +52,13 @@
     return modal;
   }
 
-  function abrirModal(id, titulo, origem) {
+  // "vertical" deixa o modal estreito e alto, para vídeos verticais (Reels).
+  function abrirModal(titulo, origem, quadro, vertical) {
     var caixaDoModal = obterModal();
     origemDoModal = origem;
+    caixaDoModal.classList.toggle("modal-video-vertical", !!vertical);
     caixaDoModal.querySelector("#modal-video-titulo").textContent = titulo;
-    caixaDoModal.querySelector(".modal-video-tela").replaceChildren(criarQuadro(id, titulo, false));
+    caixaDoModal.querySelector(".modal-video-tela").replaceChildren(quadro);
     document.documentElement.classList.add("modal-aberto");
     caixaDoModal.showModal();
   }
@@ -85,7 +97,21 @@
     caixa.addEventListener("mouseleave", pararPrevia);
     botao.addEventListener("click", function () {
       pararPrevia();
-      abrirModal(id, titulo, botao);
+      abrirModal(titulo, botao, criarQuadro(id, titulo, false), false);
+    });
+  });
+
+  // Depoimento da Testing Company (Reel do Instagram): sem prévia; o player do Instagram só carrega ao clicar.
+  // Em telas de toque o player incorporado do Instagram sai espremido, então lá o clique abre o post (no celular, o app).
+  document.querySelectorAll(".registro-video[data-instagram]").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      var codigo = botao.getAttribute("data-instagram");
+      var titulo = botao.getAttribute("data-titulo");
+      if (!comMouse.matches) {
+        window.open("https://www.instagram.com/p/" + encodeURIComponent(codigo) + "/", "_blank", "noopener,noreferrer");
+        return;
+      }
+      abrirModal(titulo, botao, criarQuadroDoInstagram(codigo, titulo), true);
     });
   });
   // O retrato profissional é um recurso local do portfólio (img/ana-perfil.webp).
