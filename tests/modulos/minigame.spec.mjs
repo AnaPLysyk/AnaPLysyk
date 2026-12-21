@@ -1,4 +1,3 @@
-// Testes do minigame espacial (faixa logo abaixo da abertura). Rodar: npx playwright test minigame
 import { test, expect } from "@playwright/test";
 
 async function abrir(page, largura = 1284, altura = 800) {
@@ -12,7 +11,6 @@ async function abrir(page, largura = 1284, altura = 800) {
   await page.waitForTimeout(400);
 }
 const fase = (page) => page.locator("#jogo-area").getAttribute("data-estado");
-// O jogo anda em tempo de jogo (quadros limitados a 32 ms): no WebKit sem GPU a colisão leva ~17 s reais.
 const aguardarFase = (page, esperada, tempo = 40000) =>
   expect.poll(() => fase(page), { timeout: tempo }).toBe(esperada);
 
@@ -143,7 +141,6 @@ test.describe("minigame espacial", () => {
       await new Promise((r) => setTimeout(r, 9000));
       return maximo;
     });
-    // no máximo 2 cometas por vez, cada um com um traço; uma rede de estrelas teria dezenas
     expect(maximoPorQuadro).toBeLessThanOrEqual(2);
   });
 });

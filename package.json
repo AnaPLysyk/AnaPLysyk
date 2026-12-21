@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Portfólio estático (docs/) com testes Playwright e axe-core.",
   "scripts": {
-    "validar": "node tests/validar-scripts.mjs",
+    "validar": "node tests/suporte/validar-scripts.mjs",
     "instalar-navegadores": "playwright install --with-deps chromium webkit",
     "test": "playwright test"
   },

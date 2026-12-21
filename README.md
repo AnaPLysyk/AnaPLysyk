@@ -1,10 +1,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-escuro.svg?v=ceu-prumo-qa">
-  <img src="assets/banner-claro.svg?v=ceu-prumo-qa" alt="Ana Paula Lysyk — QA Engineer, automação de testes e quality engineering. Marca Prumo." width="100%">
+  <img src="assets/banner-claro.svg?v=ceu-prumo-qa" alt="Ana Paula Lysyk, Analista de Testes Pleno e QA Automation. Marca Prumo." width="100%">
 </picture>
 
 # Ana Paula Lysyk
-**QA Engineer · Automação de Testes · Quality Engineering**
+**Analista de Testes Pleno · QA Automation**
 
 Sou analista de testes. Faço testes funcionais, regressivos, de API e automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.
 
@@ -14,7 +14,7 @@ Também desenvolvo projetos próprios, como o **Prumo QA** e o **Prumo G3**, par
 
 Procuro oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
 
-**[▶ Ver o portfólio](https://anaplysyk.github.io/AnaPLysyk/)**: experiência, projetos e evidências de teste.
+**[▶ Ver o portfólio](https://anaplysyk.github.io/AnaPLysyk/)**: experiência, projetos e contato.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-competencias-escuro.svg"><img src="assets/secao-competencias-claro.svg" alt="Competências" width="100%"></picture>
 
@@ -36,7 +36,7 @@ Plataforma multiusuário para criar e publicar sites, em produção em [prumog3.
 
 Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa só o que cada projeto declarou ([apresentação](projetos/qa-orchestrator.md)), e mantenho o **Prumo QA Lab**, um sistema fictício com defeitos conhecidos usado para medir, com evidência, o que o Prumo QA acerta e onde falha.
 
-O único código público é uma **API Node.js de demonstração** (Fastify + TypeScript) com testes Playwright + Gherkin e contrato OpenAPI: [código](https://github.com/AnaPLysyk/qa-api-node-playwright) · [resultado real do GitHub Actions](https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml) · [como ela é testada, no portfólio](https://anaplysyk.github.io/AnaPLysyk/#api).
+O único código público é uma **API Node.js de demonstração** (Fastify + TypeScript) com testes Playwright + Gherkin e contrato OpenAPI: [código](https://github.com/AnaPLysyk/qa-api-node-playwright) · [resultado real do GitHub Actions](https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-qualidade-escuro.svg"><img src="assets/secao-qualidade-claro.svg" alt="Abordagem" width="100%"></picture>
 
@@ -47,3 +47,5 @@ O único código público é uma **API Node.js de demonstração** (Fastify + Ty
 
 
 <a href="https://www.linkedin.com/in/ana-lysyk/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-linkedin-escuro.svg"><img src="assets/botao-linkedin-claro.svg" alt="LinkedIn" width="150" height="48"></picture></a> <a href="https://prumog3.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-g3-escuro.svg"><img src="assets/botao-g3-claro.svg" alt="Prumo G3" width="150" height="48"></picture></a> <a href="https://prumo-qa-docs.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-qa-escuro.svg"><img src="assets/botao-qa-claro.svg" alt="Prumo QA" width="150" height="48"></picture></a>
+
+Código e testes do portfólio: [documentação](documentacao/README.md).

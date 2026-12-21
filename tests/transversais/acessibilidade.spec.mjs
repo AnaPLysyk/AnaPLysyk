@@ -1,5 +1,3 @@
-// Acessibilidade automatizada com axe-core (WCAG 2.0/2.1/2.2 A e AA) em desktop e celular.
-// O axe cobre só parte das regras de acessibilidade; não substitui teste manual com leitor de tela.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -16,10 +14,8 @@ for (const tela of TELAS) {
       await page.goto("/index.html");
       await page.waitForLoadState("load");
       await page.evaluate(() => document.fonts.ready);
-      // as seções aparecem com fade ao entrar na tela; medir contraste no meio da animação dá falso positivo.
-      // Leva cada bloco visível à tela e espera a opacidade chegar a 1 (blocos em abas fechadas ficam de fora).
       await page.evaluate(async () => {
-        document.documentElement.style.scrollBehavior = 'auto'; // o site rola com animação; sem isso a próxima rolagem interrompe a anterior
+        document.documentElement.style.scrollBehavior = 'auto';
         for (const e of document.querySelectorAll('.revela')) {
           if (e.getClientRects().length === 0) continue;
           e.scrollIntoView({ block: 'center' });

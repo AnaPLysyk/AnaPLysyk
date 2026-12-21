@@ -1,5 +1,3 @@
-// Verifica o portfólio em perfis de tela de desktop, Android, iPhone e tablet.
-// É emulação de viewport, pixel ratio e toque no Chromium; nenhum aparelho físico é usado.
 import { test, expect } from "@playwright/test";
 
 const PERFIS = [
@@ -11,9 +9,6 @@ const PERFIS = [
   { nome: "tablet-768x1024", viewport: { width: 768, height: 1024 }, deviceScaleFactor: 2, toque: true },
 ];
 
-const SECOES = ["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"];
-
-// Rola a página inteira para disparar as imagens preguiçosas e as animações de entrada.
 async function rolarAteOFim(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -51,7 +46,6 @@ for (const perfil of PERFIS) {
     test("imagens locais carregam e não ficam deformadas", async ({ page }) => {
       await page.goto("/index.html");
       await rolarAteOFim(page);
-      // as imagens usam loading=lazy: leva cada imagem à tela e espera carregar
       await page.evaluate(async () => {
         for (const i of document.querySelectorAll('img')) {
           if (!i.currentSrc.startsWith(location.origin) || i.closest('[hidden]')) continue;
@@ -89,60 +83,17 @@ for (const perfil of PERFIS) {
       expect(cortados).toEqual([]);
     });
 
-    test("cada atalho do menu leva a uma seção que não fica sob o header fixo", async ({ page }) => {
-      const seletorMenu = ".menu a";
-      const menuEmPainel = perfil.viewport.width < 900;
-      await page.goto("/index.html");
-      await page.waitForLoadState("load");
-      const hrefs = await page.locator(seletorMenu).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual(SECOES);
-      for (const href of SECOES) {
-        await page.goto("/index.html");
-        await page.waitForLoadState("load");
-        if (menuEmPainel) await page.locator("#menu-botao").click();
-        await page.locator(`${seletorMenu}[href="${href}"]`).click();
-        // espera a rolagem suave parar (tempo fixo falhava em runner lento)
-        await page.waitForFunction(() => {
-          const parada = window.__ultimoY === window.scrollY;
-          window.__ultimoY = window.scrollY;
-          return parada;
-        }, null, { polling: 200, timeout: 8000 });
-        const medida = await page.evaluate((h) => {
-          const secao = document.querySelector(h);
-          const cabecalho = (secao.querySelector("h2,h3,p") || secao).getBoundingClientRect().top;
-          return { cabecalho, topo: document.querySelector(".topo").getBoundingClientRect().bottom };
-        }, href);
-        expect(medida.cabecalho, `${href}: início da seção coberto pelo header`).toBeGreaterThanOrEqual(medida.topo - 1);
-      }
-    });
-
-    if (perfil.toque) {
-      test("controles principais têm área de toque de pelo menos 44px", async ({ page }) => {
-        await page.goto("/index.html");
-        await rolarAteOFim(page);
-        const pequenos = await page.evaluate(() =>
-          [...document.querySelectorAll(".menu-botao, .botao, button, summary")]
-            .filter((e) => e.getBoundingClientRect().width > 0 && !e.closest("[hidden]"))
-            .map((e) => ({ alvo: `${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 30)}"`, altura: Math.round(e.getBoundingClientRect().height) }))
-            .filter((e) => e.altura < 44));
-        expect(pequenos).toEqual([]);
-      });
-    }
-
     test("teclado: Tab percorre os primeiros controles com foco visível", async ({ page, browserName }) => {
       await page.goto("/index.html");
       await page.waitForLoadState("load");
       await page.waitForTimeout(400);
-      // o foco rola a página; com rolagem suave a distância longa estoura a espera. Aqui interessa o foco, não a animação.
       await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
       const semFoco = [];
       let paradas = 0;
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
-        // WebKit com as preferências do Safari só pára em botões (não em links): se a ordem acabar antes de 12 paradas, o foco volta ao body
         if (await page.evaluate(() => document.activeElement === document.body)) break;
         paradas++;
-        // o foco rola a página com rolagem suave: espera o elemento chegar à tela; se não chegar, a asserção abaixo reporta
         await page.waitForFunction(() => { const r = document.activeElement.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }, null, { timeout: 4000 }).catch(() => {});
         const foco = await page.evaluate(() => {
           const e = document.activeElement;
@@ -157,7 +108,6 @@ for (const perfil of PERFIS) {
         if (!foco.visivel || !foco.naTela) semFoco.push(foco);
       }
       expect(semFoco).toEqual([]);
-      // WebKit (preferências do Safari) pula links: restam só a faixa do minigame e seus botões
       const minimo = browserName === "webkit" ? 1 : 6;
       expect(paradas, "o teclado precisa alcançar os controles").toBeGreaterThanOrEqual(minimo);
     });

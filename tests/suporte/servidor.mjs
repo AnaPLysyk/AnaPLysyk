@@ -1,10 +1,9 @@
-// Servidor estático mínimo para os testes: serve docs/ em http://127.0.0.1:8793 (sem dependências).
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "docs");
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "docs");
 const porta = Number(process.env.PORTA || 8793);
 const tipos = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain" };
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
-  <title id="t">Ana Paula Lysyk — QA Engineer</title>
-  <desc id="d">QA Engineer, automação de testes e quality engineering. Marca Prumo.</desc>
+  <title id="t">Ana Paula Lysyk — Analista de Testes Pleno</title>
+  <desc id="d">Analista de Testes Pleno, QA Automation. Marca Prumo.</desc>
   <defs>
     <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040c"/><stop offset="1" stop-color="#060c1f"/></linearGradient>
     <linearGradient id="nome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aebfdc"/></linearGradient>
@@ -155,7 +155,7 @@
   <rect x="64" y="60" width="26" height="2" fill="#6ea8ff"/>
   <text x="102" y="66" fill="#6ea8ff" font-size="15" letter-spacing="4" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">QUALITY ENGINEERING</text>
   <text x="62" y="146" fill="url(#nome)" font-size="72" font-weight="700" letter-spacing="-2" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Ana Paula Lysyk</text>
-  <text x="64" y="192" fill="#c3d0e6" font-size="24" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">QA Engineer · Automação de Testes · Playwright e TypeScript</text>
+  <text x="64" y="192" fill="#c3d0e6" font-size="24" font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">Analista de Testes Pleno · QA Automation · Playwright e TypeScript</text>
 
   <text x="64" y="232" fill="#7d92b3" font-size="12" letter-spacing="3" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace">COMO EU TRABALHO</text>
   <g font-family="Inter,'IBM Plex Sans','Segoe UI',Arial,sans-serif">

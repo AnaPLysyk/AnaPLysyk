@@ -1,0 +1,64 @@
+# Estrutura do site
+
+Tudo que é publicado fica em `docs/`. `index.html` reúne as seções; cada pasta abaixo cuida de uma parte.
+
+```
+docs/
+├── index.html
+├── design-system/        aparência: fontes, tokens, base, botões, movimento
+├── compartilhado/        partes usadas em toda a página
+│   ├── topo/             cabeçalho e menu
+│   ├── rodape/           rodapé
+│   ├── fundo-espacial/   céu com estrelas e cometas
+│   ├── orbe/             mascote com órbitas
+│   └── revelacao/        entrada suave das seções
+├── modulos/              uma pasta por seção da página
+│   ├── abertura/
+│   ├── minigame/
+│   ├── sobre/
+│   ├── competencias/
+│   ├── experiencia/
+│   ├── projetos/
+│   └── contato/
+└── img/                  imagens
+```
+
+## Módulos
+
+| Pasta | Arquivos | Responsabilidade |
+| --- | --- | --- |
+| `modulos/abertura` | `abertura.css` | Nome, apresentação e botões iniciais |
+| `modulos/minigame` | `minigame.js` e módulos de apoio | Faixa com o jogo opcional do mascote |
+| `modulos/sobre` | `sobre.css` | Retrato e texto de apresentação |
+| `modulos/competencias` | `competencias.css` | Seis competências em grade |
+| `modulos/experiencia` | `experiencia.css` | Linha do tempo e reconhecimentos |
+| `modulos/projetos` | `projetos.css` | Prumo QA e Prumo G3 |
+| `modulos/contato` | `contato.css` | LinkedIn, GitHub e e-mail |
+
+## Minigame
+
+| Arquivo | Função |
+| --- | --- |
+| `minigame.js` | Liga entradas (clique, toque, teclado) e observadores |
+| `partida.js` | Iniciar, saltar, pausar, colidir e terminar |
+| `laco.js` | Laço de animação, ativo só com a faixa visível |
+| `desenho.js` | Compõe o quadro |
+| `cenario.js` | Estrelas, horizonte e marcas do chão |
+| `obstaculos.js` | Asteroides e planetas: criação, colisão e desenho |
+| `personagem.js` | Mascote e sombra |
+| `explosao.js` | Partículas e anéis da colisão |
+| `interface.js` | Elementos da página (placar, dica, pausa, fim) |
+| `estado.js` | Estado compartilhado do jogo |
+| `cores.js` | Cores do jogo |
+
+## Fundo espacial e órbe
+
+| Arquivo | Função |
+| --- | --- |
+| `fundo-espacial/ceu.js` | Canvas, laço e ponteiro |
+| `fundo-espacial/estrelas.js` | Estrelas e brilho perto do mouse |
+| `fundo-espacial/cometas.js` | Cometas |
+| `orbe/particulas-da-orbe.js` | Partículas sobre as órbitas |
+| `orbe/orbe-na-rolagem.js` | Posição e giro conforme a rolagem |
+
+Os scripts são módulos ES carregados em `index.html` com `type="module"`.

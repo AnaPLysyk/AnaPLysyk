@@ -1,7 +1,5 @@
 name: Testes do portfólio
 
-# Um único workflow: valida os scripts, roda a suíte Playwright (funcional, responsividade e
-# acessibilidade com axe-core) e guarda prints e relatório como evidência.
 on:
   pull_request:
   push:
