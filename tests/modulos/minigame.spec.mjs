@@ -162,6 +162,21 @@ test.describe("minigame espacial", () => {
     expect(sobra.menorFolga).toBeGreaterThanOrEqual(.7);
   });
 
+  test("ao tocar o buraco negro a mascote é engolida e depois vem o fim de jogo", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await page.evaluate(async () => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      const raio = jogo.altura * .08;
+      jogo.y = jogo.chao - jogo.tam / 2; jogo.vy = 0; jogo.noChao = true;
+      const corpo = { tipo: "buraco-negro", deslocamento: 0, raio, altura: jogo.tam / 2, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" };
+      jogo.obstaculos = [{ x: jogo.x - raio, largura: raio * 2, corpos: [corpo] }];
+    });
+    await aguardarFase(page, "explodindo", 2000);
+    expect(await page.evaluate(async () => Boolean((await import("/modulos/minigame/estado.js")).jogo.engolido))).toBe(true);
+    await aguardarFase(page, "fim", 3000);
+  });
+
   test("Enter inicia e salta, sem foco na faixa, enquanto ela está na tela", async ({ page }) => {
     await abrir(page);
     await page.evaluate(() => document.activeElement && document.activeElement.blur());

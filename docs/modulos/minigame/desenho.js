@@ -1,7 +1,7 @@
 import { jogo, reduzido } from "./estado.js";
 import { ctx } from "./interface.js";
 import { desenharCenario } from "./cenario.js";
-import { desenharObstaculo, succaoSobreAMascote } from "./obstaculos.js";
+import { desenharObstaculo, succaoSobreAMascote, centroDoCorpo } from "./obstaculos.js";
 import { desenharExplosao } from "./explosao.js";
 import { desenharMascote, desenharSombra } from "./personagem.js";
 
@@ -16,6 +16,7 @@ function desenharPersonagem() {
     return;
   }
   const t = jogo.relogio - jogo.explodiuEm;
+  if (jogo.engolido) { desenharEngolida(t); return; }
   if (reduzido.matches) desenharMascote(ctx, jogo.x, jogo.y, 1, Math.max(0, 1 - t / .25));
   else if (t < .12) desenharMascote(ctx, jogo.x, jogo.y, 1 + t * 1.5, 1 - t / .12);
 }
@@ -36,6 +37,18 @@ function desenharSugada({ forca, dx, dy }, flutua) {
   ctx.translate(x, y); ctx.rotate(angulo); ctx.scale(1 + forca * .9, 1 - forca * .4); ctx.rotate(-angulo); ctx.translate(-x, -y);
   desenharMascote(ctx, x, y, 1 - forca * .15, 1);
   ctx.restore();
+}
+
+// Engolida pelo buraco negro: a mascote gira em espiral para o centro, encolhendo até sumir.
+function desenharEngolida(t) {
+  const { obstaculo, corpo, deX, deY } = jogo.engolido;
+  const progresso = Math.min(1, t / (reduzido.matches ? .25 : .6));
+  const centro = centroDoCorpo(obstaculo, corpo);
+  const raio = (1 - progresso) * Math.hypot(deX - centro.x, deY - centro.y);
+  const angulo = Math.atan2(deY - centro.y, deX - centro.x) + progresso * 7;
+  const x = centro.x + Math.cos(angulo) * raio;
+  const y = centro.y + Math.sin(angulo) * raio * .7;
+  if (progresso < 1) desenharMascote(ctx, x, y, 1 - progresso * .85, 1 - progresso * .6);
 }
 
 export function desenhar() {

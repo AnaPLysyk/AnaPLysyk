@@ -79,8 +79,16 @@ function centro(obstaculo, corpo) {
   return { x: obstaculo.x + corpo.deslocamento + corpo.raio, y: jogo.chao - corpo.altura + oscilacao };
 }
 
+export function corpoQueColidiu(obstaculo) {
+  return obstaculo.corpos.find((corpo) => corpo.tipo !== "buraco-branco" && estaPerto(obstaculo, corpo, corpo.raio * (corpo.tipo === "buraco-negro" ? .5 : .62) + jogo.tam * .26));
+}
+
 export function colidiu(obstaculo) {
-  return obstaculo.corpos.some((corpo) => corpo.tipo !== "buraco-branco" && estaPerto(obstaculo, corpo, corpo.raio * (corpo.tipo === "buraco-negro" ? .5 : .62) + jogo.tam * .26));
+  return Boolean(corpoQueColidiu(obstaculo));
+}
+
+export function centroDoCorpo(obstaculo, corpo) {
+  return centro(obstaculo, corpo);
 }
 
 function estaPerto(obstaculo, corpo, alcance) {
@@ -313,9 +321,14 @@ function desenharSombra(ctx, corpo, cx) {
 }
 
 export function desenharObstaculo(ctx, obstaculo) {
+  const engolidor = jogo.engolido && jogo.engolido.obstaculo === obstaculo;
+  ctx.save();
+  // depois de engolir a mascote, o buraco negro se fecha e some
+  if (engolidor) ctx.globalAlpha = Math.max(0, 1 - Math.max(0, jogo.relogio - jogo.explodiuEm - .55) / .35);
   obstaculo.corpos.forEach((corpo) => {
     const c = centro(obstaculo, corpo);
     desenharSombra(ctx, corpo, c.x);
     FORMAS[corpo.tipo](ctx, corpo, c.x, c.y);
   });
+  ctx.restore();
 }

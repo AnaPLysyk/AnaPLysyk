@@ -1,5 +1,5 @@
 import { jogo, reduzido } from "./estado.js";
-import { novoObstaculo, precisaDeNovoObstaculo, colidiu, puxaoDoBuracoNegro, atravessouBuracoBranco } from "./obstaculos.js";
+import { novoObstaculo, precisaDeNovoObstaculo, colidiu, corpoQueColidiu, puxaoDoBuracoNegro, atravessouBuracoBranco } from "./obstaculos.js";
 import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js";
 import { desenhar } from "./desenho.js";
 import { ligarLaco, esquecerQuadro } from "./laco.js";
@@ -18,6 +18,7 @@ export function saltar() {
 
 export function iniciar() {
   jogo.obstaculos = [];
+  jogo.engolido = null;
   limparExplosao();
   jogo.velocidade = Math.max(240, jogo.largura * .3);
   jogo.distancia = 0;
@@ -50,11 +51,13 @@ export function continuar() {
   ligarLaco();
 }
 
-function explodir() {
+function explodir(obstaculo) {
+  const corpo = corpoQueColidiu(obstaculo);
+  jogo.engolido = corpo && corpo.tipo === "buraco-negro" ? { obstaculo, corpo, deX: jogo.x, deY: jogo.y } : null;
   definirFase("explodindo");
   jogo.explodiuEm = jogo.relogio;
   botaoPausa.hidden = true;
-  criarExplosao();
+  if (!jogo.engolido) criarExplosao();
 }
 
 function terminar() {
@@ -99,7 +102,7 @@ function atualizarObstaculos(dt) {
     const obstaculo = jogo.obstaculos[i];
     obstaculo.x -= jogo.velocidade * dt;
     if (obstaculo.x + obstaculo.largura < -20) { jogo.obstaculos.splice(i, 1); continue; }
-    if (colidiu(obstaculo)) { explodir(); return; }
+    if (colidiu(obstaculo)) { explodir(obstaculo); return; }
     if (atravessouBuracoBranco(obstaculo)) { atravessar(i); return; }
     jogo.vy += puxaoDoBuracoNegro(obstaculo) * dt;
   }
