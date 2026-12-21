@@ -2,9 +2,9 @@ const palco = document.querySelector(".palco-orbe");
 const topo = document.querySelector(".topo");
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
 const aneis = [
-  { no: document.getElementById("anel-azul"), base: -6, velocidade: .09 },
-  { no: document.getElementById("anel-branco"), base: -59, velocidade: -.06 },
-  { no: document.getElementById("anel-vermelho"), base: 47, velocidade: .07 }
+  { no: document.getElementById("anel-azul"), base: -6, balanco: 9, ritmo: 900, fase: 0 },
+  { no: document.getElementById("anel-branco"), base: -59, balanco: 8, ritmo: 1200, fase: 2 },
+  { no: document.getElementById("anel-vermelho"), base: 47, balanco: 10, ritmo: 1050, fase: 4 }
 ];
 let agendado = false;
 
@@ -38,7 +38,9 @@ function atualizar() {
   palco.style.setProperty("--orbe-op", misturar(estreita ? .9 : 1, .15, suave).toFixed(3));
 
   aneis.forEach((anel) => {
-    if (anel.no) anel.no.setAttribute("transform", `rotate(${(anel.base + rolagem * anel.velocidade * movimento).toFixed(2)})`);
+    if (!anel.no) return;
+    const onda = Math.sin(rolagem / anel.ritmo + anel.fase) * movimento;
+    anel.no.setAttribute("transform", `rotate(${(anel.base + anel.balanco * onda).toFixed(2)}) scale(1 ${(1 + .16 * onda).toFixed(3)})`);
   });
 }
 
