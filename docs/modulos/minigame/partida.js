@@ -1,6 +1,7 @@
 import { jogo, reduzido } from "./estado.js";
 import { novoObstaculo, precisaDeNovoObstaculo, colidiu } from "./obstaculos.js";
 import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js";
+import { atualizarFlutuantes } from "./flutuantes.js";
 import { desenhar } from "./desenho.js";
 import { ligarLaco, esquecerQuadro } from "./laco.js";
 import { definirFase, avisarNivel, anunciar, mostrarDica, mostrarDistancia, mostrarBotaoPausa, mostrarFim, botaoPausa, painelFim } from "./interface.js";
@@ -104,6 +105,7 @@ function atualizarObstaculos(dt) {
 
 export function atualizar(dt) {
   jogo.relogio += dt;
+  atualizarFlutuantes(dt);
   if (jogo.fase === "jogando") {
     atualizarJogador(dt);
     atualizarObstaculos(dt);

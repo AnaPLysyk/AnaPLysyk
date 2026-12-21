@@ -1,6 +1,7 @@
 import { jogo, reduzido } from "./estado.js";
 import { ctx } from "./interface.js";
 import { desenharCenario } from "./cenario.js";
+import { desenharFlutuantes } from "./flutuantes.js";
 import { desenharObstaculo } from "./obstaculos.js";
 import { desenharExplosao } from "./explosao.js";
 import { desenharMascote, desenharSombra } from "./personagem.js";
@@ -20,6 +21,7 @@ function desenharPersonagem() {
 
 export function desenhar() {
   ctx.clearRect(0, 0, jogo.largura, jogo.altura);
+  desenharFlutuantes(ctx);
   desenharCenario(ctx, jogo.fase === "jogando" || jogo.fase === "pausado");
   jogo.obstaculos.forEach((obstaculo) => desenharObstaculo(ctx, obstaculo));
   desenharPersonagem();

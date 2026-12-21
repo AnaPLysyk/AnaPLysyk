@@ -40,6 +40,7 @@ docs/
 | Arquivo | Função |
 | --- | --- |
 | `minigame.js` | Liga entradas (clique, toque, teclado) e observadores |
+| `flutuantes.js` | Estrelas, luas, planetas, satélites, cometas e cristais ao fundo, em três alturas |
 | `partida.js` | Iniciar, saltar, pausar, colidir e terminar |
 | `laco.js` | Laço de animação, ativo só com a faixa visível |
 | `desenho.js` | Compõe o quadro |
