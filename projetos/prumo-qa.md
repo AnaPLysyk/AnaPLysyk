@@ -1,6 +1,6 @@
 # Prumo QA
 
-Aplicativo desktop para gestão local de testes, do ticket até a evidência. Repositório de código privado; instaladores públicos em [Prumo-QA-Releases](https://github.com/AnaPLysyk/Prumo-QA-Releases) e site em <https://prumo-qa-docs.onrender.com/>.
+Aplicativo desktop para gestão local de testes, do ticket até a evidência. Repositório de código privado. Documentação em <https://prumo-qa-docs.onrender.com/>, [demonstração](https://prumo-qa-docs.onrender.com/demo.html) e [instaladores](https://prumo-qa-docs.onrender.com/versoes.html) no mesmo site.
 
 ## Problema
 
