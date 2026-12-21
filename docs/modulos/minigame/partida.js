@@ -1,5 +1,5 @@
 import { jogo, reduzido } from "./estado.js";
-import { novoObstaculo, precisaDeNovoObstaculo, colidiu } from "./obstaculos.js";
+import { novoObstaculo, precisaDeNovoObstaculo, colidiu, puxaoDoBuracoNegro, atravessouBuracoBranco } from "./obstaculos.js";
 import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js";
 import { desenhar } from "./desenho.js";
 import { ligarLaco, esquecerQuadro } from "./laco.js";
@@ -8,6 +8,7 @@ import { definirFase, avisarNivel, anunciar, mostrarDica, mostrarDistancia, most
 const AVISO_DE_PAUSA = "Pausado. Toque ou pressione espaço ou Enter para continuar.";
 const ESPERA_PARA_REINICIAR = 800;
 const METROS_POR_NIVEL = 60;
+const METROS_DO_ATALHO = 30;
 
 export function saltar() {
   if (!jogo.noChao) return;
@@ -99,7 +100,18 @@ function atualizarObstaculos(dt) {
     obstaculo.x -= jogo.velocidade * dt;
     if (obstaculo.x + obstaculo.largura < -20) { jogo.obstaculos.splice(i, 1); continue; }
     if (colidiu(obstaculo)) { explodir(); return; }
+    if (atravessouBuracoBranco(obstaculo)) { atravessar(i); return; }
+    jogo.vy += puxaoDoBuracoNegro(obstaculo) * dt;
   }
+}
+
+// Atravessar o buraco branco leva a mascote adiante: ganha distância e o caminho à frente fica livre.
+function atravessar(posicao) {
+  jogo.obstaculos.splice(posicao, 1);
+  jogo.obstaculos = jogo.obstaculos.filter((obstaculo) => obstaculo.x + obstaculo.largura < jogo.x);
+  jogo.distancia += METROS_DO_ATALHO;
+  jogo.clarao = jogo.relogio;
+  anunciar(`Buraco branco: você atravessou e avançou ${METROS_DO_ATALHO} metros.`);
 }
 
 export function atualizar(dt) {

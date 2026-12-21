@@ -1,7 +1,8 @@
-import { AZUL, ROSA, VIOLETA, VOLTA } from "./cores.js";
+import { AZUL, ROSA, VIOLETA, BRANCO, VOLTA } from "./cores.js";
 import { jogo } from "./estado.js";
 
-const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "telescopio"];
+const ALCANCE_DO_PUXAO = 4.5;
+const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "buraco-branco", "telescopio"];
 const NIVEIS_DO_VOO = [{ nome: "baixo", alcance: .12 }, { nome: "meio", alcance: .4 }, { nome: "alto", alcance: .6 }];
 
 function novoCorpo(tipo, deslocamento, raio, altura) {
@@ -18,7 +19,8 @@ function novoCorpoDoChao(deslocamento, raio) {
 
 function novoCorpoVoador(deslocamento = 0, nivel = NIVEIS_DO_VOO[Math.floor(Math.random() * NIVEIS_DO_VOO.length)]) {
   const tipo = AEREOS[Math.floor(Math.random() * AEREOS.length)];
-  const raio = jogo.altura * (.055 + Math.random() * .025);
+  const grande = tipo === "buraco-negro" || tipo === "buraco-branco" ? 1.35 : 1;
+  const raio = jogo.altura * (.055 + Math.random() * .025) * grande;
   const altura = jogo.tam / 2 + jogo.salto * nivel.alcance;
   return novoCorpo(tipo, deslocamento, raio, altura);
 }
@@ -75,13 +77,35 @@ function centro(obstaculo, corpo) {
 }
 
 export function colidiu(obstaculo) {
-  return obstaculo.corpos.some((corpo) => {
+  return obstaculo.corpos.some((corpo) => corpo.tipo !== "buraco-branco" && estaPerto(obstaculo, corpo, corpo.raio * .72 + jogo.tam * .3));
+}
+
+function estaPerto(obstaculo, corpo, alcance) {
+  const c = centro(obstaculo, corpo);
+  const dx = c.x - jogo.x;
+  const dy = c.y - jogo.y;
+  return dx * dx + dy * dy < alcance * alcance;
+}
+
+// O buraco negro puxa a mascote para ele: quanto mais perto, mais forte a sucção.
+export function puxaoDoBuracoNegro(obstaculo) {
+  let puxao = 0;
+  obstaculo.corpos.forEach((corpo) => {
+    if (corpo.tipo !== "buraco-negro") return;
     const c = centro(obstaculo, corpo);
     const dx = c.x - jogo.x;
     const dy = c.y - jogo.y;
-    const alcance = corpo.raio * .72 + jogo.tam * .3;
-    return dx * dx + dy * dy < alcance * alcance;
+    const alcance = corpo.raio * ALCANCE_DO_PUXAO;
+    const distancia = Math.hypot(dx, dy);
+    if (distancia >= alcance) return;
+    puxao += Math.sign(dy) * jogo.gravidade * 1.1 * (1 - distancia / alcance);
   });
+  return puxao;
+}
+
+// O buraco branco é a saída: quem o atravessa reaparece mais adiante, sem obstáculos pela frente.
+export function atravessouBuracoBranco(obstaculo) {
+  return obstaculo.corpos.some((corpo) => corpo.tipo === "buraco-branco" && estaPerto(obstaculo, corpo, corpo.raio * .8 + jogo.tam * .3));
 }
 
 function tracarAsteroide(ctx, corpo, cx, cy) {
@@ -186,17 +210,36 @@ function desenharLua(ctx, corpo, cx, cy) {
 
 function desenharBuracoNegro(ctx, corpo, cx, cy) {
   const r = corpo.raio;
-  const disco = ctx.createLinearGradient(-r * 1.9, 0, r * 1.9, 0);
-  disco.addColorStop(0, "rgba(255,170,90,0)"); disco.addColorStop(.5, "rgba(255,190,120,.95)"); disco.addColorStop(1, "rgba(255,120,60,0)");
-  ctx.save();
-  ctx.translate(cx, cy); ctx.rotate(-.25);
-  ctx.fillStyle = disco;
-  ctx.beginPath(); ctx.ellipse(0, 0, r * 1.9, r * .5, 0, 0, VOLTA); ctx.fill();
+  const halo = ctx.createRadialGradient(cx, cy, r * .8, cx, cy, r * 3);
+  halo.addColorStop(0, `rgba(${VIOLETA},.45)`); halo.addColorStop(1, `rgba(${VIOLETA},0)`);
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 3, 0, VOLTA); ctx.fill();
+  // pontos que giram em espiral para dentro, como matéria sendo sugada
+  for (let i = 0; i < 14; i++) {
+    const t = (jogo.relogio * .55 + i / 14) % 1;
+    const angulo = corpo.fase + i * 2.4 + t * 5;
+    const distancia = r * (3 - 2.1 * t);
+    ctx.fillStyle = `rgba(${i % 2 ? AZUL : ROSA},${(.9 * (1 - t * .5)).toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(angulo) * distancia, cy + Math.sin(angulo) * distancia * .55, 1.4 + (1 - t) * 1.8, 0, VOLTA); ctx.fill();
+  }
   ctx.fillStyle = "#02030a";
-  ctx.beginPath(); ctx.arc(0, 0, r * .8, 0, VOLTA); ctx.fill();
-  ctx.strokeStyle = "rgba(255,200,140,.8)"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.arc(0, 0, r * .8, 0, VOLTA); ctx.stroke();
-  ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, r * .85, 0, VOLTA); ctx.fill();
+  ctx.strokeStyle = "rgba(255,190,130,.95)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, r * .85, 0, VOLTA); ctx.stroke();
+}
+
+function desenharBuracoBranco(ctx, corpo, cx, cy) {
+  const r = corpo.raio;
+  // anéis que se expandem para fora, como luz saindo pela passagem
+  for (let i = 0; i < 3; i++) {
+    const t = (jogo.relogio * .6 + i / 3) % 1;
+    ctx.strokeStyle = `rgba(${BRANCO},${(.7 * (1 - t)).toFixed(2)})`; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, r * (.9 + 1.8 * t), 0, VOLTA); ctx.stroke();
+  }
+  const g = ctx.createRadialGradient(cx, cy, r * .1, cx, cy, r * 1.1);
+  g.addColorStop(0, "#ffffff"); g.addColorStop(.6, `rgba(${AZUL},.95)`); g.addColorStop(1, `rgba(${AZUL},0)`);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 1.1, 0, VOLTA); ctx.fill();
 }
 
 function desenharTelescopio(ctx, corpo, cx, cy) {
@@ -222,7 +265,7 @@ function desenharTelescopio(ctx, corpo, cx, cy) {
   ctx.restore();
 }
 
-const FORMAS = { planeta: desenharPlaneta, asteroide: desenharAsteroide, cristal: desenharCristal, cometa: desenharCometa, satelite: desenharSatelite, ovni: desenharOvni, lua: desenharLua, "buraco-negro": desenharBuracoNegro, telescopio: desenharTelescopio };
+const FORMAS = { planeta: desenharPlaneta, asteroide: desenharAsteroide, cristal: desenharCristal, cometa: desenharCometa, satelite: desenharSatelite, ovni: desenharOvni, lua: desenharLua, "buraco-negro": desenharBuracoNegro, "buraco-branco": desenharBuracoBranco, telescopio: desenharTelescopio };
 
 function desenharSombra(ctx, corpo, cx) {
   const distancia = corpo.voando ? Math.min(1, corpo.altura / (jogo.altura * .6)) : 0;

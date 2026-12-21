@@ -24,4 +24,13 @@ export function desenhar() {
   jogo.obstaculos.forEach((obstaculo) => desenharObstaculo(ctx, obstaculo));
   desenharPersonagem();
   desenharExplosao(ctx);
+  desenharClarao();
+}
+
+// Clarão rápido ao atravessar um buraco branco.
+function desenharClarao() {
+  const idade = jogo.relogio - jogo.clarao;
+  if (idade > .45 || reduzido.matches) return;
+  ctx.fillStyle = `rgba(235,245,255,${(.55 * (1 - idade / .45)).toFixed(2)})`;
+  ctx.fillRect(0, 0, jogo.largura, jogo.altura);
 }

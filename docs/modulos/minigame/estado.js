@@ -17,6 +17,7 @@ export const jogo = {
   recorde: 0,
   relogio: 0,
   explodiuEm: 0,
+  clarao: -10,
   terminouEm: 0,
   obstaculos: []
 };

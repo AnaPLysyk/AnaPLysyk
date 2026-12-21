@@ -88,7 +88,7 @@ test.describe("minigame espacial", () => {
       return { alturas, tipos: [...new Set(corpos.map((c) => c.tipo))].sort(), noChao: corpos.filter((c) => !c.voando).length };
     });
     expect(sorteio.alturas).toEqual([.1, .4, .6]);
-    expect(sorteio.tipos).toEqual(["asteroide", "buraco-negro", "cometa", "cristal", "lua", "ovni", "planeta", "satelite", "telescopio"]);
+    expect(sorteio.tipos).toEqual(["asteroide", "buraco-branco", "buraco-negro", "cometa", "cristal", "lua", "ovni", "planeta", "satelite", "telescopio"]);
     expect(sorteio.noChao).toBeGreaterThan(0);
   });
 
@@ -110,6 +110,41 @@ test.describe("minigame espacial", () => {
     expect(await fase(page)).toBe("jogando");
     await colocar(false);
     await aguardarFase(page, "fim", 5000);
+  });
+
+  test("buraco negro puxa a mascote para ele; buraco branco leva adiante e limpa o caminho, sem explodir", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    const resultado = await page.evaluate(async () => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      const { puxaoDoBuracoNegro, atravessouBuracoBranco, colidiu } = await import("/modulos/minigame/obstaculos.js");
+      const raio = jogo.altura * .08;
+      const montar = (tipo, deslocamento, alturaDoCorpo) => ({
+        x: jogo.x - raio + deslocamento, largura: raio * 2,
+        corpos: [{ tipo, deslocamento: 0, raio, altura: alturaDoCorpo, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" }]
+      });
+      jogo.y = jogo.chao - jogo.tam / 2; jogo.vy = 0;
+      const acima = montar("buraco-negro", raio * 2.5, jogo.tam / 2 + jogo.salto * .6);
+      const abaixo = montar("buraco-negro", raio * 2.5, jogo.tam / 2 - 1);
+      const branco = montar("buraco-branco", 0, jogo.tam / 2 + (jogo.chao - jogo.tam / 2 - jogo.y));
+      return { paraCima: puxaoDoBuracoNegro(acima) < 0, longe: puxaoDoBuracoNegro(montar("buraco-negro", raio * 30, jogo.tam / 2)) === 0, semPuxaoDoBranco: puxaoDoBuracoNegro(branco) === 0, atravessa: atravessouBuracoBranco(branco), naoExplode: colidiu(branco), abaixoDefinido: typeof puxaoDoBuracoNegro(abaixo) === "number" };
+    });
+    expect(resultado).toEqual({ paraCima: true, longe: true, semPuxaoDoBranco: true, atravessa: true, naoExplode: false, abaixoDefinido: true });
+
+    await page.evaluate(async () => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      const raio = jogo.altura * .08;
+      jogo.y = jogo.chao - jogo.tam / 2; jogo.vy = 0; jogo.noChao = true;
+      window.__antes = jogo.distancia;
+      const branco = { x: jogo.x - raio, largura: raio * 2, corpos: [{ tipo: "buraco-branco", deslocamento: 0, raio, altura: jogo.tam / 2, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" }] };
+      const adiante = { x: jogo.largura * .8, largura: 40, corpos: [{ tipo: "asteroide", deslocamento: 0, raio: 20, altura: 17, voando: false, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" }] };
+      jogo.obstaculos = [adiante, branco];
+    });
+    await page.waitForTimeout(120);
+    const depois = await page.evaluate(async () => { const { jogo } = await import("/modulos/minigame/estado.js"); return { fase: jogo.fase, ganho: jogo.distancia - window.__antes, adianteRestou: jogo.obstaculos.some((o) => o.largura === 40) }; });
+    expect(depois.fase).toBe("jogando");
+    expect(depois.ganho).toBeGreaterThanOrEqual(30);
+    expect(depois.adianteRestou).toBe(false);
   });
 
   test("Enter inicia e salta, sem foco na faixa, enquanto ela está na tela", async ({ page }) => {
