@@ -10,6 +10,7 @@ export const jogo = {
   noChao: true,
   gravidade: 0,
   impulso: 0,
+  salto: 0,
   velocidade: 0,
   distancia: 0,
   nivel: 1,

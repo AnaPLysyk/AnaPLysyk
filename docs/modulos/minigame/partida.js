@@ -73,10 +73,10 @@ export function podeReiniciar() {
 
 function atualizarJogador(dt) {
   const velocidadeBase = Math.max(240, jogo.largura * .3);
-  const alvo = velocidadeBase * (1 + .14 * (jogo.nivel - 1));
+  const alvo = velocidadeBase * (1 + .14 * (jogo.nivel - 1) + .22 * Math.max(0, jogo.nivel - 9));
   jogo.velocidade += (alvo - jogo.velocidade) * Math.min(1, dt * 1.5);
   jogo.distancia += jogo.velocidade * dt / 22;
-  const nivel = Math.min(12, 1 + Math.floor(jogo.distancia / METROS_POR_NIVEL));
+  const nivel = Math.min(20, 1 + Math.floor(jogo.distancia / METROS_POR_NIVEL));
   if (nivel !== jogo.nivel) {
     jogo.nivel = nivel;
     avisarNivel();

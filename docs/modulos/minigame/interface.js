@@ -21,11 +21,12 @@ export function medir() {
   tela.style.width = `${jogo.largura}px`;
   tela.style.height = `${jogo.altura}px`;
   ctx.setTransform(escala, 0, 0, escala, 0, 0);
-  jogo.chao = jogo.altura * .62;
-  jogo.tam = Math.max(34, Math.min(52, jogo.altura * .27));
-  jogo.x = Math.max(44, jogo.largura * .13);
-  jogo.gravidade = jogo.altura * 14;
-  jogo.impulso = Math.sqrt(2 * jogo.gravidade * jogo.altura * .4);
+  jogo.chao = jogo.altura * .74;
+  jogo.tam = Math.max(34, Math.min(52, jogo.altura * .22));
+  jogo.x = Math.max(80, jogo.largura * .13);
+  jogo.salto = jogo.chao - jogo.tam * 1.25;
+  jogo.gravidade = jogo.salto * 21;
+  jogo.impulso = Math.sqrt(2 * jogo.gravidade * jogo.salto);
   if (jogo.noChao) jogo.y = jogo.chao - jogo.tam / 2;
 }
 
