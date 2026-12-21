@@ -61,13 +61,49 @@ test.describe("estrutura e conteúdo", () => {
     expect(depois).toEqual(antes);
   });
 
-  test("registro do depoimento na Arena TC tem título e contexto antes do cartão", async ({ page }) => {
+  test("reconhecimentos ficam dentro da experiência na Testing Company, sem menu próprio", async ({ page }) => {
     await abrir(page);
-    const bloco = page.locator("#arena-tc .arena-registros");
-    await expect(bloco.getByRole("heading", { level: 3, name: "Depoimento na Testing Company" })).toBeVisible();
-    await expect(bloco.locator(".arena-registros-intro p").last()).toContainText("relato da minha trajetória profissional");
-    const ordem = await bloco.evaluate((b) => b.firstElementChild.className);
-    expect(ordem).toBe("arena-registros-intro");
+    const bloco = page.locator("#experiencia .no-periodo");
+    await expect(bloco).toContainText("1º lugar no TC Awards 2025");
+    await expect(bloco).toContainText("protótipo demonstrativo");
+    await expect(bloco).not.toContainText("adquirid");
+    await expect(bloco.locator('a[href="https://www.youtube.com/watch?v=h5PbhC7EE7s"]')).toHaveCount(1);
+    await expect(bloco.locator('a[href="https://www.instagram.com/p/DMXw4iyOtz7/"]')).toHaveCount(1);
+    expect(await page.locator("#reconhecimento, #arena-tc, #api, #g3").count()).toBe(0);
+    expect((await page.locator("header.topo").innerText()).toLowerCase()).not.toMatch(/reconhecimento|evid[êe]ncias/);
+  });
+
+  test("competências: seis itens, cada um com ícone, título e descrição", async ({ page }) => {
+    await abrir(page);
+    const itens = page.locator("#competencias .competencias li");
+    await expect(itens).toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
+      await expect(itens.nth(i).locator("svg")).toHaveCount(1);
+      await expect(itens.nth(i).locator("b")).not.toHaveText("");
+      await expect(itens.nth(i).locator("span")).not.toHaveText("");
+    }
+  });
+
+  test("projetos: só Prumo QA e Prumo G3, em desenvolvimento, com objetivo e tecnologias", async ({ page }) => {
+    await abrir(page);
+    const projetos = page.locator("#projetos .projeto");
+    await expect(projetos).toHaveCount(2);
+    await expect(projetos.locator("h3")).toHaveText(["Prumo QA", "Prumo G3"]);
+    await expect(projetos.locator(".projeto-status")).toHaveText([/Em desenvolvimento/, /Em desenvolvimento/]);
+    for (let i = 0; i < 2; i++) {
+      await expect(projetos.nth(i).locator("dt")).toHaveText(["Objetivo", "Usei"]);
+    }
+  });
+
+  test("contato: LinkedIn, GitHub e e-mail como links com ícone", async ({ page }) => {
+    await abrir(page);
+    const links = page.locator("#contato .contato-lista a");
+    await expect(links).toHaveCount(3);
+    await expect(links.nth(0)).toHaveAttribute("href", "https://www.linkedin.com/in/ana-lysyk/");
+    await expect(links.nth(1)).toHaveAttribute("href", "https://github.com/AnaPLysyk");
+    await expect(links.nth(2)).toHaveAttribute("href", "mailto:lysykana@gmail.com");
+    for (let i = 0; i < 3; i++) await expect(links.nth(i).locator("svg")).toHaveCount(1);
+    expect(await page.locator("#contato h2").evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeLessThanOrEqual(46);
   });
 
   test("abertura: LinkedIn e GitHub visíveis na primeira tela, sem jogo nem missão", async ({ page }) => {
@@ -83,12 +119,12 @@ test.describe("estrutura e conteúdo", () => {
     }
   });
 
-  test("navegação principal tem 6 itens, sem Missões nem progresso", async ({ page }) => {
+  test("navegação principal tem 5 itens, sem Missões, Evidências nem progresso", async ({ page }) => {
     await abrir(page);
-    expect(await page.locator(".secoes-faixa a").count()).toBe(6);
+    expect(await page.locator(".secoes-faixa a").count()).toBe(5);
     expect(await page.locator("header.topo nav.progresso, header.topo .contador, header.topo .trilha").count()).toBe(0);
     expect(((await page.locator("header.topo").innerText()).toLowerCase())).not.toContain("miss");
-    const ordem = await page.evaluate(() => ["#reconhecimento", "#arena-tc", "#perfil"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
+    const ordem = await page.evaluate(() => ["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
     expect([...ordem].sort((a, b) => a - b)).toEqual(ordem);
     expect(await page.locator("#desafio ~ footer, footer").count()).toBeGreaterThan(0);
   });
@@ -112,7 +148,7 @@ test.describe("estrutura e conteúdo", () => {
     await abrir(page);
     const versoes = await page.evaluate(() =>
       [...document.querySelectorAll("link[rel=stylesheet],script[src]")].map((e) => (e.getAttribute("href") || e.getAttribute("src")).split("?v=")[1]));
-    expect(versoes.length).toBeGreaterThanOrEqual(6);
+    expect(versoes.length).toBeGreaterThanOrEqual(4);
     expect(new Set(versoes).size).toBe(1);
     expect(versoes[0]).toBeTruthy();
   });
@@ -152,7 +188,7 @@ test.describe("carregamento", () => {
       const pedidos = [];
       page.on("request", (r) => pedidos.push(r.url()));
       await abrir(page, w);
-      await page.locator(".video-miniatura").scrollIntoViewIfNeeded();
+      await page.locator("#contato").scrollIntoViewIfNeeded();
       await page.waitForTimeout(1500);
       expect(problemas).toEqual([]);
       expect(pedidos.filter((u) => /ana\.webp/.test(u))).toEqual([]);
@@ -192,23 +228,11 @@ test.describe("layout responsivo", () => {
       await abrir(page, w);
       expect(await page.locator(".secoes-topo").isVisible()).toBe(false);
       const alturas = await page.locator(".secoes-faixa a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
-      expect(alturas).toHaveLength(6);
+      expect(alturas).toHaveLength(5);
       alturas.forEach((h) => expect(h).toBeGreaterThanOrEqual(44));
     });
   }
 
-  test("<details> abertos ≥900px e recolhidos abaixo, inclusive ao redimensionar", async ({ page }) => {
-    const abertos = () => page.evaluate(() => [...document.querySelectorAll("details.recolhe")].map((d) => d.open));
-    await abrir(page, 899);
-    expect(await page.locator("details.recolhe").count()).toBe(1); // o estudo de caso do Prumo G3
-    expect((await abertos()).every((x) => x === false)).toBe(true);
-    await page.setViewportSize({ width: 900, height: 800 });
-    await page.waitForTimeout(150);
-    expect((await abertos()).every((x) => x === true)).toBe(true);
-    await page.setViewportSize({ width: 375, height: 800 });
-    await page.waitForTimeout(150);
-    expect((await abertos()).every((x) => x === false)).toBe(true);
-  });
 });
 
 async function alturaTop(page) { return alturaTopo(page); }
@@ -218,7 +242,7 @@ test.describe("âncoras", () => {
     test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, { tag: "@webkit" }, async ({ page }) => {
       await abrir(page, w);
       const hrefs = await page.locator(seletor).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual(["#sobre", "#experiencia", "#projetos", "#api", "#reconhecimento", "#contato"]);
+      expect(hrefs).toEqual(["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"]);
       for (const h of hrefs) {
         await abrir(page, w);
         await page.locator(`${seletor}[href="${h}"]`).click();
@@ -241,136 +265,6 @@ test.describe("âncoras", () => {
       }
     });
   }
-});
-
-test.describe("interações", () => {
-  test("vídeo: miniatura carrega e, sem mouse por cima, nenhum player é carregado", { tag: "@webkit" }, async ({ page }) => {
-    await abrir(page);
-    const mini = page.locator(".video-miniatura");
-    await mini.scrollIntoViewIfNeeded();
-    await expect.poll(() => mini.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
-    await expect(page.locator(".video iframe")).toHaveCount(0);
-    await expect(page.locator("dialog.modal-video")).toHaveCount(0);
-  });
-
-  test("vídeo: clicar abre o modal com o player completo; Esc fecha, para o vídeo e devolve o foco ao botão", { tag: "@webkit" }, async ({ page }) => {
-    await abrir(page);
-    await page.locator(".video-play").scrollIntoViewIfNeeded();
-    await page.locator(".video-play").click();
-    const modal = page.locator("dialog.modal-video");
-    await expect(modal).toHaveAttribute("open", "");
-    const f = modal.locator("iframe");
-    await expect(f).toHaveCount(1);
-    const src = await f.getAttribute("src");
-    expect(src).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/h5PbhC7EE7s\?/);
-    expect(src).toContain("autoplay=1");
-    expect(src, "o vídeo completo abre com som").not.toContain("mute=1");
-    expect((await f.getAttribute("title")).length).toBeGreaterThan(5);
-    await expect(modal.getByRole("button", { name: "Fechar vídeo" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(modal).not.toHaveAttribute("open", "");
-    await expect(modal.locator("iframe")).toHaveCount(0);
-    await expect(page.locator(".video-play")).toBeFocused();
-  });
-
-  test("vídeo: o modal fecha pelo botão × e pelo fundo escuro", async ({ page }) => {
-    await abrir(page);
-    await page.locator(".video-play").scrollIntoViewIfNeeded();
-    const modal = page.locator("dialog.modal-video");
-    await page.locator(".video-play").click();
-    await modal.getByRole("button", { name: "Fechar vídeo" }).click();
-    await expect(modal).not.toHaveAttribute("open", "");
-    await page.locator(".video-play").click();
-    await expect(modal).toHaveAttribute("open", "");
-    await page.mouse.click(5, 5); // fora do conteúdo: fundo escuro do modal
-    await expect(modal).not.toHaveAttribute("open", "");
-  });
-
-  test("vídeo: no mouse, passar por cima roda a prévia muda e sair a remove; o clique abre o modal", { tag: "@webkit" }, async ({ page }) => {
-    await abrir(page, 1366);
-    await page.locator(".video").scrollIntoViewIfNeeded();
-    await page.locator(".video").hover();
-    const previa = page.locator(".video iframe.video-previa");
-    await expect(previa).toHaveCount(1);
-    const src = await previa.getAttribute("src");
-    expect(src).toContain("mute=1");
-    expect(src).toContain("controls=0");
-    await expect(previa).toHaveAttribute("aria-hidden", "true");
-    await page.mouse.move(2, 2);
-    await expect(previa).toHaveCount(0);
-    await page.locator(".video").hover();
-    await expect(previa).toHaveCount(1);
-    await page.locator(".video-play").click();
-    await expect(previa).toHaveCount(0);
-    await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
-  });
-
-  test("depoimento: o link aponta para o post certo do Instagram e o clique abre o Reel num modal vertical", { tag: "@webkit" }, async ({ page }) => {
-    await abrir(page, 1366);
-    const links = await page.locator('a[href*="instagram.com/p/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    expect(links).toEqual(Array(links.length).fill("https://www.instagram.com/p/DMXw4iyOtz7/"));
-    expect(links.length).toBeGreaterThanOrEqual(1);
-    await page.locator(".registro-video").scrollIntoViewIfNeeded();
-    await page.locator(".registro-video").click();
-    const modal = page.locator("dialog.modal-video");
-    await expect(modal).toHaveAttribute("open", "");
-    await expect(modal).toHaveClass(/modal-video-vertical/);
-    expect(await modal.locator("iframe").getAttribute("src")).toBe("https://www.instagram.com/p/DMXw4iyOtz7/embed/");
-    const medida = await modal.evaluate((m) => { const r = m.getBoundingClientRect(); return { dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, centrado: Math.abs((r.left + r.right) / 2 - innerWidth / 2) < 2 }; });
-    expect(medida).toEqual({ dentro: true, centrado: true });
-    await page.keyboard.press("Escape");
-    await expect(modal.locator("iframe")).toHaveCount(0);
-    await expect(page.locator(".registro-video")).toBeFocused();
-  });
-
-  test("vídeo: com reduzir movimento a prévia não roda, mas o modal continua funcionando", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await abrir(page, 1366);
-    await page.locator(".video").scrollIntoViewIfNeeded();
-    await page.locator(".video").hover();
-    await page.waitForTimeout(900);
-    await expect(page.locator(".video iframe")).toHaveCount(0);
-    await page.locator(".video-play").click();
-    await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
-  });
-
-  test.describe("sem mouse (toque)", () => {
-    test.use({ hasTouch: true, isMobile: true });
-    test("depoimento: tocar abre o post do Instagram em outra aba, sem modal", async ({ page }) => {
-      await page.context().route("https://www.instagram.com/**", (rota) => rota.fulfill({ body: "ok", contentType: "text/html" }));
-      await abrir(page, 390);
-      await page.locator(".registro-video").scrollIntoViewIfNeeded();
-      const [aba] = await Promise.all([page.waitForEvent("popup"), page.locator(".registro-video").tap()]);
-      expect(aba.url()).toBe("https://www.instagram.com/p/DMXw4iyOtz7/");
-      await expect(page.locator("dialog.modal-video[open]")).toHaveCount(0);
-    });
-
-    test("vídeo: tocar abre direto o modal, sem prévia", { tag: "@webkit" }, async ({ page }) => {
-      await abrir(page, 390);
-      await page.locator(".video-play").scrollIntoViewIfNeeded();
-      await page.locator(".video-play").tap();
-      await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
-      await expect(page.locator(".video iframe.video-previa")).toHaveCount(0);
-      const medida = await page.locator(".modal-video").evaluate((m) => { const r = m.getBoundingClientRect(); return { cabe: r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight }; });
-      expect(medida.cabe, "modal inteiro dentro da tela").toBe(true);
-    });
-  });
-  test("teclado (375px): Tab alcança o menu, um <summary> e o botão do vídeo, com foco visível", { tag: "@webkit" }, async ({ page }) => {
-    await abrir(page, 375);
-    const achados = { menu: false, summary: false, video: false };
-    for (let i = 0; i < 150 && !(achados.menu && achados.summary && achados.video); i++) {
-      await page.keyboard.press("Tab");
-      const d = await page.evaluate(() => {
-        const e = document.activeElement; const cs = getComputedStyle(e);
-        return { tag: e.tagName, cls: e.className, inFaixa: !!e.closest(".secoes-faixa"), visivel: cs.outlineStyle !== "none" || cs.boxShadow !== "none" };
-      });
-      if (d.inFaixa) { achados.menu = true; expect(d.visivel).toBe(true); }
-      if (d.tag === "SUMMARY") { achados.summary = true; expect(d.visivel).toBe(true); }
-      if (/video-play/.test(d.cls)) { achados.video = true; expect(d.visivel).toBe(true); }
-    }
-    expect(achados).toEqual({ menu: true, summary: true, video: true });
-  });
-
 });
 
 // Contraste WCAG (≥4,5:1) dos pares texto/fundo do DOM.
@@ -396,7 +290,7 @@ test("contraste de texto ≥ 4,5:1", async ({ page }) => {
 });
 
 test.describe("rodada 2", () => {
-  test("alvos de toque ≥44px em 375px (marca, rodapé, faixa, summary, botões)", async ({ page }) => {
+  test("alvos de toque ≥44px em 375px (marca, rodapé, faixa, botões)", async ({ page }) => {
     await abrir(page, 375);
     const pequenos = await page.evaluate(() => {
       const out = [];
@@ -407,17 +301,6 @@ test.describe("rodada 2", () => {
       return out;
     });
     expect(pequenos).toEqual([]);
-  });
-
-  test("0 avisos no console ao abrir o vídeo no modal", async ({ page }) => {
-    const msgs = [];
-    // Avisos gerados DENTRO do iframe do YouTube (ex.: WebGPU do Chromium headless no Windows) não são do site e são ignorados (mensagens de WebGPU sem URL de origem são filtradas por texto).
-    page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/youtube|google|gstatic|ytimg/.test(m.location().url) && !/powerPreference|No available adapters/.test(m.text())) msgs.push(m.text() + " @" + m.location().url); });
-    await abrir(page);
-    await page.locator(".video-play").scrollIntoViewIfNeeded();
-    await page.locator(".video-play").click();
-    await page.waitForTimeout(2500);
-    expect(msgs).toEqual([]);
   });
 
   for (const w of [320, 360, 375, 480]) {

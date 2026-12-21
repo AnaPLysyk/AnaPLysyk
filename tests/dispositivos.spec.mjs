@@ -11,7 +11,7 @@ const PERFIS = [
   { nome: "tablet-768x1024", viewport: { width: 768, height: 1024 }, deviceScaleFactor: 2, toque: true },
 ];
 
-const SECOES = ["#sobre", "#experiencia", "#projetos", "#api", "#reconhecimento", "#contato"];
+const SECOES = ["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"];
 
 // Rola a página inteira para disparar as imagens preguiçosas e as animações de entrada.
 async function rolarAteOFim(page) {
