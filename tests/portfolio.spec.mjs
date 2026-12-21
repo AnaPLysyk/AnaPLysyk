@@ -21,7 +21,6 @@ test.describe("estrutura e conteúdo", () => {
       return ids.filter((x, i) => ids.indexOf(x) !== i);
     });
     expect(dups).toEqual([]);
-    expect(await page.locator("#lista-projetos").count()).toBe(1);
     expect(await page.locator("#projetos").count()).toBe(1);
   });
 
@@ -71,7 +70,7 @@ test.describe("estrutura e conteúdo", () => {
     expect(ordem).toBe("arena-registros-intro");
   });
 
-  test("abertura: LinkedIn e GitHub visíveis na primeira tela, sem missão obrigatória", async ({ page }) => {
+  test("abertura: LinkedIn e GitHub visíveis na primeira tela, sem desafio obrigatório", async ({ page }) => {
     for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto("/index.html");
@@ -80,16 +79,18 @@ test.describe("estrutura e conteúdo", () => {
       await expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/ana-lysyk/");
       await expect(linkedin).toBeInViewport();
       await expect(page.locator(".heroi .acoes a", { hasText: "Ver projetos no GitHub" })).toHaveAttribute("href", "https://github.com/AnaPLysyk");
-      expect(await page.locator('.heroi a[href^="#missao"]').count(), "a abertura não leva às missões").toBe(0);
+      expect(await page.locator('.heroi a[href^="#desafio"]').count(), "a abertura não leva ao desafio").toBe(0);
     }
   });
 
-  test("navegação principal tem 6 itens e o laboratório vem depois do contato", async ({ page }) => {
+  test("navegação principal tem 6 itens, sem Missões nem progresso, e o desafio vem antes do contato", async ({ page }) => {
     await abrir(page);
     expect(await page.locator(".secoes-faixa a").count()).toBe(6);
-    expect(await page.locator("header.topo nav.progresso").count()).toBe(0);
-    const ordem = await page.evaluate(() => ["#perfil", "#missoes"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
-    expect(ordem[0]).toBeLessThan(ordem[1]);
+    expect(await page.locator("header.topo nav.progresso, header.topo .contador, header.topo .trilha").count()).toBe(0);
+    expect(((await page.locator("header.topo").innerText()).toLowerCase())).not.toContain("miss");
+    const ordem = await page.evaluate(() => ["#reconhecimento", "#arena-tc", "#desafio", "#perfil"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
+    expect([...ordem].sort((a, b) => a - b)).toEqual(ordem);
+    expect(await page.locator("#desafio ~ footer, footer").count()).toBeGreaterThan(0);
   });
 
   test("dados estruturados: ProfilePage com Person, LinkedIn e GitHub", async ({ page }) => {
@@ -116,15 +117,12 @@ test.describe("estrutura e conteúdo", () => {
     expect(versoes[0]).toBeTruthy();
   });
 
-  test("trilha 01–04 com nome acessível e navegação rotulada", async ({ page }) => {
+  test("região principal focalizável e atalho para o conteúdo", async ({ page }) => {
     await abrir(page);
-    await expect(page.locator("nav.progresso")).toHaveAttribute("aria-label", /.+/);
-    const rotulos = await page.locator("#trilha a").evaluateAll((as) => as.map((a) => a.getAttribute("aria-label")));
-    expect(rotulos).toHaveLength(4);
-    rotulos.forEach((r, i) => expect(r).toMatch(new RegExp(`^Missão 0${i + 1}: `)));
     await expect(page.locator("main#conteudo")).toHaveAttribute("tabindex", "-1");
-    await expect(page.locator("#missoes")).toHaveAttribute("tabindex", "-1");
+    await expect(page.locator("#desafio")).toHaveAttribute("tabindex", "-1");
     await expect(page.locator('a.pular[href="#conteudo"]')).toHaveCount(1);
+    expect(await page.locator("#missoes, #trilha, #contador, .aviso-missao").count()).toBe(0);
   });
 
   test("texto visível sem termos proibidos nem seção #apresentacoes", async ({ page }) => {
@@ -136,22 +134,17 @@ test.describe("estrutura e conteúdo", () => {
     expect(texto).not.toContain("a detalhar");
   });
 
-  test("texto visível depois da Missão 1 continua sem termos proibidos (exceção documentada: o h4 técnico 'Hipótese a confirmar' do laudo)", async ({ page }) => {
+  test("texto visível durante e depois do desafio continua sem termos proibidos", async ({ page }) => {
     await abrir(page);
-    const n = await page.locator("#casos button").count();
-    for (let i = 0; i < n; i++) {
-      await page.locator("#casos button").nth(i).click();
-      await page.locator(`#caso-${i} .evidencia`).first().click();
-    }
-    // Decisão do coordenador: "Hipótese a confirmar" é um título técnico legítimo de QA; só esse trecho é removido antes da checagem.
-    const texto = (await page.evaluate(() => document.body.innerText)).replace(/Hipótese a confirmar/gi, "").toLowerCase();
+    await page.locator("#desafio-comecar").click();
+    await page.locator('.pedido[data-defeito="nao"]').first().click();
+    await page.locator('.pedido[data-defeito="sim"]').click();
+    const texto = (await page.evaluate(() => document.body.innerText)).toLowerCase();
     for (const t of PROIBIDOS) expect(texto, t).not.toContain(t.toLowerCase());
   });
 
   test("links externos têm rel noopener (inclusive os criados por JavaScript)", async ({ page }) => {
     await abrir(page);
-    await page.locator("#aba-g3").click(); // missão 2 gera links dinamicamente
-    await page.locator("#aba-qa").click();
     await page.waitForTimeout(500); // CI/evidências
     const sem = await page.evaluate(() =>
       [...document.querySelectorAll("a[href]")].filter((a) => /^https?:/.test(a.getAttribute("href")) && !/noopener/.test(a.rel)).map((a) => a.getAttribute("href")));
@@ -388,36 +381,128 @@ test.describe("interações", () => {
     expect(achados).toEqual({ menu: true, summary: true, video: true });
   });
 
-  test("jogo: concluir a Missão 1 atualiza contador e trilha", { tag: "@webkit" }, async ({ page }) => {
+});
+
+test.describe("desafio rápido de QA", () => {
+  const defeito = '.pedido[data-defeito="sim"]';
+  const certo = '.pedido[data-defeito="nao"]';
+
+  test("começa fechado e o botão abre três pedidos, com o foco no primeiro", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
-    const n = await page.locator("#casos button").count();
-    for (let i = 0; i < n; i++) {
-      await page.locator("#casos button").nth(i).click();
-      await page.locator(`#caso-${i} .evidencia`).first().click();
-    }
-    await expect(page.locator("#contador")).toHaveText("1/4");
-    await expect(page.locator("#trilha a[data-feito]")).toHaveCount(1);
-    await expect(page.locator("#trilha a").first()).toHaveAttribute("aria-label", /concluída/);
+    await expect(page.locator("#desafio-jogo")).toBeHidden();
+    await expect(page.locator("#desafio-comecar")).toHaveAttribute("aria-expanded", "false");
+    await page.locator("#desafio-comecar").click();
+    await expect(page.locator("#desafio-jogo")).toBeVisible();
+    await expect(page.locator("#desafio-comecar")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".pedido")).toHaveCount(3);
+    await expect(page.locator(".pedido").first()).toBeFocused();
+    await expect(page.locator(defeito)).toHaveCount(1);
+    await expect(page.locator(defeito)).toContainText("R$ 100,00");
   });
 
-  test("jogo: Missão 4 conclui ao tocar 3 competências", { tag: "@webkit" }, async ({ page }) => {
+  test("resposta errada é gentil e deixa tentar de novo; a certa comemora", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
-    for (const i of [0, 1, 2]) await page.locator(".comp").nth(i).click();
-    await expect(page.locator("#contador")).toHaveText("1/4");
-    await expect(page.locator("#status-4")).toContainText("Missão concluída");
+    await page.locator("#desafio-comecar").click();
+    await page.locator(certo).first().click();
+    await expect(page.locator("#desafio-resultado")).toHaveText("Quase! Olhe de novo.");
+    await expect(page.locator("#desafio-cartao")).toHaveAttribute("data-estado", "erro");
+    await expect(page.locator(".pedido:not(:disabled)")).toHaveCount(2); // continua dando para tentar
+    await expect(page.locator("#desafio-repetir")).toBeHidden();
+    await page.locator(defeito).click();
+    await expect(page.locator("#desafio-resultado")).toContainText("Boa! Você encontrou o bug.");
+    await expect(page.locator("#desafio-cartao")).toHaveAttribute("data-estado", "acerto");
+    await expect(page.locator(defeito)).toHaveClass(/achado/);
+    await expect(page.locator(".pedido:not(:disabled)")).toHaveCount(0);
+    await expect(page.locator("#desafio-repetir")).toBeFocused();
+  });
+
+  test("jogar de novo reinicia e fechar volta à chamada sem perder o foco", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    await page.locator("#desafio-comecar").click();
+    await page.locator(defeito).click();
+    await page.locator("#desafio-repetir").click();
+    await expect(page.locator("#desafio-resultado")).toHaveText("");
+    await expect(page.locator(".pedido:not(:disabled)")).toHaveCount(3);
+    await expect(page.locator("#desafio-cartao")).toHaveAttribute("data-estado", "jogando");
+    await page.locator("#desafio-fechar").click();
+    await expect(page.locator("#desafio-jogo")).toBeHidden();
+    await expect(page.locator("#desafio-comecar")).toBeFocused();
+    await expect(page.locator("#desafio-cartao")).toHaveAttribute("data-estado", "fechado");
+  });
+
+  test("teclado: Enter inicia, Tab chega aos pedidos, Enter escolhe e Esc fecha", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    await page.locator("#desafio-comecar").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".pedido").first()).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".pedido").nth(1)).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#desafio-resultado")).not.toHaveText("");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#desafio-jogo")).toBeHidden();
+  });
+
+  test("o resultado é anunciado (role=status) e o grupo tem a pergunta como nome", async ({ page }) => {
+    await abrir(page);
+    await expect(page.locator("#desafio-resultado")).toHaveAttribute("role", "status");
+    await expect(page.locator("#desafio-pedidos")).toHaveAttribute("aria-labelledby", "desafio-pergunta");
+  });
+
+  for (const w of [360, 390, 768, 1366]) {
+    test(`em ${w}px: cabe na tela, alvos de toque ≥44px e a página continua rolando`, async ({ page }) => {
+      await abrir(page, w);
+      await page.locator("#desafio-comecar").click();
+      await page.locator(defeito).scrollIntoViewIfNeeded();
+      const medida = await page.evaluate(() => ({
+        sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        alvos: [...document.querySelectorAll("#desafio-jogo button")].filter((b) => b.getClientRects().length).map((b) => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)),
+        rolagem: getComputedStyle(document.documentElement).overflowY !== "hidden" && getComputedStyle(document.body).overflowY !== "hidden",
+      }));
+      expect(medida.sobra).toBeLessThanOrEqual(0);
+      expect(medida.alvos.length).toBeGreaterThanOrEqual(4);
+      medida.alvos.forEach((a) => expect(a).toBeGreaterThanOrEqual(43.5));
+      expect(medida.rolagem).toBe(true);
+    });
+  }
+
+  test("com reduzir movimento não há animação nem faíscas", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page);
+    await page.locator("#desafio-comecar").click();
+    await page.locator(defeito).click();
+    await expect(page.locator("#desafio-resultado")).toContainText("Boa!");
+    expect(await page.locator(".faiscas").count()).toBe(0);
+    const duracao = await page.locator(".desafio-mascote").evaluate((e) => parseFloat(getComputedStyle(e).animationDuration));
+    expect(duracao).toBeLessThan(0.01);
+  });
+
+  test("jogar não altera as outras seções nem gera erro no console", async ({ page }) => {
+    const erros = [];
+    page.on("console", (m) => { if (["error", "warning"].includes(m.type())) erros.push(m.text()); });
+    page.on("pageerror", (e) => erros.push(e.message));
+    await abrir(page);
+    const antes = await page.evaluate(() => ["#experiencia", "#projetos", "#api", "#reconhecimento"].map((s) => document.querySelector(s).getBoundingClientRect().height));
+    await page.locator("#desafio-comecar").click();
+    await page.locator(certo).first().click();
+    await page.locator(defeito).click();
+    await page.locator("#desafio-fechar").click();
+    const depois = await page.evaluate(() => ["#experiencia", "#projetos", "#api", "#reconhecimento"].map((s) => document.querySelector(s).getBoundingClientRect().height));
+    expect(depois).toEqual(antes);
+    expect(erros).toEqual([]);
   });
 });
 
-// Contraste WCAG (≥4,5:1) dos pares texto/fundo do DOM. Exceção documentada: .btn-sim[data-off] é um botão
-// desabilitado dentro de uma captura simulada (decorativo) e já existia antes das correções.
-test("contraste de texto ≥ 4,5:1", async ({ page }) => {
+// Contraste WCAG (≥4,5:1) dos pares texto/fundo do DOM.
+test("contraste de texto ≥ 4,5:1 (com o desafio aberto e uma resposta errada)", async ({ page }) => {
   await abrir(page);
+  await page.locator("#desafio-comecar").click();
+  await page.locator('.pedido[data-defeito="nao"]').first().click();
   const falhas = await page.evaluate(() => {
     const lum = (c) => { const a = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
     const out = []; const vistos = new Set();
     document.querySelectorAll("body *").forEach((e) => {
       if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return;
-      if (e.matches(".btn-sim[data-off]")) return;
       const cs = getComputedStyle(e);
       if (cs.display === "none" || cs.visibility === "hidden") return;
       let bg = [5, 7, 13], n = e;
@@ -433,11 +518,11 @@ test("contraste de texto ≥ 4,5:1", async ({ page }) => {
 });
 
 test.describe("rodada 2", () => {
-  test("alvos de toque ≥44px em 375px (marca, trilha, rodapé, faixa, summary, botões)", async ({ page }) => {
+  test("alvos de toque ≥44px em 375px (marca, rodapé, faixa, summary, botões)", async ({ page }) => {
     await abrir(page, 375);
     const pequenos = await page.evaluate(() => {
       const out = [];
-      document.querySelectorAll(".marca, .trilha a, .rodape a, .secoes-faixa a, summary, .topo > .botao-fantasma, .botao, .video-play").forEach((e) => {
+      document.querySelectorAll(".marca, .rodape a, .secoes-faixa a, summary, .topo > .botao-fantasma, .botao, .video-play").forEach((e) => {
         const r = e.getBoundingClientRect(); if (!r.width) return;
         if (r.width < 43.5 || r.height < 43.5) out.push(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 15)}" ${r.width.toFixed(0)}x${r.height.toFixed(0)}`);
       });
@@ -458,18 +543,11 @@ test.describe("rodada 2", () => {
   });
 
   for (const w of [320, 360, 375, 480]) {
-    test(`progresso do laboratório continua visível e LinkedIn acessível em ${w}px`, async ({ page }) => {
+    test(`LinkedIn acessível e sem rolagem horizontal em ${w}px`, async ({ page }) => {
       await abrir(page, w);
       // LinkedIn alcançável em outro ponto da página (resumo, contato e rodapé), mesmo se o botão do header sumir
       const visiveis = await page.locator('a[href*="linkedin.com/in/ana-lysyk"]').evaluateAll((as) => as.filter((a) => a.getClientRects().length > 0).length);
       expect(visiveis).toBeGreaterThanOrEqual(3);
-      // completa a Missão 4 e confere que o progresso aparece sem o contador
-      for (const i of [0, 1, 2]) await page.locator(".comp").nth(i).click();
-      await expect(page.locator("#trilha a[data-feito]")).toHaveCount(1);
-      await expect(page.locator("#trilha a").nth(3)).toHaveAttribute("aria-label", /^Missão 04: .*\(concluída\)$/);
-      await expect(page.locator("#resumo-conquistas")).toHaveText("1/4");
-      const alvo = await page.locator("#trilha a").nth(3).boundingBox();
-      expect(alvo.width).toBeGreaterThanOrEqual(43.5);
       const sw = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(sw).toBeLessThanOrEqual(0);
     });

@@ -126,7 +126,7 @@
 
   // Entrada suave das seções
   if (!reduzido && "IntersectionObserver" in window) {
-    var alvos = document.querySelectorAll(".secao-pf .cabeca, .marco, .premio-capa, .premio-corpo, .g3-caso, .projeto-destaque, .arena-video, .arena-texto");
+    var alvos = document.querySelectorAll(".cabeca, .perfil-corpo, .marco, .premio-capa, .premio-corpo, .g3-caso, .projeto-destaque, .arena-video, .arena-texto");
     var obs = new IntersectionObserver(function (itens) {
       itens.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add("visivel"); obs.unobserve(i.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });

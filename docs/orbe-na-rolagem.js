@@ -4,6 +4,22 @@
 (function () {
   var palco = document.querySelector(".palco-orbe");
   if (!palco) return;
+  // Partículas nas órbitas do mascote: ficam dentro do grupo de cada anel, então giram junto com ele.
+  (function montarParticulasDaOrbe() {
+    var orbitas = [["anel-azul", 232, 58, "#8cc4ff", 8], ["anel-branco", 192, 92, "#aab4cc", 6], ["anel-vermelho", 210, 74, "#ff526c", 7]];
+    orbitas.forEach(function (o, i) {
+      var alvo = document.getElementById(o[0]);
+      if (!alvo) return;
+      var html = "";
+      for (var k = 0; k < o[4]; k++) {
+        var ang = (k / o[4]) * 6.283 + i * .5;
+        var px = Math.cos(ang) * o[1], py = Math.sin(ang) * o[2];
+        html += "<circle class=\"particula\" cx=\"" + px.toFixed(1) + "\" cy=\"" + py.toFixed(1) + "\" r=\"" + (1.4 + (k % 3) * .5) + "\" fill=\"" + o[3] + "\" style=\"animation-delay:-" + ((k * 1.3 + i) % 4.5).toFixed(1) + "s\"/>";
+      }
+      alvo.insertAdjacentHTML("beforeend", html); // acrescenta às elipses do anel, sem apagá-las
+    });
+  })();
+
   var aneis = [
     { no: document.getElementById("anel-azul"), base: -6, velocidade: 0.09 },
     { no: document.getElementById("anel-branco"), base: -59, velocidade: -0.06 },

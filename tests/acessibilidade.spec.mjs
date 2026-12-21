@@ -36,6 +36,22 @@ for (const tela of TELAS) {
   });
 }
 
+test("axe-core com o desafio aberto, após errar e após acertar (celular)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/index.html");
+  await page.waitForLoadState("load");
+  await page.evaluate(() => document.fonts.ready);
+  const analisar = async () => (await new AxeBuilder({ page }).include("#desafio").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze())
+    .violations.map((v) => `${v.id} (${v.impact}): ${v.nodes[0].target.join(" ")}`);
+  await page.locator("#desafio-comecar").click();
+  expect(await analisar()).toEqual([]);
+  await page.locator('.pedido[data-defeito="nao"]').first().click();
+  expect(await analisar()).toEqual([]);
+  await page.locator('.pedido[data-defeito="sim"]').click();
+  await page.waitForTimeout(1200);
+  expect(await analisar()).toEqual([]);
+});
+
 test("hierarquia: um único h1 e nenhum salto de nível de título", async ({ page }) => {
   await page.goto("/index.html");
   const niveis = await page.evaluate(() => [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => Number(h.tagName[1])));

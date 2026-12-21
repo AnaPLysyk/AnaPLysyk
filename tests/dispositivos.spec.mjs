@@ -51,7 +51,7 @@ for (const perfil of PERFIS) {
     test("imagens locais carregam e não ficam deformadas", async ({ page }) => {
       await page.goto("/index.html");
       await rolarAteOFim(page);
-      // as miniaturas da vitrine são criadas por JavaScript com loading=lazy: leva cada imagem à tela e espera carregar
+      // as imagens usam loading=lazy: leva cada imagem à tela e espera carregar
       await page.evaluate(async () => {
         for (const i of document.querySelectorAll('img')) {
           if (!i.currentSrc.startsWith(location.origin) || i.closest('[hidden]')) continue;
@@ -132,9 +132,15 @@ for (const perfil of PERFIS) {
       await page.goto("/index.html");
       await page.waitForLoadState("load");
       await page.waitForTimeout(400);
+      // o foco rola a página; com rolagem suave a distância longa estoura a espera. Aqui interessa o foco, não a animação.
+      await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
       const semFoco = [];
+      let paradas = 0;
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
+        // WebKit com as preferências do Safari só pára em botões (não em links): se a ordem acabar antes de 12 paradas, o foco volta ao body
+        if (await page.evaluate(() => document.activeElement === document.body)) break;
+        paradas++;
         // o foco rola a página com rolagem suave: espera o elemento chegar à tela; se não chegar, a asserção abaixo reporta
         await page.waitForFunction(() => { const r = document.activeElement.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }, null, { timeout: 4000 }).catch(() => {});
         const foco = await page.evaluate(() => {
@@ -150,6 +156,7 @@ for (const perfil of PERFIS) {
         if (!foco.visivel || !foco.naTela) semFoco.push(foco);
       }
       expect(semFoco).toEqual([]);
+      expect(paradas, "o teclado precisa alcançar vários controles").toBeGreaterThanOrEqual(6);
     });
   });
 }

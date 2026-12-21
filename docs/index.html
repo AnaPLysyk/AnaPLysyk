@@ -18,11 +18,11 @@
 <meta property="og:image:alt" content="Mascote do Prumo, com o nome Ana Paula Lysyk">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=20270104">
+<link rel="stylesheet" href="estilo.css?v=20270105">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-21","mainEntity":{"@type":"Person","name":"Ana Paula Lysyk","jobTitle":"Analista de Testes Pleno (QA Automation)","url":"https://anaplysyk.github.io/AnaPLysyk/","image":"https://anaplysyk.github.io/AnaPLysyk/img/ana-perfil.webp","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}}
 </script>
-<link rel="stylesheet" href="arena-tc.css?v=20270104">
+<link rel="stylesheet" href="arena-tc.css?v=20270105">
 </head>
 <body>
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -370,6 +370,30 @@
   </div>
 </section>
 
+<!-- ============ DESAFIO RÁPIDO (OPCIONAL) ============ -->
+<section class="desafio" id="desafio" aria-labelledby="t-desafio" tabindex="-1">
+  <div class="desafio-cartao" id="desafio-cartao" data-estado="fechado">
+    <img class="desafio-mascote" src="img/mascote.webp" alt="" width="96" height="96" loading="lazy" decoding="async">
+    <div class="desafio-chamada">
+      <h2 id="t-desafio">Desafio rápido de QA</h2>
+      <p>Quer brincar de QA? Encontre o pequeno bug neste cenário.</p>
+      <button type="button" class="botao" id="desafio-comecar" aria-expanded="false" aria-controls="desafio-jogo">Começar desafio</button>
+      <div class="desafio-fala">
+        <p class="desafio-resultado" id="desafio-resultado" role="status"></p>
+        <button type="button" class="botao" id="desafio-repetir" hidden>Jogar de novo</button>
+      </div>
+      <noscript><p class="desafio-nota">O desafio precisa de JavaScript. O restante da página funciona sem ele.</p></noscript>
+    </div>
+    <div class="desafio-jogo" id="desafio-jogo" hidden>
+      <div class="desafio-topo">
+        <p class="desafio-pergunta" id="desafio-pergunta">Cupom de 10% só acima de R$ 100,00. Qual pedido tem o bug?</p>
+        <button type="button" class="botao-fantasma" id="desafio-fechar">Fechar</button>
+      </div>
+      <div class="desafio-pedidos" id="desafio-pedidos" role="group" aria-labelledby="desafio-pergunta"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTATO ============ -->
 <section class="perfil" id="perfil" aria-label="Contato" tabindex="-1">
   <span id="contato"></span>
@@ -384,151 +408,17 @@
     </p>
   </div>
 </section>
-
-<!-- ============ LABORATÓRIO (OPCIONAL) ============ -->
-<div class="faixa-missoes" id="missoes" tabindex="-1">
-  <div class="cabeca">
-    <p class="rotulo">Opcional · para quem quiser explorar</p>
-    <h2>Laboratório <em>interativo</em></h2>
-    <p class="lead">Quatro desafios curtos, de cerca de dois minutos, sobre investigação de bugs, projetos, método e trajetória. Não é necessário concluí-los para avaliar o portfólio; o progresso fica só neste navegador.</p>
-    <noscript><p class="aviso">O laboratório precisa de JavaScript. O restante da página funciona sem ele.</p></noscript>
-  </div>
-  <nav class="progresso" aria-label="Missões e progresso">
-    <ol class="trilha" id="trilha" style="--pct:0">
-      <li><a href="#missao-1" data-passo="1" aria-label="Missão 01: Bug"><i aria-hidden="true">01</i><span>Bug</span></a></li>
-      <li><a href="#missao-2" data-passo="2" aria-label="Missão 02: Projetos"><i aria-hidden="true">02</i><span>Projetos</span></a></li>
-      <li><a href="#missao-3" data-passo="3" aria-label="Missão 03: Método"><i aria-hidden="true">03</i><span>Método</span></a></li>
-      <li><a href="#missao-4" data-passo="4" aria-label="Missão 04: Trajetória"><i aria-hidden="true">04</i><span>Trajetória</span></a></li>
-    </ol>
-    <span class="contador" id="contador" aria-live="polite"><b>0</b>/4</span>
-  </nav>
-</div>
-
-<!-- ============ MISSÃO 01 ============ -->
-<section class="missao" id="missao-1" data-num="01" aria-labelledby="t1">
-  <div class="cabeca">
-    <p class="rotulo">Missão 01 · investigação</p>
-    <h2 id="t1">Encontre o <em>bug</em></h2>
-    <p class="lead">Um requisito, três evidências. Marque a que mostra o defeito.</p>
-  </div>
-  <div class="casos" id="casos" role="tablist" aria-label="Casos da investigação"></div>
-  <div id="rodadas" class="rodadas"></div>
-  <p class="proxima"><a href="#missao-2">Próxima missão: projetos <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ MISSÃO 02 ============ -->
-<section class="missao" id="missao-2" data-num="02" aria-labelledby="t2">
-  <div class="cabeca">
-    <p class="rotulo">Missão 02 · produtos</p>
-    <h2 id="t2">Conheça meus <em>projetos</em></h2>
-    <p class="lead">Código privado: só material público e dados fictícios.</p>
-  </div>
-
-  <div class="vitrine" id="vitrine">
-    <div class="palco" id="palco">
-      <div class="moldura" id="moldura" data-tipo="app">
-        <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i><span id="moldura-titulo">Prumo QA</span></div>
-        <div class="moldura-tela">
-          <img id="vitrine-img" alt="" width="1280" height="800" decoding="async">
-        </div>
-      </div>
-      <div class="miniaturas" id="miniaturas" role="group" aria-label="Telas do projeto"></div>
-    </div>
-
-    <div class="info">
-      <div class="projetos" id="lista-projetos" role="tablist" aria-label="Projetos" aria-orientation="vertical">
-        <button role="tab" id="aba-qa" aria-controls="painel-info" aria-selected="true" data-projeto="qa"><b>Prumo QA</b><span>gestão e automação de testes</span></button>
-        <button role="tab" id="aba-g3" aria-controls="painel-info" aria-selected="false" tabindex="-1" data-projeto="g3"><b>Prumo G3</b><span>criação e publicação de sites</span></button>
-      </div>
-      <div class="painel-info" id="painel-info" role="tabpanel" aria-labelledby="aba-qa">
-        <p class="resumo" id="resumo"></p>
-        <div class="facetas" id="facetas" role="tablist" aria-label="Aspecto do projeto">
-          <button role="tab" aria-selected="true" id="faceta-desafio" aria-controls="faceta-texto" data-faceta="desafio">Problema</button>
-          <button role="tab" aria-selected="false" tabindex="-1" id="faceta-construcao" aria-controls="faceta-texto" data-faceta="construcao">O que fiz</button>
-          <button role="tab" aria-selected="false" tabindex="-1" id="faceta-testes" aria-controls="faceta-texto" data-faceta="testes">Como testei</button>
-          <button role="tab" aria-selected="false" tabindex="-1" id="faceta-tecnologias" aria-controls="faceta-texto" data-faceta="tecnologias">Ferramentas</button>
-        </div>
-        <div class="faceta-texto" id="faceta-texto" role="tabpanel" aria-live="polite"></div>
-        <p class="links" id="links-projeto"></p>
-      </div>
-    </div>
-  </div>
-  <p class="proxima"><a href="#missao-3">Próxima missão: método <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ MISSÃO 03 ============ -->
-<section class="missao" id="missao-3" data-num="03" aria-labelledby="t3">
-  <div class="cabeca">
-    <p class="rotulo">Missão 03 · método</p>
-    <h2 id="t3">Como eu <em>trabalho</em></h2>
-    <p class="lead">Do requisito à validação, em oito etapas, com o cupom BEMVINDO.</p>
-  </div>
-  <div class="rota" id="rota">
-    <svg class="rota-fio" id="rota-fio" aria-hidden="true" focusable="false"></svg>
-    <ol class="rota-nos" id="fluxo"></ol>
-  </div>
-  <div class="etapa" id="etapa" aria-live="polite"><div class="etapa-vazio"><img src="img/mascote.webp" alt="" width="56" height="56"><p>Escolha uma etapa para ver o exemplo.</p></div></div>
-  <p class="status" id="status-3" aria-live="polite"></p>
-  <p class="proxima"><a href="#missao-4">Próxima missão: trajetória <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ MISSÃO 04 ============ -->
-<section class="missao" id="missao-4" data-num="04" aria-labelledby="t4">
-  <div class="cabeca">
-    <p class="rotulo">Missão 04 · trajetória</p>
-    <h2 id="t4">Minha <em>trajetória</em></h2>
-  </div>
-  <div class="trajetoria">
-    <div class="historia">
-      <p class="destaque">Das vendas e do suporte técnico ao <em>trabalho de QA</em>.</p>
-      <p class="links">
-        <a href="#experiencia">Ver a experiência completa</a>
-        <a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a>
-      </p>
-    </div>
-    <div class="pilha" id="pilha">
-      <p class="pilha-dica">Toque em 3 competências para concluir a missão</p>
-      <div class="faixas">
-        <div class="faixa" style="--i:0"><span class="faixa-nome">Interface</span>
-          <button type="button" class="comp" data-comp="0">Automação E2E e de interface</button></div>
-        <div class="faixa" style="--i:1"><span class="faixa-nome">API</span>
-          <button type="button" class="comp" data-comp="1">Testes de API e contratos</button></div>
-        <div class="faixa" style="--i:2"><span class="faixa-nome">Banco de dados</span>
-          <button type="button" class="comp" data-comp="2">Dados</button></div>
-        <div class="atravessa" role="group" aria-label="Práticas que atravessam todas as camadas">
-          <span class="faixa-nome">Em todas as camadas</span>
-          <button type="button" class="comp" data-comp="3">Funcionais, regressivos e E2E</button>
-          <button type="button" class="comp" data-comp="4">CI/CD</button>
-          <button type="button" class="comp" data-comp="5">Rastreabilidade e defeitos</button>
-        </div>
-      </div>
-      <div class="leitura" id="leitura" aria-live="polite"></div>
-    </div>
-  </div>
-  <p class="status" id="status-4" aria-live="polite"></p>
-  <p class="proxima"><a href="#perfil">Voltar ao contato <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ CONQUISTAS ============ -->
-<section class="secao-pf conquistas-lab" aria-label="Conquistas do laboratório">
-  <div class="conquistas-bloco">
-    <h3 class="rotulo">Conquistas do laboratório <span id="resumo-conquistas" aria-live="polite"></span></h3>
-    <ul class="conquistas" id="conquistas"></ul>
-    <button class="botao-fantasma" id="reiniciar" type="button">Reiniciar missões</button>
-  </div>
-</section>
 </main>
 
-<div class="aviso-missao" id="aviso-missao" role="status" aria-live="polite" hidden></div>
 <footer class="rodape">
   <p><span>© Ana Paula Lysyk</span><span>Exemplos fictícios</span></p>
   <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">GitHub</a><a href="https://prumo-qa-docs.onrender.com/manual.html" rel="noopener noreferrer">Prumo QA (documentação)</a><a href="https://prumog3.onrender.com" rel="noopener noreferrer">Prumo G3</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright" rel="noopener noreferrer">API de testes</a></p>
 </footer>
-<script src="ceu.js?v=20270104"></script>
-<script src="jogo.js?v=20270104"></script>
-<script src="api-simulada.js?v=20270104"></script>
-<script src="api-evidencias.js?v=20270104"></script>
-<script src="portfolio.js?v=20270104"></script>
-<script src="orbe-na-rolagem.js?v=20270104"></script>
+<script src="ceu.js?v=20270105"></script>
+<script src="desafio.js?v=20270105"></script>
+<script src="api-simulada.js?v=20270105"></script>
+<script src="api-evidencias.js?v=20270105"></script>
+<script src="portfolio.js?v=20270105"></script>
+<script src="orbe-na-rolagem.js?v=20270105"></script>
 </body>
 </html>
