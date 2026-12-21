@@ -87,9 +87,15 @@ function desenharAsteroide(ctx, corpo, cx, cy) {
   ctx.beginPath(); ctx.arc(cx + r * .3, cy + r * .3, r * .13, 0, VOLTA); ctx.fill();
 }
 
+function desenharSombra(ctx, corpo, cx) {
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.beginPath(); ctx.ellipse(cx, jogo.chao + 4, corpo.raio * .95, corpo.raio * .16, 0, 0, VOLTA); ctx.fill();
+}
+
 export function desenharObstaculo(ctx, obstaculo) {
   obstaculo.corpos.forEach((corpo) => {
     const c = centro(obstaculo, corpo);
+    desenharSombra(ctx, corpo, c.x);
     if (corpo.tipo === "planeta") desenharPlaneta(ctx, corpo, c.x, c.y);
     else desenharAsteroide(ctx, corpo, c.x, c.y);
   });

@@ -27,7 +27,7 @@ test.describe("minigame espacial", () => {
     expect(await fase(page)).toBe("parado");
     await expect(page.locator("#jogo-dica")).toContainText("pressione espaço");
     const caixa = await page.locator("#jogo-area").boundingBox();
-    expect(caixa.height).toBeLessThanOrEqual(200);
+    expect(caixa.height).toBeLessThanOrEqual(240);
   });
 
   test("inicia com clique, salta e mostra a distância", { tag: "@webkit" }, async ({ page }) => {

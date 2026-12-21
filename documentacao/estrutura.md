@@ -43,7 +43,7 @@ docs/
 | `partida.js` | Iniciar, saltar, pausar, colidir e terminar |
 | `laco.js` | Laço de animação, ativo só com a faixa visível |
 | `desenho.js` | Compõe o quadro |
-| `cenario.js` | Estrelas, horizonte e marcas do chão |
+| `cenario.js` | Faixas do chão em perspectiva |
 | `obstaculos.js` | Asteroides e planetas: criação, colisão e desenho |
 | `personagem.js` | Mascote e sombra |
 | `explosao.js` | Partículas e anéis da colisão |

@@ -1,7 +1,6 @@
 import { jogo, reduzido } from "./estado.js";
 import { novoObstaculo, precisaDeNovoObstaculo, colidiu } from "./obstaculos.js";
 import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js";
-import { moverEstrelas } from "./cenario.js";
 import { desenhar } from "./desenho.js";
 import { ligarLaco, esquecerQuadro } from "./laco.js";
 import { definirFase, avisarNivel, anunciar, mostrarDica, mostrarDistancia, mostrarBotaoPausa, mostrarFim, botaoPausa, painelFim } from "./interface.js";
@@ -109,7 +108,6 @@ export function atualizar(dt) {
     atualizarJogador(dt);
     atualizarObstaculos(dt);
   }
-  if (!reduzido.matches || jogo.fase === "jogando") moverEstrelas(dt, jogo.fase === "jogando" ? jogo.velocidade : 28);
   atualizarExplosao(dt);
   if (jogo.fase === "explodindo" && jogo.relogio - jogo.explodiuEm > (reduzido.matches ? .25 : .9)) terminar();
 }
