@@ -124,8 +124,8 @@ test.describe("minigame espacial", () => {
         corpos: [{ tipo, deslocamento: 0, raio, altura: alturaDoCorpo, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" }]
       });
       jogo.y = jogo.chao - jogo.tam / 2; jogo.vy = 0;
-      const acima = montar("buraco-negro", raio * 2.5, jogo.tam / 2 + jogo.salto * .6);
-      const abaixo = montar("buraco-negro", raio * 2.5, jogo.tam / 2 - 1);
+      const acima = montar("buraco-negro", raio * 1.2, jogo.tam / 2 + jogo.salto * .3);
+      const abaixo = montar("buraco-negro", raio * 1.2, jogo.tam / 2 - 1);
       const branco = montar("buraco-branco", 0, jogo.tam / 2 + (jogo.chao - jogo.tam / 2 - jogo.y));
       return { paraCima: puxaoDoBuracoNegro(acima) < 0, longe: puxaoDoBuracoNegro(montar("buraco-negro", raio * 30, jogo.tam / 2)) === 0, semPuxaoDoBranco: puxaoDoBuracoNegro(branco) === 0, atravessa: atravessouBuracoBranco(branco), naoExplode: colidiu(branco), abaixoDefinido: typeof puxaoDoBuracoNegro(abaixo) === "number" };
     });
@@ -145,6 +145,21 @@ test.describe("minigame espacial", () => {
     expect(depois.fase).toBe("jogando");
     expect(depois.ganho).toBeGreaterThanOrEqual(30);
     expect(depois.adianteRestou).toBe(false);
+  });
+
+  test("nenhum grupo de obstáculos é largo demais para um salto, mesmo no nível mais alto", async ({ page }) => {
+    await abrir(page);
+    const sobra = await page.evaluate(async () => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      const { novoObstaculo, distanciaMinima } = await import("/modulos/minigame/obstaculos.js");
+      jogo.nivel = 20;
+      jogo.velocidade = Math.max(240, jogo.largura * .3) * (1 + .14 * 19 + .12 * 11);
+      const janela = jogo.velocidade * 2 * jogo.impulso / jogo.gravidade;
+      const grupos = Array.from({ length: 800 }, () => novoObstaculo());
+      return { maiorGrupo: Math.max(...grupos.map((g) => g.corpos.length > 1 ? g.largura : 0)) / janela, menorFolga: Math.min(...grupos.map((g) => g.folga)) };
+    });
+    expect(sobra.maiorGrupo).toBeLessThanOrEqual(.45);
+    expect(sobra.menorFolga).toBeGreaterThanOrEqual(.7);
   });
 
   test("Enter inicia e salta, sem foco na faixa, enquanto ela está na tela", async ({ page }) => {

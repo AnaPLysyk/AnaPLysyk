@@ -1,7 +1,7 @@
 import { AZUL, ROSA, VIOLETA, BRANCO, VOLTA } from "./cores.js";
 import { jogo } from "./estado.js";
 
-const ALCANCE_DO_PUXAO = 4.5;
+const ALCANCE_DO_PUXAO = 3.2;
 const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "buraco-branco", "telescopio"];
 const NIVEIS_DO_VOO = [{ nome: "baixo", alcance: .12 }, { nome: "meio", alcance: .4 }, { nome: "alto", alcance: .6 }];
 
@@ -50,14 +50,17 @@ export function novoObstaculo() {
   } else {
     corpos = [novoCorpo("cristal", 0, r * 1.1)];
   }
+  const janelaDoSalto = jogo.velocidade * 2 * jogo.impulso / jogo.gravidade;
+  const larguraDoGrupo = corpos[corpos.length - 1].deslocamento + corpos[corpos.length - 1].raio * 2;
+  if (corpos.length > 1 && larguraDoGrupo > janelaDoSalto * .45) corpos = [corpos[0]];
   const ultimo = corpos[corpos.length - 1];
   return { x: jogo.largura + 40, corpos, largura: ultimo.deslocamento + ultimo.raio * 2, folga: folgaDaVez() };
 }
 
 function folgaDaVez() {
   if (jogo.nivel < 10) return Math.max(1, 1.35 - .045 * (jogo.nivel - 1));
-  const piso = Math.max(.35, .62 - .04 * (jogo.nivel - 10));
-  return piso + Math.random() * (.95 - piso);
+  const piso = Math.max(.7, .85 - .015 * (jogo.nivel - 10));
+  return piso + Math.random() * (1.1 - piso);
 }
 
 export function distanciaMinima(folga) {
@@ -77,7 +80,7 @@ function centro(obstaculo, corpo) {
 }
 
 export function colidiu(obstaculo) {
-  return obstaculo.corpos.some((corpo) => corpo.tipo !== "buraco-branco" && estaPerto(obstaculo, corpo, corpo.raio * .72 + jogo.tam * .3));
+  return obstaculo.corpos.some((corpo) => corpo.tipo !== "buraco-branco" && estaPerto(obstaculo, corpo, corpo.raio * (corpo.tipo === "buraco-negro" ? .5 : .62) + jogo.tam * .26));
 }
 
 function estaPerto(obstaculo, corpo, alcance) {
@@ -98,7 +101,7 @@ export function puxaoDoBuracoNegro(obstaculo) {
     const alcance = corpo.raio * ALCANCE_DO_PUXAO;
     const distancia = Math.hypot(dx, dy);
     if (distancia >= alcance) return;
-    puxao += Math.sign(dy) * jogo.gravidade * 1.1 * (1 - distancia / alcance);
+    puxao += Math.sign(dy) * jogo.gravidade * .3 * (1 - distancia / alcance);
   });
   return puxao;
 }
@@ -245,19 +248,27 @@ function desenharBuracoBranco(ctx, corpo, cx, cy) {
 function desenharTelescopio(ctx, corpo, cx, cy) {
   const r = corpo.raio;
   ctx.save();
-  ctx.translate(cx, cy); ctx.rotate(Math.sin(jogo.relogio * .8 + corpo.fase) * .12);
-  ctx.fillStyle = "#6b7392";
-  ctx.fillRect(-r * 1.5, r * .95, r * 3, r * .22);
-  ctx.fillStyle = "#2a3150";
-  ctx.fillRect(-r * .1, -r * .2, r * .2, r * 1.2);
-  ctx.fillStyle = "#e2b64a";
-  ctx.strokeStyle = "#8a6a1c"; ctx.lineWidth = 1;
-  [[-.5, -.9], [.5, -.9], [-1, 0], [0, 0], [1, 0], [-.5, .9], [.5, .9]].forEach(([dx, dy]) => {
+  ctx.translate(cx, cy); ctx.scale(1.6, 1.6);
+  // escudo solar em camadas, embaixo do espelho
+  for (let i = 2; i >= 0; i--) {
+    const y = r * (.55 + i * .22);
+    ctx.fillStyle = `rgba(${i === 0 ? "170,180,230" : "120,130,190"},.9)`;
+    ctx.strokeStyle = "rgba(235,245,255,.7)"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-r * 1.7, y); ctx.lineTo(0, y - r * .3); ctx.lineTo(r * 1.7, y); ctx.lineTo(0, y + r * .3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  // espelho dourado de hexágonos
+  const ouro = ctx.createLinearGradient(0, -r * 1.1, 0, r * .5);
+  ouro.addColorStop(0, "#ffe9a8"); ouro.addColorStop(1, "#d9a63a");
+  ctx.fillStyle = ouro; ctx.strokeStyle = "#fff3cf"; ctx.lineWidth = 1;
+  const lado = r * .36;
+  [[0, 0], ...Array.from({ length: 6 }, (_, i) => [Math.cos(i * VOLTA / 6) * lado * 1.75, Math.sin(i * VOLTA / 6) * lado * 1.75])].forEach(([dx, dy]) => {
     ctx.beginPath();
     for (let i = 0; i < 6; i++) {
-      const a = Math.PI / 6 + (i / 6) * VOLTA;
-      const px = dx * r * .7 + Math.cos(a) * r * .4;
-      const py = dy * r * .67 + Math.sin(a) * r * .4 - r * .35;
+      const ang = (i / 6) * VOLTA;
+      const px = dx + Math.cos(ang) * lado;
+      const py = dy - r * .3 + Math.sin(ang) * lado;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.closePath(); ctx.fill(); ctx.stroke();
