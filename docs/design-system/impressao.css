@@ -12,3 +12,5 @@ html,body{background:#05070d!important;-webkit-print-color-adjust:exact;print-co
 a{color:var(--azul-2)}
 .secao-pf{padding-top:2.5rem;padding-bottom:2.5rem}
 .contato{padding-top:3rem;padding-bottom:2rem}
+.acoes{display:none!important}
+.so-impressao{display:block;margin:1rem 0 0;max-width:none;font-size:.95rem;color:var(--suave)}

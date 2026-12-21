@@ -1,18 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-escuro.svg?v=ceu-prumo-qa">
-  <img src="assets/banner-claro.svg?v=ceu-prumo-qa" alt="Ana Paula Lysyk, Analista de Testes Pleno e QA Automation. Marca Prumo." width="100%">
+  <img src="assets/banner-claro.svg?v=ceu-prumo-qa" alt="Ana Paula Lysyk, Analista de Testes e QA Automation. Marca Prumo." width="100%">
 </picture>
 
 # Ana Paula Lysyk
-**Analista de Testes Pleno · QA Automation**
+**Analista de Testes · QA Automation**
 
 Sou analista de testes. Faço testes funcionais, de regressão, de API e automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.
 
 No dia a dia uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.
 
 Também desenvolvo projetos próprios, como o **Prumo QA** e o **Prumo G3**, para aplicar o que sei na prática.
-
-Procuro oportunidades como **QA Pleno / QA Automation**, inclusive remotas.
 
 **[▶ Ver o portfólio](https://anaplysyk.github.io/AnaPLysyk/)**: experiência, projetos e contato.
 

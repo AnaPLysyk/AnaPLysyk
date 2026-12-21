@@ -38,3 +38,4 @@ h1{margin-bottom:.5rem}
 .acoes{margin-top:.6rem}
 }
 @media (prefers-reduced-motion:reduce){.rolar span{animation:none}}
+.so-impressao{display:none}
