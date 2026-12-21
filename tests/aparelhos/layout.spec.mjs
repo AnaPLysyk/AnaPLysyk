@@ -35,7 +35,7 @@ porAparelho(({ aparelho, largura }) => {
       return { sobre: contar("#sobre"), competencias: contar(".competencias"), experiencia: contar("#experiencia .marco"), projetos: contar(".projetos-lista"), contato: contar(".contato-lista") };
     });
     const esperadas = {
-      sobre: largura <= 720 && !aparelho.paisagem ? 1 : 2,
+      sobre: 1,
       competencias: largura <= 720 ? 1 : largura <= 1100 ? 2 : 3,
       experiencia: largura <= 720 ? 1 : 2,
       projetos: largura <= 1100 ? 1 : 2,
@@ -45,26 +45,22 @@ porAparelho(({ aparelho, largura }) => {
     if (largura <= 480) expect(colunas.contato).toBe(1);
   });
 
-  test("retrato fica dentro da tela e sem deformar", async ({ page }) => {
+  test("foto da abertura fica dentro da tela, quadrada e sem deformar", async ({ page }) => {
     await abrirPagina(page);
     await esperarImagens(page);
-    const retrato = await page.evaluate(() => {
-      const imagem = document.getElementById("retrato-img");
+    const foto = await page.evaluate(() => {
+      const imagem = document.getElementById("foto-ana");
       const caixa = imagem.getBoundingClientRect();
-      const figura = document.getElementById("retrato").getBoundingClientRect();
       return {
         carregou: imagem.complete && imagem.naturalWidth > 0,
         proporcao: caixa.width / caixa.height,
         encaixe: getComputedStyle(imagem).objectFit,
-        dentroDaFigura: caixa.left >= figura.left - 1 && caixa.right <= figura.right + 1,
         dentroDaTela: caixa.left >= 0 && caixa.right <= window.innerWidth,
       };
     });
-    expect(retrato.carregou).toBe(true);
-    expect(retrato.proporcao).toBeCloseTo(4 / 5, 1);
-    expect(retrato.encaixe).toBe("cover");
-    expect(retrato.dentroDaFigura).toBe(true);
-    expect(retrato.dentroDaTela).toBe(true);
+    expect(foto.carregou).toBe(true);
+    expect(foto.proporcao).toBeCloseTo(1, 1);
+    expect(foto.encaixe).toBe("cover");
+    expect(foto.dentroDaTela).toBe(true);
   });
-
 });

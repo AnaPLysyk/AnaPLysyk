@@ -1,16 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { abrir } from "../suporte/abrir.mjs";
 
-test("Sobre mim mostra o retrato da Ana ao lado do texto, sem deformar", { tag: "@webkit" }, async ({ page }) => {
+test("Sobre mostra só o texto, em uma coluna de leitura", { tag: "@webkit" }, async ({ page }) => {
   await abrir(page, 1366);
-  const foto = page.locator("#retrato-img");
-  await foto.scrollIntoViewIfNeeded();
-  await expect(foto).toHaveAttribute("src", "img/ana-perfil.webp");
-  await expect(foto).toHaveAttribute("alt", /Ana Paula Lysyk/);
-  await page.waitForFunction(() => document.querySelector("#retrato-img").complete);
-  const medida = await page.evaluate(() => {
-    const i = document.querySelector("#retrato-img"), c = i.getBoundingClientRect(), t = document.querySelector(".sobre-corpo").getBoundingClientRect();
-    return { carregou: i.naturalWidth > 0, objectFit: getComputedStyle(i).objectFit, fotoAEsquerda: c.right <= t.left };
-  });
-  expect(medida).toEqual({ carregou: true, objectFit: "cover", fotoAEsquerda: true });
+  await expect(page.locator("#sobre img")).toHaveCount(0);
+  const largura = await page.locator("#sobre .sobre-corpo").evaluate((e) => e.getBoundingClientRect().width);
+  expect(largura).toBeLessThanOrEqual(42 * 16 + 1);
 });

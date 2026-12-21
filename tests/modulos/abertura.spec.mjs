@@ -22,3 +22,22 @@ for (const w of [320, 375, 768, 1024, 1101, 1150, 1199, 1284, 1440]) {
     expect(eyebrow).toBeGreaterThanOrEqual(topo);
   });
 }
+
+test("abertura mostra a foto da Ana sem moldura, ao lado do texto no desktop e acima dele no celular", { tag: "@webkit" }, async ({ page }) => {
+  await abrir(page, 1366);
+  const foto = page.locator("#foto-ana");
+  await expect(foto).toHaveAttribute("src", "img/ana-perfil.webp");
+  await expect(foto).toHaveAttribute("alt", /Ana Paula Lysyk/);
+  await page.waitForFunction(() => document.getElementById("foto-ana").complete);
+  const desktop = await page.evaluate(() => {
+    const f = document.getElementById("foto-ana").getBoundingClientRect(), t = document.querySelector(".heroi-texto").getBoundingClientRect();
+    return { carregou: document.getElementById("foto-ana").naturalWidth > 0, aDireita: f.left >= t.right, noPrimeiroPlano: f.top >= 0 && f.bottom <= innerHeight };
+  });
+  expect(desktop).toEqual({ carregou: true, aDireita: true, noPrimeiroPlano: true });
+  await abrir(page, 390);
+  const celular = await page.evaluate(() => {
+    const f = document.getElementById("foto-ana").getBoundingClientRect(), t = document.querySelector(".heroi-texto").getBoundingClientRect();
+    return { acima: f.bottom <= t.top + 1, dentroDaTela: f.left >= 0 && f.right <= innerWidth };
+  });
+  expect(celular).toEqual({ acima: true, dentroDaTela: true });
+});

@@ -1,5 +1,5 @@
 const palco = document.querySelector(".palco-orbe");
-const topo = document.querySelector(".topo");
+const foto = document.querySelector(".heroi-foto");
 const mascote = document.getElementById("mascote-orbe");
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
 const aneis = [
@@ -25,8 +25,9 @@ function atualizar() {
   const progresso = entre(rolagem / (altura * .85), 0, 1);
   const suave = progresso * progresso * (3 - 2 * progresso);
 
-  const heroiX = estreita ? largura / 2 : largura * .73;
-  const heroiY = estreita ? (topo ? topo.getBoundingClientRect().bottom : 72) + 14 + alturaOrbe / 2 : (altura + 64) / 2;
+  const caixa = foto.getBoundingClientRect();
+  const heroiX = caixa.left + caixa.width / 2;
+  const heroiY = caixa.top + caixa.height / 2;
   const passeioX = largura * (.5 + (estreita ? .2 : .26) * Math.sin(rolagem / 1100));
   const passeioY = altura * (.52 + .05 * Math.cos(rolagem / 800));
 
