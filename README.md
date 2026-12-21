@@ -6,7 +6,7 @@
 # Ana Paula Lysyk
 **Analista de Testes Pleno · QA Automation**
 
-Sou analista de testes. Faço testes funcionais, regressivos, de API e automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.
+Sou analista de testes. Faço testes funcionais, de regressão, de API e automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.
 
 No dia a dia uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase.
 

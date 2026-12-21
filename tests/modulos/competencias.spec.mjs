@@ -14,7 +14,7 @@ test("competências: seis itens, cada um com ícone, título e descrição", asy
 
 test("competências: seis categorias técnicas e a IA como apoio, de forma discreta e com validação humana", async ({ page }) => {
   await abrir(page);
-  await expect(page.locator("#competencias .competencias li b")).toHaveText(["Automação", "API", "Banco de dados", "Qualidade", "Ferramentas", "CI/CD"]);
+  await expect(page.locator("#competencias .competencias li b")).toHaveText(["Automação", "API", "Banco de dados", "Testes", "Ferramentas", "CI/CD"]);
   const ia = page.locator("#competencias .competencia-ia");
   await expect(ia).toContainText("IA como apoio");
   await expect(ia.locator("h3, li")).toHaveCount(0);
