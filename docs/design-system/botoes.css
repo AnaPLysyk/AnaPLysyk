@@ -1,0 +1,6 @@
+.botao,.botao-fantasma{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.2rem;border:0;border-radius:var(--raio-btn);text-decoration:none;font-weight:600;font-size:.95rem}
+.botao{color:#04101f;background:var(--azul);transition:background .25s}
+.botao:hover{color:#04101f;background:var(--azul-2)}
+.botao-fantasma{background:rgba(5,7,13,.55);color:var(--texto);box-shadow:inset 0 0 0 1px var(--linha-forte);transition:box-shadow .25s,background .25s,color .25s}
+.botao-fantasma:hover{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--azul-2);color:#fff}
+@media (max-width:720px){.botao-fantasma{min-height:2.75rem}}

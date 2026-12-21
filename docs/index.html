@@ -17,8 +17,26 @@
 <meta property="og:image" content="https://anaplysyk.github.io/AnaPLysyk/img/og.png">
 <meta property="og:image:alt" content="Mascote do Prumo, com o nome Ana Paula Lysyk">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=20270106">
+<link rel="preload" href="design-system/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design-system/fontes.css?v=20270107">
+<link rel="stylesheet" href="design-system/tokens.css?v=20270107">
+<link rel="stylesheet" href="design-system/base.css?v=20270107">
+<link rel="stylesheet" href="design-system/tipografia.css?v=20270107">
+<link rel="stylesheet" href="design-system/botoes.css?v=20270107">
+<link rel="stylesheet" href="design-system/acessibilidade.css?v=20270107">
+<link rel="stylesheet" href="design-system/movimento.css?v=20270107">
+<link rel="stylesheet" href="design-system/secao.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/fundo-espacial/fundo-espacial.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/orbe/orbe.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/topo/topo.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/rodape/rodape.css?v=20270107">
+<link rel="stylesheet" href="modulos/abertura/abertura.css?v=20270107">
+<link rel="stylesheet" href="modulos/minigame/minigame.css?v=20270107">
+<link rel="stylesheet" href="modulos/sobre/sobre.css?v=20270107">
+<link rel="stylesheet" href="modulos/competencias/competencias.css?v=20270107">
+<link rel="stylesheet" href="modulos/experiencia/experiencia.css?v=20270107">
+<link rel="stylesheet" href="modulos/projetos/projetos.css?v=20270107">
+<link rel="stylesheet" href="modulos/contato/contato.css?v=20270107">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-21","mainEntity":{"@type":"Person","name":"Ana Paula Lysyk","jobTitle":"Analista de Testes Pleno (QA Automation)","url":"https://anaplysyk.github.io/AnaPLysyk/","image":"https://anaplysyk.github.io/AnaPLysyk/img/ana-perfil.webp","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}}
 </script>
@@ -27,7 +45,6 @@
 <canvas id="ceu" aria-hidden="true"></canvas>
 <div class="nebulosa" aria-hidden="true"></div>
 
-<!-- Símbolos reutilizados: a esfera do Prumo -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="g-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4d9bff" stop-opacity=".24"/><stop offset=".5" stop-color="#8a4dff" stop-opacity=".08"/><stop offset="1" stop-color="#4d9bff" stop-opacity="0"/></radialGradient>
@@ -47,7 +64,6 @@
 </header>
 
 <main id="conteudo" tabindex="-1">
-<!-- ============ ABERTURA ============ -->
 <section class="heroi" id="inicio" aria-labelledby="titulo-nome">
   <div class="heroi-texto">
     <p class="rotulo">Analista de Testes Pleno · QA Automation</p>
@@ -75,7 +91,6 @@
   <a class="rolar" href="#sobre" aria-label="Rolar para a próxima seção"><span></span></a>
 </section>
 
-<!-- ============ MINIGAME (OPCIONAL) ============ -->
 <section class="faixa-jogo" aria-label="Minigame opcional">
   <div class="jogo" id="jogo-area" tabindex="0" role="group" aria-label="Minigame opcional: o mascote do Prumo corre pelo espaço. Toque, clique ou pressione a barra de espaço para saltar os asteroides.">
     <canvas id="jogo-tela" aria-hidden="true"></canvas>
@@ -90,7 +105,6 @@
   </div>
 </section>
 
-<!-- ============ SOBRE ============ -->
 <section class="secao-pf sobre" id="sobre" aria-labelledby="t-sobre" tabindex="-1">
   <figure class="retrato" id="retrato">
     <img id="retrato-img" src="img/ana-perfil.webp" alt="Ana Paula Lysyk sorrindo, de cabelo castanho ondulado e blazer bege, em frente a um painel colorido." width="320" height="400" loading="lazy" decoding="async">
@@ -104,7 +118,6 @@
   </div>
 </section>
 
-<!-- ============ COMPETÊNCIAS ============ -->
 <section class="secao-pf" id="competencias" aria-labelledby="t-comp" tabindex="-1">
   <div class="cabeca">
     <p class="rotulo">O que eu faço</p>
@@ -120,7 +133,6 @@
   </ul>
 </section>
 
-<!-- ============ EXPERIÊNCIA ============ -->
 <section class="secao-pf" id="experiencia" aria-labelledby="t-exp" tabindex="-1">
   <div class="cabeca">
     <p class="rotulo">Trajetória</p>
@@ -179,7 +191,6 @@
   </ol>
 </section>
 
-<!-- ============ PROJETOS ============ -->
 <section class="secao-pf" id="projetos" aria-labelledby="t-proj" tabindex="-1">
   <div class="cabeca">
     <p class="rotulo">Projetos autorais</p>
@@ -205,7 +216,6 @@
   </div>
 </section>
 
-<!-- ============ CONTATO ============ -->
 <section class="contato" id="contato" aria-labelledby="t-contato" tabindex="-1">
   <h2 id="t-contato">Vamos conversar?</h2>
   <p class="contato-chamada">Pode me chamar pelo canal que for mais fácil.</p>
@@ -221,9 +231,11 @@
   <p><span>© Ana Paula Lysyk</span></p>
   <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">GitHub</a></p>
 </footer>
-<script src="ceu.js?v=20270106"></script>
-<script src="minigame.js?v=20270106"></script>
-<script src="portfolio.js?v=20270106"></script>
-<script src="orbe-na-rolagem.js?v=20270106"></script>
+<script type="module" src="compartilhado/fundo-espacial/ceu.js?v=20270107"></script>
+<script type="module" src="compartilhado/orbe/particulas-da-orbe.js?v=20270107"></script>
+<script type="module" src="compartilhado/orbe/orbe-na-rolagem.js?v=20270107"></script>
+<script type="module" src="compartilhado/revelacao/revelacao.js?v=20270107"></script>
+<script type="module" src="compartilhado/topo/menu.js?v=20270107"></script>
+<script type="module" src="modulos/minigame/minigame.js?v=20270107"></script>
 </body>
 </html>

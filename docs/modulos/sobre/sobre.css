@@ -1,0 +1,16 @@
+.sobre{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+.sobre:has(.retrato:not([hidden])){grid-template-columns:minmax(0,18rem) minmax(0,1fr);align-items:start}
+.retrato{margin:0;position:relative;border-radius:var(--raio-lg);overflow:hidden;box-shadow:0 0 0 1px var(--linha)}
+.retrato img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.retrato figcaption{position:relative;z-index:1;padding:.7rem 1rem;color:var(--suave);font-size:.8rem;line-height:1.4;background:rgba(5,7,13,.6)}
+.sobre-corpo .lead{max-width:46rem;margin:0 0 1rem;font-size:1.125rem;color:var(--suave)}
+.sobre-corpo .lead strong{color:var(--texto);font-weight:600}
+.sobre-corpo p:not(.lead):not(.rotulo){max-width:var(--leitura);color:var(--suave)}
+@media (max-width:720px){
+.sobre:has(.retrato:not([hidden])){grid-template-columns:1fr}
+.retrato{max-width:min(15rem,30svh)}
+}
+@media (max-width:720px) and (orientation:landscape){
+.sobre:has(.retrato:not([hidden])){grid-template-columns:minmax(0,10rem) minmax(0,1fr)}
+.retrato{max-width:none}
+}

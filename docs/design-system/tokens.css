@@ -1,0 +1,20 @@
+:root{
+  --fundo:#05070d;--grafite:#0c111b;
+  --texto:#e9eefb;--suave:#9fb1cf;--mudo:#8396b6;
+  --azul:#4d9bff;--azul-2:#8cc4ff;--rosa:#ff3f9e;--rosa-2:#ff7ab9;--vermelho:#ff526c;--ouro-2:#ffe6b0;
+  --linha:rgba(140,175,255,.16);--linha-suave:rgba(140,175,255,.09);--linha-forte:rgba(140,175,255,.34);
+  --foco:var(--rosa-2);--hover-fundo:rgba(77,155,255,.12);--selecionado-fundo:rgba(77,155,255,.14);
+  --painel:rgba(16,23,38,.4);
+
+  --titulo:"Inter","Segoe UI",system-ui,sans-serif;
+  --corpo:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --t-corpo:1.0625rem;--t-pequeno:.9375rem;--t-mini:.8125rem;
+  --t-h1:clamp(2.75rem,6vw,5rem);--t-h2:clamp(1.9rem,3.6vw,2.75rem);--t-h3:1.25rem;
+
+  --esp-1:.25rem;--esp-2:.5rem;--esp-3:.75rem;--esp-4:1rem;--esp-6:1.5rem;--esp-8:2rem;--esp-16:4rem;
+  --lado:clamp(1.25rem,5vw,5rem);--leitura:42rem;--conteudo:72rem;
+
+  --raio:12px;--raio-lg:16px;--raio-btn:8px;
+  --camada-topo:40;--camada-pular:50;
+}

@@ -1,0 +1,7 @@
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.6rem var(--lado) 2.2rem;color:var(--mudo);font-size:.85rem}
+.rodape p{margin:0;display:flex;flex-wrap:wrap;gap:.2rem .8rem}
+.rodape-links{gap:.2rem 1.4rem}
+.rodape a{min-height:24px;color:var(--suave);text-decoration:none}
+.rodape a:hover{color:#fff;text-decoration:underline}
+@media (pointer:coarse),(max-width:1100px){.rodape a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:1100px){.rodape a{min-width:44px;justify-content:center}}

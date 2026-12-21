@@ -1,0 +1,5 @@
+h1,h2,h3{font-family:var(--titulo);margin:0;letter-spacing:-.035em;font-weight:650}
+h1{font-size:var(--t-h1);line-height:1;letter-spacing:-.04em;margin:.4rem 0 1.4rem}
+h2{font-size:var(--t-h2);line-height:1.12}
+h2 em{color:var(--azul-2)}
+.rotulo{font:600 .85rem var(--corpo);letter-spacing:.01em;color:var(--azul-2);margin:0 0 1rem}

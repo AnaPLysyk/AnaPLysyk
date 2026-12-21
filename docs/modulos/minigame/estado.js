@@ -1,0 +1,22 @@
+export const jogo = {
+  fase: "parado",
+  largura: 0,
+  altura: 0,
+  chao: 0,
+  tam: 40,
+  x: 0,
+  y: 0,
+  vy: 0,
+  noChao: true,
+  gravidade: 0,
+  impulso: 0,
+  velocidade: 0,
+  distancia: 0,
+  recorde: 0,
+  relogio: 0,
+  explodiuEm: 0,
+  terminouEm: 0,
+  obstaculos: []
+};
+
+export const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)");

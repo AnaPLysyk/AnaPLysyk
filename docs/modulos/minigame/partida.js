@@ -1,0 +1,106 @@
+import { jogo, reduzido } from "./estado.js";
+import { novoObstaculo, precisaDeNovoObstaculo, colidiu } from "./obstaculos.js";
+import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js";
+import { moverEstrelas } from "./cenario.js";
+import { desenhar } from "./desenho.js";
+import { ligarLaco, esquecerQuadro } from "./laco.js";
+import { definirFase, anunciar, mostrarDica, mostrarDistancia, mostrarBotaoPausa, mostrarFim, botaoPausa, painelFim } from "./interface.js";
+
+const AVISO_DE_PAUSA = "Pausado. Toque ou pressione espaço para continuar.";
+const ESPERA_PARA_REINICIAR = 800;
+
+export function saltar() {
+  if (!jogo.noChao) return;
+  jogo.vy = -jogo.impulso;
+  jogo.noChao = false;
+}
+
+export function iniciar() {
+  jogo.obstaculos = [];
+  limparExplosao();
+  jogo.velocidade = Math.max(240, jogo.largura * .3);
+  jogo.distancia = 0;
+  jogo.y = jogo.chao - jogo.tam / 2;
+  jogo.vy = 0;
+  jogo.noChao = true;
+  painelFim.hidden = true;
+  mostrarBotaoPausa(false);
+  mostrarDica("");
+  definirFase("jogando");
+  anunciar("Jogo iniciado.");
+  saltar();
+  ligarLaco();
+}
+
+export function pausar() {
+  if (jogo.fase !== "jogando") return;
+  definirFase("pausado");
+  mostrarBotaoPausa(true);
+  mostrarDica(AVISO_DE_PAUSA);
+  desenhar();
+}
+
+export function continuar() {
+  definirFase("jogando");
+  mostrarBotaoPausa(false);
+  mostrarDica("");
+  esquecerQuadro();
+  ligarLaco();
+}
+
+function explodir() {
+  definirFase("explodindo");
+  jogo.explodiuEm = jogo.relogio;
+  botaoPausa.hidden = true;
+  criarExplosao();
+}
+
+function terminar() {
+  definirFase("fim");
+  jogo.terminouEm = performance.now();
+  const metros = Math.floor(jogo.distancia);
+  const novoRecorde = metros > jogo.recorde;
+  if (novoRecorde) jogo.recorde = metros;
+  mostrarFim(`${metros} m${novoRecorde && metros > 0 ? " · novo recorde" : ""}`);
+  anunciar(`Fim de jogo. Distância: ${metros} metros.`);
+  desenhar();
+}
+
+export function podeReiniciar() {
+  return performance.now() - jogo.terminouEm > ESPERA_PARA_REINICIAR;
+}
+
+function atualizarJogador(dt) {
+  jogo.velocidade = Math.min(jogo.velocidade + dt * 9, jogo.largura * .75 + 120);
+  jogo.distancia += jogo.velocidade * dt / 22;
+  mostrarDistancia();
+  jogo.vy += jogo.gravidade * dt;
+  jogo.y += jogo.vy * dt;
+  const alturaDoChao = jogo.chao - jogo.tam / 2;
+  if (jogo.y >= alturaDoChao) {
+    jogo.y = alturaDoChao;
+    jogo.vy = 0;
+    jogo.noChao = true;
+  }
+}
+
+function atualizarObstaculos(dt) {
+  if (precisaDeNovoObstaculo()) jogo.obstaculos.push(novoObstaculo());
+  for (let i = jogo.obstaculos.length - 1; i >= 0; i--) {
+    const obstaculo = jogo.obstaculos[i];
+    obstaculo.x -= jogo.velocidade * dt;
+    if (obstaculo.x + obstaculo.largura < -20) { jogo.obstaculos.splice(i, 1); continue; }
+    if (colidiu(obstaculo)) { explodir(); return; }
+  }
+}
+
+export function atualizar(dt) {
+  jogo.relogio += dt;
+  if (jogo.fase === "jogando") {
+    atualizarJogador(dt);
+    atualizarObstaculos(dt);
+  }
+  if (!reduzido.matches || jogo.fase === "jogando") moverEstrelas(dt, jogo.fase === "jogando" ? jogo.velocidade : 28);
+  atualizarExplosao(dt);
+  if (jogo.fase === "explodindo" && jogo.relogio - jogo.explodiuEm > (reduzido.matches ? .25 : .9)) terminar();
+}
