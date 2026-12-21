@@ -1,0 +1,14 @@
+@page{size:1280px 1810px;margin:0}
+html,body{background:#05070d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#ceu,.faixa-jogo,.rolar,.menu,.menu-botao,.baixar-pdf{display:none!important}
+.topo{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}
+.revela{opacity:1!important;transform:none!important;transition:none!important}
+*,*::before,*::after{animation:none!important}
+.heroi{min-height:auto;padding-top:5rem}
+.palco-orbe{position:absolute;left:auto;right:6%;top:50%;z-index:0;opacity:1;transform:translateY(-50%)!important;width:34rem}
+.marco,.projeto,.competencias li,.contato-lista a,.no-periodo{break-inside:avoid}
+#experiencia,#projetos{break-before:page}
+.marco-periodo,h2,h3{break-after:avoid}
+a{color:var(--azul-2)}
+.secao-pf{padding-top:3rem;padding-bottom:3rem}
+.contato{padding-top:3rem;padding-bottom:2rem}
