@@ -184,7 +184,7 @@ test.describe("minigame espacial", () => {
     await expect(placar).toContainText("Recorde 50 m");
     await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
     await page.evaluate(async () => { const { jogo } = await import("/modulos/minigame/estado.js"); jogo.distancia = 120; });
-    await expect(placar).toContainText("Recorde 120 m");
+    await expect(placar).toHaveText(/Recorde 12\d m/);
     await page.evaluate(async () => {
       const { jogo } = await import("/modulos/minigame/estado.js");
       const raio = jogo.altura * .06;
@@ -192,7 +192,11 @@ test.describe("minigame espacial", () => {
       jogo.obstaculos = [{ x: jogo.x - raio, largura: raio * 2, corpos: [{ tipo: "cometa", deslocamento: 0, raio, altura: jogo.tam / 2 + jogo.salto * .4, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" }] }];
     });
     await aguardarFase(page, "fim", 5000);
-    expect(await page.evaluate(() => localStorage.getItem("jogo-recorde"))).toBe("120");
+    // a distância continua subindo até a colisão, então o valor guardado é o da partida que terminou (120 ou pouco mais)
+    const guardado = await page.evaluate(async () => ({ noNavegador: Number(localStorage.getItem("jogo-recorde")), noJogo: (await import("/modulos/minigame/estado.js")).jogo.recorde }));
+    expect(guardado.noNavegador).toBe(guardado.noJogo);
+    expect(guardado.noNavegador).toBeGreaterThanOrEqual(120);
+    expect(guardado.noNavegador).toBeLessThan(130);
   });
 
   test("Enter inicia e salta, sem foco na faixa, enquanto ela está na tela", async ({ page }) => {
