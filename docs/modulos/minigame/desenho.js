@@ -28,13 +28,13 @@ function desenharSugada({ forca, dx, dy }, flutua) {
   const arrasto = Math.min(distancia * .3, forca * jogo.tam * .9);
   const x = jogo.x + (dx / distancia) * arrasto;
   const y = jogo.y + flutua + (dy / distancia) * arrasto;
-  for (let i = 0; i < 6; i++) {
-    const t = (jogo.relogio * 1.6 + i / 6) % 1;
+  for (let i = 0; i < 9; i++) {
+    const t = (jogo.relogio * 1.6 + i / 9) % 1;
     ctx.fillStyle = `rgba(255,210,160,${(forca * .8 * (1 - t)).toFixed(2)})`;
     ctx.beginPath(); ctx.arc(x + (dx / distancia) * t * distancia * .6, y + (dy / distancia) * t * distancia * .6, 2.2, 0, 6.283); ctx.fill();
   }
   ctx.save();
-  ctx.translate(x, y); ctx.rotate(angulo); ctx.scale(1 + forca * .9, 1 - forca * .4); ctx.rotate(-angulo); ctx.translate(-x, -y);
+  ctx.translate(x, y); ctx.rotate(angulo); ctx.scale(1 + forca * 1.1, 1 - forca * .45); ctx.rotate(-angulo); ctx.translate(-x, -y);
   desenharMascote(ctx, x, y, 1 - forca * .15, 1);
   ctx.restore();
 }

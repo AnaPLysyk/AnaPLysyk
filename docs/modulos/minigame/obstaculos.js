@@ -2,6 +2,7 @@ import { AZUL, ROSA, VIOLETA, BRANCO, VOLTA } from "./cores.js";
 import { jogo } from "./estado.js";
 
 const ALCANCE_DO_PUXAO = 3.6;
+const ALCANCE_VISUAL = 5;
 const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "buraco-branco", "telescopio"];
 const NIVEIS_DO_VOO = [{ nome: "baixo", alcance: .12 }, { nome: "meio", alcance: .4 }, { nome: "alto", alcance: .6 }];
 
@@ -122,7 +123,7 @@ export function succaoSobreAMascote() {
     const c = centro(obstaculo, corpo);
     const dx = c.x - jogo.x;
     const dy = c.y - jogo.y;
-    const forca = Math.max(0, 1 - Math.hypot(dx, dy) / (corpo.raio * ALCANCE_DO_PUXAO));
+    const forca = Math.max(0, 1 - Math.hypot(dx, dy) / (corpo.raio * ALCANCE_VISUAL));
     if (forca > melhor.forca) melhor = { forca, dx, dy };
   }));
   return melhor;
