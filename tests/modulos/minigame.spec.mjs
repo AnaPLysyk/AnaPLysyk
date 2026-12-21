@@ -131,6 +131,19 @@ test.describe("minigame espacial", () => {
     expect(await fase(page)).toBe("pausado");
   });
 
+  test("segurar espaço, seta para cima ou Enter durante o jogo não rola a página", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    const antes = await page.evaluate(() => scrollY);
+    for (const tecla of ["Space", "ArrowUp", "Enter"]) {
+      for (let i = 0; i < 12; i++) await page.keyboard.down(tecla);
+      await page.keyboard.up(tecla);
+    }
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => scrollY)).toBe(antes);
+    expect(await fase(page)).toBe("jogando");
+  });
+
   test("inicia com a seta para cima", async ({ page }) => {
     await abrir(page);
     await page.locator("#jogo-area").focus();

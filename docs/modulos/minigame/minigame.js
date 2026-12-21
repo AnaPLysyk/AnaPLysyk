@@ -24,13 +24,13 @@ area.addEventListener("pointerup", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && jogo.fase === "jogando") { pausar(); return; }
   const teclaDeSalto = e.key === " " || e.code === "Space" || e.key === "ArrowUp" || e.key === "Enter";
-  if (!teclaDeSalto || e.repeat) return;
+  if (!teclaDeSalto) return;
   const focoNaFaixa = area.contains(document.activeElement);
   const focoEmControle = document.activeElement && document.activeElement.closest("a, button, input, textarea, select, summary");
   if (jogo.fase !== "jogando" && !focoNaFaixa && (!estaVisivel() || focoEmControle)) return;
   if (focoEmControle && (jogo.fase !== "jogando" || e.key === "Enter")) return;
   e.preventDefault();
-  acao();
+  if (!e.repeat) acao();
 });
 
 botaoPausa.addEventListener("click", () => {
