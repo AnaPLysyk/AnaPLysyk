@@ -4,7 +4,6 @@
 h1 span{display:block}
 .apresentacao{font-size:1.0625rem;max-width:var(--leitura);color:var(--suave)}
 .apresentacao strong{color:#fff;font-weight:600}
-.disponibilidade{max-width:var(--leitura);color:var(--mudo);font-size:.875rem;margin:0}
 .acoes{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.6rem 0 1.4rem}
 .heroi-nome{display:flex;align-items:center;gap:1.1rem;margin:.2rem 0 1rem}
 .heroi-nome h1{margin:0}
@@ -28,14 +27,12 @@ h1 span{display:block}
 .heroi-foto{width:4rem}
 h1{font-size:2.5rem;margin:.2rem 0 .8rem}
 .apresentacao{font-size:1rem;line-height:1.5;margin-bottom:.6rem}
-.disponibilidade{font-size:.875rem;line-height:1.45}
 .acoes{margin:1rem 0 .8rem;gap:.6rem}
 }
 @media (max-width:360px) and (max-height:600px){
 h1{font-size:2.3rem}
 .apresentacao{font-size:.9rem}
 .heroi-foto{width:3.4rem}
-.disponibilidade{font-size:.8125rem;line-height:1.4}
 h1{margin-bottom:.5rem}
 .apresentacao{margin-bottom:.4rem}
 .acoes{margin-top:.6rem}
