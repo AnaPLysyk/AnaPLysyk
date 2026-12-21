@@ -12,6 +12,7 @@ export const jogo = {
   impulso: 0,
   velocidade: 0,
   distancia: 0,
+  nivel: 1,
   recorde: 0,
   relogio: 0,
   explodiuEm: 0,

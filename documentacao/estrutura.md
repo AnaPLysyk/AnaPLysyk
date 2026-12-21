@@ -48,7 +48,7 @@ docs/
 | `personagem.js` | Mascote e sombra |
 | `explosao.js` | Partículas e anéis da colisão |
 | `interface.js` | Elementos da página (placar, dica, pausa, fim) |
-| `estado.js` | Estado compartilhado do jogo |
+| `estado.js` | Estado compartilhado do jogo, inclusive o nível |
 | `cores.js` | Cores do jogo |
 
 ## Fundo espacial e órbe

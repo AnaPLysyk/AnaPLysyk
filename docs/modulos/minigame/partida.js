@@ -4,10 +4,11 @@ import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js"
 import { moverEstrelas } from "./cenario.js";
 import { desenhar } from "./desenho.js";
 import { ligarLaco, esquecerQuadro } from "./laco.js";
-import { definirFase, anunciar, mostrarDica, mostrarDistancia, mostrarBotaoPausa, mostrarFim, botaoPausa, painelFim } from "./interface.js";
+import { definirFase, avisarNivel, anunciar, mostrarDica, mostrarDistancia, mostrarBotaoPausa, mostrarFim, botaoPausa, painelFim } from "./interface.js";
 
 const AVISO_DE_PAUSA = "Pausado. Toque ou pressione espaço para continuar.";
 const ESPERA_PARA_REINICIAR = 800;
+const METROS_POR_NIVEL = 60;
 
 export function saltar() {
   if (!jogo.noChao) return;
@@ -20,6 +21,7 @@ export function iniciar() {
   limparExplosao();
   jogo.velocidade = Math.max(240, jogo.largura * .3);
   jogo.distancia = 0;
+  jogo.nivel = 1;
   jogo.y = jogo.chao - jogo.tam / 2;
   jogo.vy = 0;
   jogo.noChao = true;
@@ -61,8 +63,8 @@ function terminar() {
   const metros = Math.floor(jogo.distancia);
   const novoRecorde = metros > jogo.recorde;
   if (novoRecorde) jogo.recorde = metros;
-  mostrarFim(`${metros} m${novoRecorde && metros > 0 ? " · novo recorde" : ""}`);
-  anunciar(`Fim de jogo. Distância: ${metros} metros.`);
+  mostrarFim(`Nível ${jogo.nivel} · ${metros} m${novoRecorde && metros > 0 ? " · novo recorde" : ""}`);
+  anunciar(`Fim de jogo. Nível ${jogo.nivel}, distância: ${metros} metros.`);
   desenhar();
 }
 
@@ -71,8 +73,15 @@ export function podeReiniciar() {
 }
 
 function atualizarJogador(dt) {
-  jogo.velocidade = Math.min(jogo.velocidade + dt * 9, jogo.largura * .75 + 120);
+  const velocidadeBase = Math.max(240, jogo.largura * .3);
+  const alvo = velocidadeBase * (1 + .14 * (jogo.nivel - 1));
+  jogo.velocidade += (alvo - jogo.velocidade) * Math.min(1, dt * 1.5);
   jogo.distancia += jogo.velocidade * dt / 22;
+  const nivel = Math.min(12, 1 + Math.floor(jogo.distancia / METROS_POR_NIVEL));
+  if (nivel !== jogo.nivel) {
+    jogo.nivel = nivel;
+    avisarNivel();
+  }
   mostrarDistancia();
   jogo.vy += jogo.gravidade * dt;
   jogo.y += jogo.vy * dt;

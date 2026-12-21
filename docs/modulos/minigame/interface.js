@@ -38,7 +38,14 @@ export function definirFase(fase) {
 
 export function anunciar(texto) { status.textContent = texto; }
 export function mostrarDica(texto) { dica.textContent = texto; dica.hidden = !texto; }
-export function mostrarDistancia() { placar.textContent = `${Math.floor(jogo.distancia)} m`; }
+export function mostrarDistancia() { placar.textContent = `Nível ${jogo.nivel} · ${Math.floor(jogo.distancia)} m`; }
+
+export function avisarNivel() {
+  const aviso = `Nível ${jogo.nivel}`;
+  mostrarDica(aviso);
+  anunciar(aviso);
+  setTimeout(() => { if (dica.textContent === aviso) mostrarDica(""); }, 1500);
+}
 
 export function mostrarBotaoPausa(pausado) {
   botaoPausa.hidden = false;

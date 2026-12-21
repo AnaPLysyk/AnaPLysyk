@@ -36,7 +36,17 @@ test.describe("minigame espacial", () => {
     expect(await fase(page)).toBe("jogando");
     await expect(page.locator("#jogo-pausa")).toBeVisible();
     await expect(page.locator("#jogo-dica")).toBeHidden();
-    await expect.poll(() => page.locator("#jogo-placar").textContent()).not.toBe("0 m");
+    await expect.poll(() => page.locator("#jogo-placar").textContent()).not.toBe("Nível 1 · 0 m");
+  });
+
+  test("sobe de nível a cada 60 m, aumenta a velocidade e avisa o nível", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    const velocidadeInicial = await page.evaluate(async () => (await import("/modulos/minigame/estado.js")).jogo.velocidade);
+    await page.evaluate(async () => { (await import("/modulos/minigame/estado.js")).jogo.distancia = 125; });
+    await expect(page.locator("#jogo-placar")).toContainText("Nível 3");
+    await expect(page.locator("#jogo-dica")).toHaveText("Nível 3");
+    await expect.poll(() => page.evaluate(async () => (await import("/modulos/minigame/estado.js")).jogo.velocidade)).toBeGreaterThan(velocidadeInicial);
   });
 
   test("inicia com a barra de espaço quando a faixa tem foco, sem rolar a página", async ({ page }) => {

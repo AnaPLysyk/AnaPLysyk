@@ -10,24 +10,32 @@ function novoCorpo(tipo, deslocamento, raio) {
 export function novoObstaculo() {
   const sorte = Math.random();
   const r = jogo.altura * .09;
+  const chanceDeDupla = Math.min(.5, .2 + .06 * (jogo.nivel - 1));
+  const chanceDeTrio = jogo.nivel >= 4 ? Math.min(.2, .05 * (jogo.nivel - 3)) : 0;
   let corpos;
-  if (sorte < .35) corpos = [novoCorpo("asteroide", 0, r)];
-  else if (sorte < .6) corpos = [novoCorpo("asteroide", 0, r * 1.45)];
-  else if (sorte < .8) corpos = [novoCorpo("planeta", 0, r * 1.15)];
-  else corpos = [novoCorpo("asteroide", 0, r * .9), novoCorpo("asteroide", r * 2.1, r * .75)];
+  if (sorte < chanceDeTrio) {
+    corpos = [novoCorpo("asteroide", 0, r * .8), novoCorpo("asteroide", r * 1.9, r * .9), novoCorpo("asteroide", r * 4, r * .7)];
+  } else if (sorte < chanceDeTrio + chanceDeDupla) {
+    corpos = [novoCorpo("asteroide", 0, r * .9), novoCorpo("asteroide", r * 2.1, r * .75)];
+  } else if (sorte < .65) {
+    corpos = [novoCorpo("asteroide", 0, r * (Math.random() < .5 ? 1 : 1.45))];
+  } else {
+    corpos = [novoCorpo("planeta", 0, r * 1.15)];
+  }
   const ultimo = corpos[corpos.length - 1];
   return { x: jogo.largura + 40, corpos, largura: ultimo.deslocamento + ultimo.raio * 2 };
 }
 
 export function distanciaMinima() {
   const tempoNoAr = 2 * jogo.impulso / jogo.gravidade;
-  return jogo.velocidade * tempoNoAr * 1.35 + jogo.tam * 2.4;
+  const folga = Math.max(1.05, 1.35 - .04 * (jogo.nivel - 1));
+  return jogo.velocidade * tempoNoAr * folga + jogo.tam * 2.4;
 }
 
 export function precisaDeNovoObstaculo() {
   const ultimo = jogo.obstaculos[jogo.obstaculos.length - 1];
   if (!ultimo) return true;
-  return ultimo.x + ultimo.largura < jogo.largura - (distanciaMinima() + Math.random() * jogo.velocidade * .35);
+  return ultimo.x + ultimo.largura < jogo.largura - (distanciaMinima() + Math.random() * jogo.velocidade * Math.max(.1, .35 - .02 * (jogo.nivel - 1)));
 }
 
 function centro(obstaculo, corpo) {
