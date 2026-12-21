@@ -71,6 +71,35 @@ test.describe("estrutura e conteúdo", () => {
     expect(ordem).toBe("arena-registros-intro");
   });
 
+  test("abertura: LinkedIn e GitHub visíveis na primeira tela, sem missão obrigatória", async ({ page }) => {
+    for (const [w, h] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/index.html");
+      await page.waitForLoadState("load");
+      const linkedin = page.locator(".heroi .acoes a", { hasText: "Ver perfil no LinkedIn" });
+      await expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/ana-lysyk/");
+      await expect(linkedin).toBeInViewport();
+      await expect(page.locator(".heroi .acoes a", { hasText: "Ver projetos no GitHub" })).toHaveAttribute("href", "https://github.com/AnaPLysyk");
+      expect(await page.locator('.heroi a[href^="#missao"]').count(), "a abertura não leva às missões").toBe(0);
+    }
+  });
+
+  test("navegação principal tem 6 itens e o laboratório vem depois do contato", async ({ page }) => {
+    await abrir(page);
+    expect(await page.locator(".secoes-faixa a").count()).toBe(6);
+    expect(await page.locator("header.topo nav.progresso").count()).toBe(0);
+    const ordem = await page.evaluate(() => ["#perfil", "#missoes"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
+    expect(ordem[0]).toBeLessThan(ordem[1]);
+  });
+
+  test("dados estruturados: ProfilePage com Person, LinkedIn e GitHub", async ({ page }) => {
+    await abrir(page);
+    const dados = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(dados["@type"]).toBe("ProfilePage");
+    expect(dados.mainEntity["@type"]).toBe("Person");
+    expect(dados.mainEntity.sameAs).toEqual(["https://www.linkedin.com/in/ana-lysyk/", "https://github.com/AnaPLysyk"]);
+  });
+
   test("toda âncora interna (#x) aponta para um id existente", async ({ page }) => {
     await abrir(page);
     const quebradas = await page.evaluate(() =>
@@ -103,9 +132,8 @@ test.describe("estrutura e conteúdo", () => {
     const texto = (await page.evaluate(() => document.body.innerText)).toLowerCase();
     for (const t of PROIBIDOS) expect(texto, `termo proibido: ${t}`).not.toContain(t.toLowerCase());
     expect(await page.locator("#apresentacoes").count()).toBe(0);
-    // estudo de caso: 8 partes, e só "Problema identificado" fica como "A detalhar."
-    await expect(page.locator("ol.caso > li")).toHaveCount(8);
-    await expect(page.locator("ol.caso .pendente")).toHaveText(["A detalhar."]);
+    // nenhum texto provisório visível: pendência vai para a lista de confirmação, não para a página
+    expect(texto).not.toContain("a detalhar");
   });
 
   test("texto visível depois da Missão 1 continua sem termos proibidos (exceção documentada: o h4 técnico 'Hipótese a confirmar' do laudo)", async ({ page }) => {
@@ -181,7 +209,7 @@ test.describe("layout responsivo", () => {
       await abrir(page, w);
       expect(await page.locator(".secoes-topo").isVisible()).toBe(false);
       const alturas = await page.locator(".secoes-faixa a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
-      expect(alturas).toHaveLength(9);
+      expect(alturas).toHaveLength(6);
       alturas.forEach((h) => expect(h).toBeGreaterThanOrEqual(44));
     });
   }
@@ -189,7 +217,7 @@ test.describe("layout responsivo", () => {
   test("<details> abertos ≥900px e recolhidos abaixo, inclusive ao redimensionar", async ({ page }) => {
     const abertos = () => page.evaluate(() => [...document.querySelectorAll("details.recolhe")].map((d) => d.open));
     await abrir(page, 899);
-    expect(await page.locator("details.recolhe").count()).toBe(4); // estudo de caso TC + 3 fichas G3
+    expect(await page.locator("details.recolhe").count()).toBe(3); // 3 fichas do Prumo G3
     expect((await abertos()).every((x) => x === false)).toBe(true);
     await page.setViewportSize({ width: 900, height: 800 });
     await page.waitForTimeout(150);
@@ -207,7 +235,7 @@ test.describe("âncoras", () => {
     test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, { tag: "@webkit" }, async ({ page }) => {
       await abrir(page, w);
       const hrefs = await page.locator(seletor).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual(["#sobre", "#experiencia", "#reconhecimento", "#arena-tc", "#publicacoes", "#projetos", "#g3", "#missoes", "#contato"]);
+      expect(hrefs).toEqual(["#sobre", "#experiencia", "#projetos", "#api", "#reconhecimento", "#contato"]);
       for (const h of hrefs) {
         await abrir(page, w);
         await page.locator(`${seletor}[href="${h}"]`).click();
@@ -294,11 +322,11 @@ test.describe("interações", () => {
     await expect(page.locator("dialog.modal-video")).toHaveAttribute("open", "");
   });
 
-  test("depoimento: os dois links apontam para o mesmo post do Instagram e o clique abre o Reel num modal vertical", { tag: "@webkit" }, async ({ page }) => {
+  test("depoimento: o link aponta para o post certo do Instagram e o clique abre o Reel num modal vertical", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page, 1366);
     const links = await page.locator('a[href*="instagram.com/p/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     expect(links).toEqual(Array(links.length).fill("https://www.instagram.com/p/DMXw4iyOtz7/"));
-    expect(links.length).toBeGreaterThanOrEqual(2);
+    expect(links.length).toBeGreaterThanOrEqual(1);
     await page.locator(".registro-video").scrollIntoViewIfNeeded();
     await page.locator(".registro-video").click();
     const modal = page.locator("dialog.modal-video");
@@ -362,7 +390,6 @@ test.describe("interações", () => {
 
   test("jogo: concluir a Missão 1 atualiza contador e trilha", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
-    await page.locator("#iniciar").click();
     const n = await page.locator("#casos button").count();
     for (let i = 0; i < n; i++) {
       await page.locator("#casos button").nth(i).click();
@@ -431,7 +458,7 @@ test.describe("rodada 2", () => {
   });
 
   for (const w of [320, 360, 375, 480]) {
-    test(`progresso continua visível e LinkedIn acessível em ${w}px`, async ({ page }) => {
+    test(`progresso do laboratório continua visível e LinkedIn acessível em ${w}px`, async ({ page }) => {
       await abrir(page, w);
       // LinkedIn alcançável em outro ponto da página (resumo, contato e rodapé), mesmo se o botão do header sumir
       const visiveis = await page.locator('a[href*="linkedin.com/in/ana-lysyk"]').evaluateAll((as) => as.filter((a) => a.getClientRects().length > 0).length);

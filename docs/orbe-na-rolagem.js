@@ -36,7 +36,7 @@
     var x = misturar(heroiX, passeioX, suave * movimento);
     var y = misturar(heroiY, passeioY, suave * movimento);
     var escala = misturar(1, 0.85, suave);
-    var opacidade = misturar(estreita ? 0.9 : 1, 0.22, suave);
+    var opacidade = misturar(estreita ? 0.9 : 1, 0.15, suave);
 
     palco.style.setProperty("--orbe-x", (x - larguraOrbe / 2).toFixed(1) + "px");
     palco.style.setProperty("--orbe-y", (y - alturaOrbe / 2).toFixed(1) + "px");

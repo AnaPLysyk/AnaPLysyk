@@ -11,7 +11,7 @@ const PERFIS = [
   { nome: "tablet-768x1024", viewport: { width: 768, height: 1024 }, deviceScaleFactor: 2, toque: true },
 ];
 
-const SECOES = ["#sobre", "#experiencia", "#reconhecimento", "#arena-tc", "#publicacoes", "#projetos", "#g3", "#missoes", "#contato"];
+const SECOES = ["#sobre", "#experiencia", "#projetos", "#api", "#reconhecimento", "#contato"];
 
 // Rola a página inteira para disparar as imagens preguiçosas e as animações de entrada.
 async function rolarAteOFim(page) {
@@ -135,6 +135,8 @@ for (const perfil of PERFIS) {
       const semFoco = [];
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
+        // o foco rola a página com rolagem suave: espera o elemento chegar à tela; se não chegar, a asserção abaixo reporta
+        await page.waitForFunction(() => { const r = document.activeElement.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }, null, { timeout: 4000 }).catch(() => {});
         const foco = await page.evaluate(() => {
           const e = document.activeElement;
           const s = getComputedStyle(e);
