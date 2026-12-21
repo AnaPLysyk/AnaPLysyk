@@ -8,6 +8,6 @@ test("projetos: só Prumo QA e Prumo G3, em desenvolvimento, com objetivo, arqui
   await expect(projetos.locator("h3")).toHaveText(["Prumo QA", "Prumo G3"]);
   await expect(projetos.locator(".projeto-status")).toHaveText([/Em desenvolvimento/, /Em desenvolvimento/]);
   for (let i = 0; i < 2; i++) {
-    await expect(projetos.nth(i).locator("dt")).toHaveText(["Objetivo", "Como é feito", "Minha parte", "Como testo", "Tecnologias", "Saiba mais"]);
+    await expect(projetos.nth(i).locator("dt")).toHaveText(["Problema", "Objetivo", "Como é feito", "Minha parte", "Como testo", "Tecnologias", "Saiba mais"]);
   }
 });
