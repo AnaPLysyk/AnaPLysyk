@@ -68,6 +68,6 @@ Os scripts são módulos ES carregados em `index.html` com `type="module"`.
 
 | Arquivo | Função |
 | --- | --- |
-| `design-system/impressao.css` | Estilo de impressão: sem jogo, céu animado, menu e botão de PDF; páginas de 1280 × 1810 px |
+| `design-system/impressao.css` | Estilo de impressão: sem jogo, céu animado, menu e botão de PDF; páginas de 1280 × 2100 px |
 | `ana-paula-lysyk-portfolio.pdf` | PDF gerado a partir da página, baixado pelo botão "Baixar em PDF" |
 | `tests/suporte/gerar-pdf.mjs` | Gera o PDF: `npm run pdf`. Rode de novo sempre que o texto da página mudar |

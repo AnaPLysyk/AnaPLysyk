@@ -2,3 +2,4 @@
 .sobre-corpo .lead{margin:0 0 1rem;font-size:1.125rem;color:var(--suave)}
 .sobre-corpo .lead strong{color:var(--texto);font-weight:600}
 .sobre-corpo p:not(.lead):not(.rotulo){color:var(--suave)}
+.sobre-corpo p strong{color:var(--texto);font-weight:600}

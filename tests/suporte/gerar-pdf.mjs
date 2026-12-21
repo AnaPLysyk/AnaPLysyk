@@ -8,7 +8,7 @@ const servidor = spawn("node", ["tests/suporte/servidor.mjs"], { cwd: raiz });
 await new Promise((pronto) => setTimeout(pronto, 1500));
 try {
   const navegador = await chromium.launch();
-  const pagina = await navegador.newPage({ viewport: { width: 1280, height: 1810 } });
+  const pagina = await navegador.newPage({ viewport: { width: 1280, height: 2100 } });
   await pagina.goto("http://127.0.0.1:8793/index.html");
   await pagina.waitForLoadState("load");
   await pagina.evaluate(() => document.fonts.ready);
