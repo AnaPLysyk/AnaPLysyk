@@ -21,7 +21,7 @@ export const APARELHOS = [
   { nome: "desktop 1920x1080", perfil: computador(1920, 1080), webkit: true },
 ];
 
-export const SECOES = ["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"];
+export const SECOES = ["#sobre", "#competencias", "#experiencia", "#formacao", "#projetos", "#contato"];
 
 export async function abrirPagina(page) {
   await page.goto("/index.html");

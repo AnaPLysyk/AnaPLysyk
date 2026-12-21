@@ -31,7 +31,7 @@ porAparelho(({ largura, hasTouch, menuEmPainel }) => {
       await expect(page.locator("#menu-secoes")).toBeHidden();
       await botao.click();
       await expect(botao).toHaveAttribute("aria-expanded", "true");
-      await expect(links).toHaveCount(5);
+      await expect(links).toHaveCount(6);
       await expect(page.locator("#menu-secoes")).toHaveCSS("transform", "none");
       for (const link of await links.all()) await expect(link).toBeVisible();
       const posicao = await page.evaluate(() => ({

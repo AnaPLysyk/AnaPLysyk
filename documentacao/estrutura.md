@@ -32,6 +32,7 @@ docs/
 | `modulos/sobre` | `sobre.css` | Retrato e texto de apresentação |
 | `modulos/competencias` | `competencias.css` | Seis competências em grade |
 | `modulos/experiencia` | `experiencia.css` | Linha do tempo e reconhecimentos |
+| `#formacao` (usa `experiencia.css`) | — | Cursos da Etep na mesma linha do tempo |
 | `modulos/projetos` | `projetos.css` | Prumo QA e Prumo G3 |
 | `modulos/contato` | `contato.css` | LinkedIn, GitHub e e-mail |
 

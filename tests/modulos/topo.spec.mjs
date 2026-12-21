@@ -1,12 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { abrir, alturaTopo } from "../suporte/abrir.mjs";
 
-test("navegação principal tem 5 itens, sem Missões, Evidências nem progresso", async ({ page }) => {
+test("navegação principal tem 6 itens, sem Missões, Evidências nem progresso", async ({ page }) => {
   await abrir(page);
-  expect(await page.locator(".menu a").count()).toBe(5);
+  expect(await page.locator(".menu a").count()).toBe(6);
   expect(await page.locator("header.topo nav.progresso, header.topo .contador, header.topo .trilha").count()).toBe(0);
   expect(((await page.locator("header.topo").innerText()).toLowerCase())).not.toContain("miss");
-  const ordem = await page.evaluate(() => ["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
+  const ordem = await page.evaluate(() => ["#sobre", "#competencias", "#experiencia", "#formacao", "#projetos", "#contato"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
   expect([...ordem].sort((a, b) => a - b)).toEqual(ordem);
   expect(await page.locator("#desafio ~ footer, footer").count()).toBeGreaterThan(0);
 });
@@ -34,7 +34,7 @@ for (const w of [320, 375, 768, 899]) {
     await botao.click();
     await expect(botao).toHaveAttribute("aria-expanded", "true");
     const alturas = await page.locator(".menu a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
-    expect(alturas).toHaveLength(5);
+    expect(alturas).toHaveLength(6);
     alturas.forEach((h) => expect(h).toBeGreaterThanOrEqual(44));
     await page.keyboard.press("Escape");
     await expect(botao).toHaveAttribute("aria-expanded", "false");
@@ -57,7 +57,7 @@ for (const [w, seletor] of [[375, ".menu a"], [1284, ".menu a"]]) {
   test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, { tag: "@webkit" }, async ({ page }) => {
     await abrir(page, w);
     const hrefs = await page.locator(seletor).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    expect(hrefs).toEqual(["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"]);
+    expect(hrefs).toEqual(["#sobre", "#competencias", "#experiencia", "#formacao", "#projetos", "#contato"]);
     for (const h of hrefs) {
       await abrir(page, w);
       if (w < 900) await page.locator("#menu-botao").click();

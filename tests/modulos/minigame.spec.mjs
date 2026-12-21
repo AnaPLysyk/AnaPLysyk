@@ -190,7 +190,7 @@ test.describe("minigame espacial", () => {
     await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
     await colidir(page);
     await aguardarFase(page, "fim");
-    for (const id of ["sobre", "competencias", "experiencia", "projetos", "contato"]) {
+    for (const id of ["sobre", "competencias", "experiencia", "formacao", "projetos", "contato"]) {
       await expect(page.locator("#" + id)).toHaveCount(1);
     }
     expect(erros).toEqual([]);
