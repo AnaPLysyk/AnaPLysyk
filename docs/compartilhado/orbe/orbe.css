@@ -17,4 +17,4 @@
 @media (max-width:1100px){:root{--orbe-largura:min(70vw,24rem)}}
 @media (max-width:720px){:root{--orbe-largura:min(64vw,15rem)}}
 @media (max-width:720px) and (max-height:760px){:root{--orbe-largura:min(40vw,8rem)}}
-@media (max-width:360px) and (max-height:600px){:root{--orbe-largura:6.5rem}}
+@media (max-width:360px) and (max-height:600px){:root{--orbe-largura:5rem}}

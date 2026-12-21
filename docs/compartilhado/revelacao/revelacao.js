@@ -1,5 +1,5 @@
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ALVOS = ".cabeca, .marco, .projeto, .contato-lista, .competencias li";
+const ALVOS = ".cabeca, .marco, .projeto, .contato-lista, .competencias li, .competencia-ia";
 
 if (!reduzido) {
   const observador = new IntersectionObserver((itens) => {
