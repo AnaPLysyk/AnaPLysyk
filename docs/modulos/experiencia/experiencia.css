@@ -6,6 +6,8 @@
 .marco h3 span{color:var(--azul-2)}
 .resp{margin:0;padding-left:1.15rem;display:grid;gap:.4rem;max-width:44rem;color:var(--suave);font-size:.95rem;line-height:1.6}
 .resp a{color:var(--azul-2)}
+.marco-resumo{margin:0 0 var(--esp-4);max-width:44rem;color:var(--suave);font-size:.95rem;line-height:1.6}
+.marco-corpo>h4{margin:0 0 var(--esp-2);font:600 var(--t-mini) var(--corpo);letter-spacing:.08em;text-transform:uppercase;color:var(--ouro-2)}
 .no-periodo{margin-top:var(--esp-6);padding:var(--esp-4) var(--esp-6);border-radius:12px;background:var(--painel);box-shadow:inset 0 0 0 1px var(--linha-suave)}
 .no-periodo h4{margin:0 0 var(--esp-3);font:600 var(--t-mini) var(--corpo);letter-spacing:.08em;text-transform:uppercase;color:var(--ouro-2)}
 .no-periodo ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-3);color:var(--suave);font-size:var(--t-pequeno);line-height:1.6;max-width:var(--leitura)}
