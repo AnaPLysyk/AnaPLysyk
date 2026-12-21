@@ -11,6 +11,13 @@ async function abrir(page, largura = 1284, altura = 800) {
   await page.waitForTimeout(400);
 }
 const fase = (page) => page.locator("#jogo-area").getAttribute("data-estado");
+const colidir = (page) => page.evaluate(async () => {
+  const { jogo } = await import("/modulos/minigame/estado.js");
+  jogo.y = jogo.chao - jogo.tam / 2;
+  jogo.vy = 0;
+  const corpo = { tipo: "asteroide", deslocamento: 0, raio: 30, pontos: [1, 1, 1, 1, 1, 1, 1, 1], giro: 0, cor: "140,196,255" };
+  jogo.obstaculos.push({ x: jogo.x - 10, largura: 60, corpos: [corpo] });
+});
 const aguardarFase = (page, esperada, tempo = 40000) =>
   expect.poll(() => fase(page), { timeout: tempo }).toBe(esperada);
 
@@ -92,6 +99,7 @@ test.describe("minigame espacial", () => {
   test("colisão explode o mascote, mostra o fim de jogo e reinicia", { tag: "@webkit" }, async ({ page }) => {
     await abrir(page);
     await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await colidir(page);
     await aguardarFase(page, "fim");
     await expect(page.locator("#jogo-fim")).toBeVisible();
     await expect(page.locator("#jogo-resultado")).toContainText(" m");
@@ -122,6 +130,7 @@ test.describe("minigame espacial", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await abrir(page);
     await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await colidir(page);
     await aguardarFase(page, "fim");
     await expect(page.locator("#jogo-fim")).toBeVisible();
   });
@@ -132,6 +141,7 @@ test.describe("minigame espacial", () => {
     page.on("pageerror", (e) => erros.push(e.message));
     await abrir(page);
     await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await colidir(page);
     await aguardarFase(page, "fim");
     for (const id of ["sobre", "competencias", "experiencia", "projetos", "contato"]) {
       await expect(page.locator("#" + id)).toHaveCount(1);
