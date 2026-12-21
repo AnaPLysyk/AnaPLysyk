@@ -54,7 +54,7 @@ Atuação em diferentes projetos de software, predominantemente aplicações web
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/secao-projetos-escuro.svg"><img src="assets/secao-projetos-claro.svg" alt="Projetos" width="100%"></picture>
 
-Projetos próprios em desenvolvimento, com documentação técnica e estratégias próprias de validação. O código-fonte é privado e cada projeto tem apresentação técnica pública.
+Projetos próprios em desenvolvimento, com documentação técnica e estratégias próprias de validação. Cada projeto tem apresentação técnica pública. O código-fonte do Prumo QA é privado.
 
 <a href="projetos/prumo-qa.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-prumo-qa-escuro.svg"><img src="assets/cartao-prumo-qa-claro.svg" alt="Prumo QA: gestão local de testes, do ticket à evidência. Electron, TypeScript, MCP." width="100%"></picture></a>
 
@@ -62,7 +62,7 @@ Projetos próprios em desenvolvimento, com documentação técnica e estratégia
 
 <a href="projetos/prumo-g3.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-prumo-g3-escuro.svg"><img src="assets/cartao-prumo-g3-claro.svg" alt="Prumo G3: plataforma para criar e publicar sites. React, Fastify, PostgreSQL, Playwright." width="100%"></picture></a>
 
-**Plataforma de criação, edição e publicação de sites**, com editor visual, modelos e componentes configuráveis. Frontend em React e TypeScript, e API em Node.js e Fastify em camadas: a rota recebe e autentica (JWT), o serviço aplica as regras e o repositório grava no PostgreSQL. API documentada em OpenAPI. Testes E2E com Playwright e Gherkin, de API, de segurança e de carga, no GitHub Actions. [Apresentação técnica](projetos/prumo-g3.md)
+**Plataforma de criação, edição e publicação de sites**, com editor visual, modelos e componentes configuráveis. Frontend em React e TypeScript, e API em Node.js e Fastify em camadas: a rota recebe e autentica (JWT), o serviço aplica as regras e o repositório grava no PostgreSQL. API documentada em OpenAPI. Testes E2E com Playwright e Gherkin, de API, de segurança e de carga, no GitHub Actions. [Apresentação técnica](projetos/prumo-g3.md) · [Código no GitHub](https://github.com/AnaPLysyk/Prumo-G3) · [Tela de login do Prumo G3](https://prumog3.onrender.com)
 
 Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa só o que cada projeto declarou ([apresentação](projetos/qa-orchestrator.md)). O único código público é uma **API Node.js de demonstração** (Fastify + TypeScript) com testes Playwright + Gherkin e contrato OpenAPI: [código](https://github.com/AnaPLysyk/qa-api-node-playwright) · [resultado real do GitHub Actions](https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml).
 
