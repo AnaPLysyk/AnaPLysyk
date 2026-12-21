@@ -62,7 +62,7 @@ Projetos próprios em desenvolvimento, com documentação técnica e estratégia
 
 <a href="projetos/prumo-g3.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cartao-prumo-g3-escuro.svg"><img src="assets/cartao-prumo-g3-claro.svg" alt="Prumo G3: plataforma para criar e publicar sites. React, Fastify, PostgreSQL, Playwright." width="100%"></picture></a>
 
-**Plataforma de criação, edição e publicação de sites**, com editor visual, modelos e componentes configuráveis. Frontend em React e TypeScript, e API em Node.js e Fastify em camadas: a rota recebe e autentica (JWT), o serviço aplica as regras e o repositório grava no PostgreSQL. API documentada em OpenAPI. Testes E2E com Playwright e Gherkin, de API, de segurança e de carga, no GitHub Actions. [Apresentação técnica](projetos/prumo-g3.md) · [Acessar versão publicada](https://prumog3.onrender.com)
+**Plataforma de criação, edição e publicação de sites**, com editor visual, modelos e componentes configuráveis. Frontend em React e TypeScript, e API em Node.js e Fastify em camadas: a rota recebe e autentica (JWT), o serviço aplica as regras e o repositório grava no PostgreSQL. API documentada em OpenAPI. Testes E2E com Playwright e Gherkin, de API, de segurança e de carga, no GitHub Actions. [Apresentação técnica](projetos/prumo-g3.md)
 
 Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa só o que cada projeto declarou ([apresentação](projetos/qa-orchestrator.md)). O único código público é uma **API Node.js de demonstração** (Fastify + TypeScript) com testes Playwright + Gherkin e contrato OpenAPI: [código](https://github.com/AnaPLysyk/qa-api-node-playwright) · [resultado real do GitHub Actions](https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml).
 
@@ -70,6 +70,6 @@ Também desenvolvi o **QA Orchestrator**, um agente de QA em Docker que executa 
 
 Estou aberta a oportunidades em QA, análise de testes e automação de testes.
 
-<a href="https://www.linkedin.com/in/ana-lysyk/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-linkedin-escuro.svg"><img src="assets/botao-linkedin-claro.svg" alt="LinkedIn" width="150" height="48"></picture></a> <a href="https://prumog3.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-g3-escuro.svg"><img src="assets/botao-g3-claro.svg" alt="Prumo G3" width="150" height="48"></picture></a> <a href="https://prumo-qa-docs.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-qa-escuro.svg"><img src="assets/botao-qa-claro.svg" alt="Prumo QA" width="150" height="48"></picture></a>
+<a href="https://www.linkedin.com/in/ana-lysyk/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-linkedin-escuro.svg"><img src="assets/botao-linkedin-claro.svg" alt="LinkedIn" width="150" height="48"></picture></a> <a href="https://prumo-qa-docs.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/botao-qa-escuro.svg"><img src="assets/botao-qa-claro.svg" alt="Prumo QA" width="150" height="48"></picture></a>
 
 Código e testes do portfólio: [documentação](documentacao/README.md).

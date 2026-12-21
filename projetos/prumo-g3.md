@@ -1,6 +1,6 @@
 # Prumo G3
 
-Plataforma multiusuário para criar, editar e publicar sites de negócios. No ar em <https://prumog3.onrender.com>. Repositório de código privado.
+Plataforma multiusuário para criar, editar e publicar sites de negócios. Repositório de código privado.
 
 ## O que resolve
 
