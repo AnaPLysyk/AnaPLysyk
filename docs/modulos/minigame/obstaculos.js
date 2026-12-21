@@ -3,7 +3,7 @@ import { jogo } from "./estado.js";
 
 const ALCANCE_DO_PUXAO = 3.6;
 const ALCANCE_VISUAL = 5;
-const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "buraco-branco", "telescopio"];
+const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "buraco-branco", "galaxia"];
 const NIVEIS_DO_VOO = [{ nome: "baixo", alcance: .12 }, { nome: "meio", alcance: .4 }, { nome: "alto", alcance: .6 }];
 
 function novoCorpo(tipo, deslocamento, raio, altura) {
@@ -282,38 +282,25 @@ function desenharBuracoBranco(ctx, corpo, cx, cy) {
   ctx.beginPath(); ctx.arc(cx, cy, r * 1.1, 0, VOLTA); ctx.fill();
 }
 
-function desenharTelescopio(ctx, corpo, cx, cy) {
-  const r = corpo.raio;
-  ctx.save();
-  ctx.translate(cx, cy); ctx.scale(1.6, 1.6);
-  // escudo solar em camadas, embaixo do espelho
-  for (let i = 2; i >= 0; i--) {
-    const y = r * (.55 + i * .22);
-    ctx.fillStyle = `rgba(${i === 0 ? "170,180,230" : "120,130,190"},.9)`;
-    ctx.strokeStyle = "rgba(235,245,255,.7)"; ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(-r * 1.7, y); ctx.lineTo(0, y - r * .3); ctx.lineTo(r * 1.7, y); ctx.lineTo(0, y + r * .3);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-  }
-  // espelho dourado de hexágonos
-  const ouro = ctx.createLinearGradient(0, -r * 1.1, 0, r * .5);
-  ouro.addColorStop(0, "#ffe9a8"); ouro.addColorStop(1, "#d9a63a");
-  ctx.fillStyle = ouro; ctx.strokeStyle = "#fff3cf"; ctx.lineWidth = 1;
-  const lado = r * .36;
-  [[0, 0], ...Array.from({ length: 6 }, (_, i) => [Math.cos(i * VOLTA / 6) * lado * 1.75, Math.sin(i * VOLTA / 6) * lado * 1.75])].forEach(([dx, dy]) => {
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const ang = (i / 6) * VOLTA;
-      const px = dx + Math.cos(ang) * lado;
-      const py = dy - r * .3 + Math.sin(ang) * lado;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+function desenharGalaxia(ctx, corpo, cx, cy) {
+  const r = corpo.raio * 1.8;
+  const brilho = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 1.3);
+  brilho.addColorStop(0, "rgba(255,245,225,1)"); brilho.addColorStop(.25, `rgba(${ROSA},.55)`); brilho.addColorStop(1, `rgba(${VIOLETA},0)`);
+  ctx.fillStyle = brilho;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 1.3, 0, VOLTA); ctx.fill();
+  const giro = jogo.relogio * .5 + corpo.fase;
+  for (let braco = 0; braco < 2; braco++) {
+    for (let i = 0; i < 16; i++) {
+      const t = i / 16;
+      const angulo = giro + braco * Math.PI + t * 4.2;
+      const distancia = r * (.2 + t * .95);
+      ctx.fillStyle = `rgba(${i % 3 ? AZUL : BRANCO},${(.95 - t * .6).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(cx + Math.cos(angulo) * distancia, cy + Math.sin(angulo) * distancia * .55, 3 - t * 1.3, 0, VOLTA); ctx.fill();
     }
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-  });
-  ctx.restore();
+  }
 }
 
-const FORMAS = { planeta: desenharPlaneta, asteroide: desenharAsteroide, cristal: desenharCristal, cometa: desenharCometa, satelite: desenharSatelite, ovni: desenharOvni, lua: desenharLua, "buraco-negro": desenharBuracoNegro, "buraco-branco": desenharBuracoBranco, telescopio: desenharTelescopio };
+const FORMAS = { planeta: desenharPlaneta, asteroide: desenharAsteroide, cristal: desenharCristal, cometa: desenharCometa, satelite: desenharSatelite, ovni: desenharOvni, lua: desenharLua, "buraco-negro": desenharBuracoNegro, "buraco-branco": desenharBuracoBranco, galaxia: desenharGalaxia };
 
 function desenharSombra(ctx, corpo, cx) {
   const distancia = corpo.voando ? Math.min(1, corpo.altura / (jogo.altura * .6)) : 0;

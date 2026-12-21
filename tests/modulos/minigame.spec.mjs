@@ -88,7 +88,7 @@ test.describe("minigame espacial", () => {
       return { alturas, tipos: [...new Set(corpos.map((c) => c.tipo))].sort(), noChao: corpos.filter((c) => !c.voando).length };
     });
     expect(sorteio.alturas).toEqual([.1, .4, .6]);
-    expect(sorteio.tipos).toEqual(["asteroide", "buraco-branco", "buraco-negro", "cometa", "cristal", "lua", "ovni", "planeta", "satelite", "telescopio"]);
+    expect(sorteio.tipos).toEqual(["asteroide", "buraco-branco", "buraco-negro", "cometa", "cristal", "galaxia", "lua", "ovni", "planeta", "satelite"]);
     expect(sorteio.noChao).toBeGreaterThan(0);
   });
 
