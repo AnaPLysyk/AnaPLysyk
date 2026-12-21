@@ -112,6 +112,25 @@ test.describe("minigame espacial", () => {
     await aguardarFase(page, "fim", 5000);
   });
 
+  test("Enter inicia e salta, sem foco na faixa, enquanto ela está na tela", async ({ page }) => {
+    await abrir(page);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press("Enter");
+    expect(await fase(page)).toBe("jogando");
+    await page.waitForTimeout(350);
+    await page.evaluate(async () => { const { jogo } = await import("/modulos/minigame/estado.js"); jogo.y = jogo.chao - jogo.tam / 2; jogo.vy = 0; jogo.noChao = true; });
+    await page.keyboard.press("Enter");
+    await expect.poll(() => page.evaluate(async () => (await import("/modulos/minigame/estado.js")).jogo.noChao)).toBe(false);
+  });
+
+  test("Enter em um botão continua acionando o botão, não o salto", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await page.locator("#jogo-pausa").focus();
+    await page.keyboard.press("Enter");
+    expect(await fase(page)).toBe("pausado");
+  });
+
   test("inicia com a seta para cima", async ({ page }) => {
     await abrir(page);
     await page.locator("#jogo-area").focus();

@@ -5,7 +5,7 @@ import { desenhar } from "./desenho.js";
 import { ligarLaco, esquecerQuadro } from "./laco.js";
 import { definirFase, avisarNivel, anunciar, mostrarDica, mostrarDistancia, mostrarBotaoPausa, mostrarFim, botaoPausa, painelFim } from "./interface.js";
 
-const AVISO_DE_PAUSA = "Pausado. Toque ou pressione espaço para continuar.";
+const AVISO_DE_PAUSA = "Pausado. Toque ou pressione espaço ou Enter para continuar.";
 const ESPERA_PARA_REINICIAR = 800;
 const METROS_POR_NIVEL = 60;
 

@@ -32,8 +32,8 @@ function atualizar() {
   const passeioY = altura * (.52 + .05 * Math.cos(rolagem / 800));
 
   const aoFinal = estreita || !contato ? 0 : suavizar(entre((altura * .85 - contato.getBoundingClientRect().top) / (altura * .45), 0, 1));
-  const lugarVazioX = largura * .78;
-  const lugarVazioY = entre(contato ? contato.getBoundingClientRect().top + 85 : altura / 2, altura * .25, altura * .7);
+  const lugarVazioX = largura * .7;
+  const lugarVazioY = entre(contato ? contato.getBoundingClientRect().top + 70 : altura / 2, altura * .25, altura * .7);
 
   const x = misturar(misturar(heroiX, passeioX, suave * movimento), lugarVazioX, aoFinal);
   const y = misturar(misturar(heroiY, passeioY, suave * movimento), lugarVazioY, aoFinal);
