@@ -18,7 +18,7 @@ for (const w of [320, 375, 768, 1024, 1101, 1150, 1199, 1284, 1440]) {
   test(`hero não fica sob o header fixo em ${w}px`, async ({ page }) => {
     await abrir(page, w);
     const topo = await alturaTopo(page);
-    const eyebrow = await page.locator(".heroi .rotulo").first().evaluate((e) => e.getBoundingClientRect().top);
+    const eyebrow = await page.locator(".heroi h1").first().evaluate((e) => e.getBoundingClientRect().top);
     expect(eyebrow).toBeGreaterThanOrEqual(topo);
   });
 }
