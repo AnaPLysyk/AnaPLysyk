@@ -2,7 +2,7 @@ import { jogo, reduzido } from "./estado.js";
 import { area, medir, definirFase, mostrarDica, botaoPausa, botaoReiniciar } from "./interface.js";
 import { desenhar } from "./desenho.js";
 import { aoCarregarMascote } from "./personagem.js";
-import { definirAtualizacao, definirVisibilidade, ligarLaco } from "./laco.js";
+import { definirAtualizacao, definirVisibilidade, estaVisivel, ligarLaco } from "./laco.js";
 import { atualizar, iniciar, saltar, pausar, continuar, podeReiniciar } from "./partida.js";
 
 function acao() {
@@ -26,9 +26,9 @@ document.addEventListener("keydown", (e) => {
   const teclaDeSalto = e.key === " " || e.code === "Space" || e.key === "ArrowUp";
   if (!teclaDeSalto || e.repeat) return;
   const focoNaFaixa = area.contains(document.activeElement);
-  if (jogo.fase !== "jogando" && !focoNaFaixa) return;
-  const focoEmBotao = document.activeElement && document.activeElement.closest("button");
-  if (focoEmBotao && jogo.fase !== "jogando") return;
+  const focoEmControle = document.activeElement && document.activeElement.closest("a, button, input, textarea, select, summary");
+  if (jogo.fase !== "jogando" && !focoNaFaixa && (!estaVisivel() || focoEmControle)) return;
+  if (focoEmControle && jogo.fase !== "jogando") return;
   e.preventDefault();
   acao();
 });

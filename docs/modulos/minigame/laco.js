@@ -8,6 +8,7 @@ let quadroPedido = 0;
 
 export function definirAtualizacao(funcao) { atualizar = funcao; }
 export function definirVisibilidade(valor) { visivel = valor; }
+export function estaVisivel() { return visivel; }
 export function esquecerQuadro() { ultimoQuadro = 0; }
 
 function precisaAnimar() {

@@ -15,7 +15,7 @@ const colidir = (page) => page.evaluate(async () => {
   const { jogo } = await import("/modulos/minigame/estado.js");
   jogo.y = jogo.chao - jogo.tam / 2;
   jogo.vy = 0;
-  const corpo = { tipo: "asteroide", deslocamento: 0, raio: 30, pontos: [1, 1, 1, 1, 1, 1, 1, 1], giro: 0, cor: "140,196,255" };
+  const corpo = { tipo: "asteroide", deslocamento: 0, raio: 30, altura: 25.5, voando: false, fase: 0, pontos: [1, 1, 1, 1, 1, 1, 1, 1], giro: 0, cor: "140,196,255" };
   jogo.obstaculos.push({ x: jogo.x - 10, largura: 60, corpos: [corpo] });
 });
 const aguardarFase = (page, esperada, tempo = 40000) =>
@@ -63,6 +63,53 @@ test.describe("minigame espacial", () => {
     await page.keyboard.press("Space");
     expect(await fase(page)).toBe("jogando");
     expect(await page.evaluate(() => scrollY)).toBe(antes);
+  });
+
+  test("inicia com a barra de espaço sem foco na faixa, enquanto ela está na tela", async ({ page }) => {
+    await abrir(page);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    const antes = await page.evaluate(() => scrollY);
+    await page.keyboard.press("Space");
+    expect(await fase(page)).toBe("jogando");
+    expect(await page.evaluate(() => scrollY)).toBe(antes);
+    await page.keyboard.press("Space");
+    await expect.poll(() => page.evaluate(async () => (await import("/modulos/minigame/estado.js")).jogo.noChao)).toBe(false);
+  });
+
+  test("obstáculos voam em duas alturas acima do chão e são de formas espaciais variadas", async ({ page }) => {
+    await abrir(page);
+    const sorteio = await page.evaluate(async () => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      const { novoObstaculo } = await import("/modulos/minigame/obstaculos.js");
+      jogo.nivel = 12;
+      const corpos = Array.from({ length: 600 }, () => novoObstaculo().corpos).flat();
+      const voadores = corpos.filter((c) => c.voando);
+      const alturas = [...new Set(voadores.map((c) => Math.round((c.altura - jogo.tam / 2) / (jogo.altura * .4) * 10) / 10))].sort();
+      return { alturas, tipos: [...new Set(corpos.map((c) => c.tipo))].sort(), noChao: corpos.filter((c) => !c.voando).length };
+    });
+    expect(sorteio.alturas).toEqual([.6, 1]);
+    expect(sorteio.tipos).toEqual(["asteroide", "cometa", "cristal", "lua", "ovni", "planeta", "satelite"]);
+    expect(sorteio.noChao).toBeGreaterThan(0);
+  });
+
+  test("obstáculo voador deixa passar por baixo quem está no chão e atinge quem salta", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    const colocar = (noChao) => page.evaluate(async (noChao) => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      jogo.obstaculos = [];
+      jogo.y = noChao ? jogo.chao - jogo.tam / 2 : jogo.chao - jogo.tam / 2 - jogo.altura * .4 * .6;
+      jogo.vy = 0;
+      jogo.noChao = noChao;
+      const raio = jogo.altura * .06;
+      const corpo = { tipo: "cometa", deslocamento: 0, raio, altura: jogo.tam / 2 + jogo.altura * .4 * .6, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" };
+      jogo.obstaculos.push({ x: jogo.x - raio, largura: raio * 2, corpos: [corpo] });
+    }, noChao);
+    await colocar(true);
+    await page.waitForTimeout(150);
+    expect(await fase(page)).toBe("jogando");
+    await colocar(false);
+    await aguardarFase(page, "fim", 5000);
   });
 
   test("inicia com a seta para cima", async ({ page }) => {
