@@ -1,0 +1,149 @@
+// Testes do minigame espacial (faixa logo abaixo da abertura). Rodar: npx playwright test minigame
+import { test, expect } from "@playwright/test";
+
+async function abrir(page, largura = 1284, altura = 800) {
+  await page.setViewportSize({ width: largura, height: altura });
+  await page.goto("/index.html");
+  await page.waitForLoadState("load");
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    document.getElementById("jogo-area").scrollIntoView({ block: "center" });
+  });
+  await page.waitForTimeout(400);
+}
+const fase = (page) => page.locator("#jogo-area").getAttribute("data-estado");
+// O jogo anda em tempo de jogo (quadros limitados a 32 ms): no WebKit sem GPU a colisão leva ~17 s reais.
+const aguardarFase = (page, esperada, tempo = 40000) =>
+  expect.poll(() => fase(page), { timeout: tempo }).toBe(esperada);
+
+test.describe("minigame espacial", () => {
+  test.setTimeout(60000);
+  test("a faixa fica entre a abertura e o Sobre e começa parada", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    const ordem = await page.evaluate(() => {
+      const topo = (s) => document.querySelector(s).getBoundingClientRect().top + scrollY;
+      return [topo("#inicio"), topo("#jogo-area"), topo("#sobre")];
+    });
+    expect(ordem[0]).toBeLessThan(ordem[1]);
+    expect(ordem[1]).toBeLessThan(ordem[2]);
+    expect(await fase(page)).toBe("parado");
+    await expect(page.locator("#jogo-dica")).toContainText("pressione espaço");
+    const caixa = await page.locator("#jogo-area").boundingBox();
+    expect(caixa.height).toBeLessThanOrEqual(200);
+  });
+
+  test("inicia com clique, salta e mostra a distância", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    expect(await fase(page)).toBe("jogando");
+    await expect(page.locator("#jogo-pausa")).toBeVisible();
+    await expect(page.locator("#jogo-dica")).toBeHidden();
+    await expect.poll(() => page.locator("#jogo-placar").textContent()).not.toBe("0 m");
+  });
+
+  test("inicia com a barra de espaço quando a faixa tem foco, sem rolar a página", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").focus();
+    const antes = await page.evaluate(() => scrollY);
+    await page.keyboard.press("Space");
+    expect(await fase(page)).toBe("jogando");
+    expect(await page.evaluate(() => scrollY)).toBe(antes);
+  });
+
+  test("inicia com a seta para cima", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").focus();
+    await page.keyboard.press("ArrowUp");
+    expect(await fase(page)).toBe("jogando");
+  });
+
+  test("a barra de espaço fora da faixa continua rolando a página", async ({ page }) => {
+    await page.setViewportSize({ width: 1284, height: 800 });
+    await page.goto("/index.html");
+    await page.waitForLoadState("load");
+    await page.keyboard.press("Space");
+    await page.waitForTimeout(500);
+    expect(await fase(page)).toBe("parado");
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  });
+
+  test("responde ao toque no celular", { tag: "@webkit" }, async ({ browser }) => {
+    const contexto = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await contexto.newPage();
+    await page.goto("/index.html");
+    await page.waitForLoadState("load");
+    await page.evaluate(() => document.getElementById("jogo-area").scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(400);
+    await page.locator("#jogo-area").tap({ position: { x: 150, y: 60 } });
+    expect(await fase(page)).toBe("jogando");
+    const semRolagemLateral = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    expect(semRolagemLateral).toBe(true);
+    await contexto.close();
+  });
+
+  test("colisão explode o mascote, mostra o fim de jogo e reinicia", { tag: "@webkit" }, async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await aguardarFase(page, "fim");
+    await expect(page.locator("#jogo-fim")).toBeVisible();
+    await expect(page.locator("#jogo-resultado")).toContainText(" m");
+    await expect(page.locator("#jogo-status")).toContainText("Fim de jogo");
+    await page.locator("#jogo-reiniciar").click();
+    expect(await fase(page)).toBe("jogando");
+    await expect(page.locator("#jogo-fim")).toBeHidden();
+  });
+
+  test("pausa pelo botão e continua com o espaço", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await page.locator("#jogo-pausa").click();
+    expect(await fase(page)).toBe("pausado");
+    await page.locator("#jogo-area").focus();
+    await page.keyboard.press("Space");
+    expect(await fase(page)).toBe("jogando");
+  });
+
+  test("pausa sozinho quando a faixa sai da tela", async ({ page }) => {
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => fase(page)).toBe("pausado");
+  });
+
+  test("com movimento reduzido não há partículas e o jogo ainda funciona", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await aguardarFase(page, "fim");
+    await expect(page.locator("#jogo-fim")).toBeVisible();
+  });
+
+  test("não gera erros no console nem altera as outras seções", async ({ page }) => {
+    const erros = [];
+    page.on("console", (m) => { if (["error", "warning"].includes(m.type())) erros.push(m.text()); });
+    page.on("pageerror", (e) => erros.push(e.message));
+    await abrir(page);
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await aguardarFase(page, "fim");
+    for (const id of ["sobre", "competencias", "experiencia", "projetos", "contato"]) {
+      await expect(page.locator("#" + id)).toHaveCount(1);
+    }
+    expect(erros).toEqual([]);
+  });
+
+  test("o céu não desenha rede de linhas entre as estrelas (só a cauda dos cometas)", async ({ page }) => {
+    await abrir(page, 1284);
+    await page.evaluate(() => scrollTo(0, 0));
+    const maximoPorQuadro = await page.evaluate(async () => {
+      const ctx = document.getElementById("ceu").getContext("2d");
+      let atual = 0, maximo = 0;
+      const linha = ctx.lineTo.bind(ctx), limpar = ctx.clearRect.bind(ctx);
+      ctx.lineTo = (...a) => { atual++; maximo = Math.max(maximo, atual); return linha(...a); };
+      ctx.clearRect = (...a) => { atual = 0; return limpar(...a); };
+      await new Promise((r) => setTimeout(r, 9000));
+      return maximo;
+    });
+    // no máximo 2 cometas por vez, cada um com um traço; uma rede de estrelas teria dezenas
+    expect(maximoPorQuadro).toBeLessThanOrEqual(2);
+  });
+});

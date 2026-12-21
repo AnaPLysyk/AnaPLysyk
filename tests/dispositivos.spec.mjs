@@ -128,7 +128,7 @@ for (const perfil of PERFIS) {
       });
     }
 
-    test("teclado: Tab percorre os primeiros controles com foco visível", async ({ page }) => {
+    test("teclado: Tab percorre os primeiros controles com foco visível", async ({ page, browserName }) => {
       await page.goto("/index.html");
       await page.waitForLoadState("load");
       await page.waitForTimeout(400);
@@ -156,7 +156,9 @@ for (const perfil of PERFIS) {
         if (!foco.visivel || !foco.naTela) semFoco.push(foco);
       }
       expect(semFoco).toEqual([]);
-      expect(paradas, "o teclado precisa alcançar vários controles").toBeGreaterThanOrEqual(6);
+      // WebKit (preferências do Safari) pula links: restam só a faixa do minigame e seus botões
+      const minimo = browserName === "webkit" ? 1 : 6;
+      expect(paradas, "o teclado precisa alcançar os controles").toBeGreaterThanOrEqual(minimo);
     });
   });
 }
