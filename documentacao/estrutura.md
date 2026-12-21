@@ -45,7 +45,7 @@ docs/
 | `laco.js` | Laço de animação, ativo só com a faixa visível |
 | `desenho.js` | Compõe o quadro |
 | `cenario.js` | Faixas do chão em perspectiva |
-| `obstaculos.js` | Obstáculos do chão (asteroides, planetas, cristais) e voadores em três alturas (cometas, satélites, ovnis, luas): criação, colisão e desenho |
+| `obstaculos.js` | Obstáculos do chão (asteroides, planetas, cristais) e voadores em três alturas (cometas, satélites, ovnis, luas, buracos negros, telescópio James Webb): criação, colisão e desenho |
 | `personagem.js` | Mascote e sombra |
 | `explosao.js` | Partículas e anéis da colisão |
 | `interface.js` | Elementos da página (placar, dica, pausa, fim) |
