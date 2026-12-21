@@ -31,8 +31,8 @@ function atualizar() {
   const passeioX = largura * (.5 + (estreita ? .2 : .26) * Math.sin(rolagem / 1100));
   const passeioY = altura * (.52 + .05 * Math.cos(rolagem / 800));
 
-  const aoFinal = estreita || !contato ? 0 : suavizar(entre((altura * .85 - contato.getBoundingClientRect().top) / (altura * .45), 0, 1));
-  const lugarVazioX = largura * .7;
+  const aoFinal = estreita || !contato ? 0 : suavizar(entre((altura * .85 - contato.getBoundingClientRect().top) / (altura * .3), 0, 1));
+  const lugarVazioX = largura * .9;
   const lugarVazioY = entre(contato ? contato.getBoundingClientRect().top + 70 : altura / 2, altura * .25, altura * .7);
 
   const x = misturar(misturar(heroiX, passeioX, suave * movimento), lugarVazioX, aoFinal);
@@ -40,7 +40,7 @@ function atualizar() {
 
   palco.style.setProperty("--orbe-x", `${(x - larguraOrbe / 2).toFixed(1)}px`);
   palco.style.setProperty("--orbe-y", `${(y - alturaOrbe / 2).toFixed(1)}px`);
-  palco.style.setProperty("--orbe-esc", misturar(misturar(1, .85, suave), .55, aoFinal).toFixed(3));
+  palco.style.setProperty("--orbe-esc", misturar(misturar(1, .85, suave), .42, aoFinal).toFixed(3));
   palco.style.setProperty("--orbe-op", misturar(misturar(estreita ? .9 : 1, .15, suave), .85, aoFinal).toFixed(3));
 
   aneis.forEach((anel) => {

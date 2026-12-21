@@ -31,3 +31,23 @@ test("com reduzir movimento o orbe não gira nem se desloca", async ({ page }) =
   const depois = await page.evaluate(() => [document.getElementById("anel-azul").getAttribute("transform"), document.querySelector(".palco-orbe").style.getPropertyValue("--orbe-x")]);
   expect(depois).toEqual(antes);
 });
+
+for (const largura of [1337, 1200]) {
+  test(`no fim da página o orbe não cobre o título de Contato (${largura}px)`, async ({ page }) => {
+    await abrir(page, largura);
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, document.body.scrollHeight); });
+    await page.waitForTimeout(2500);
+    const caixas = await page.evaluate(() => {
+      const titulo = document.createRange();
+      titulo.selectNodeContents(document.getElementById("t-contato"));
+      const orbe = document.querySelector(".orbe").getBoundingClientRect();
+      return { titulo: [...titulo.getClientRects()].map((r) => ({ esq: r.left, dir: r.right, topo: r.top, base: r.bottom })), orbe: { esq: orbe.left, dir: orbe.right, topo: orbe.top, base: orbe.bottom } };
+    });
+    // o miolo do desenho (as órbitas ocupam cerca de 80% da largura e 55% da altura do SVG) não pode atravessar o texto do título
+    const miolo = { esq: caixas.orbe.esq + (caixas.orbe.dir - caixas.orbe.esq) * .1, dir: caixas.orbe.dir - (caixas.orbe.dir - caixas.orbe.esq) * .1, topo: caixas.orbe.topo + (caixas.orbe.base - caixas.orbe.topo) * .2, base: caixas.orbe.base - (caixas.orbe.base - caixas.orbe.topo) * .2 };
+    for (const linha of caixas.titulo) {
+      const cruza = linha.esq < miolo.dir && linha.dir > miolo.esq && linha.topo < miolo.base && linha.base > miolo.topo;
+      expect(cruza, `linha do título ${JSON.stringify(linha)} x orbe ${JSON.stringify(miolo)}`).toBe(false);
+    }
+  });
+}
