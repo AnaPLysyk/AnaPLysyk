@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const servidor = spawn("node", ["tests/suporte/servidor.mjs"], { cwd: raiz });
+const servidor = spawn(process.execPath, ["tests/suporte/servidor.mjs"], { cwd: raiz });
 await new Promise((pronto) => setTimeout(pronto, 1500));
 try {
   const navegador = await chromium.launch();
