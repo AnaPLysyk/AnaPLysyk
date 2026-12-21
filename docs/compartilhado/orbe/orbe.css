@@ -1,5 +1,5 @@
 :root{--orbe-largura:min(40vw,36rem)}
-.palco-orbe{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;width:var(--orbe-largura);aspect-ratio:600/470;opacity:var(--orbe-op,.35);transform:translate3d(var(--orbe-x,calc(100vw - var(--orbe-largura) - 3vw)),var(--orbe-y,calc(50vh - var(--orbe-largura)*.39)),0)}
+.palco-orbe{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;width:var(--orbe-largura);aspect-ratio:600/470;opacity:var(--orbe-op,.35);transform:translate3d(var(--orbe-x,calc(100vw - var(--orbe-largura) - 3vw)),var(--orbe-y,calc(50vh - var(--orbe-largura)*.39)),0) scale(var(--orbe-esc,1))}
 .orbe-camada{position:absolute;inset:0}
 .orbe{width:100%;height:100%;overflow:visible;animation:flutua 9s ease-in-out infinite}
 .trilha-o{stroke-width:1.4;opacity:.3}
