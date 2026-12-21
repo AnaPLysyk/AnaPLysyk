@@ -1,7 +1,7 @@
 import { AZUL, ROSA, VIOLETA, BRANCO, VOLTA } from "./cores.js";
 import { jogo } from "./estado.js";
 
-const ALCANCE_DO_PUXAO = 3.2;
+const ALCANCE_DO_PUXAO = 3.6;
 const AEREOS = ["cometa", "satelite", "ovni", "lua", "buraco-negro", "buraco-branco", "telescopio"];
 const NIVEIS_DO_VOO = [{ nome: "baixo", alcance: .12 }, { nome: "meio", alcance: .4 }, { nome: "alto", alcance: .6 }];
 
@@ -104,6 +104,20 @@ export function puxaoDoBuracoNegro(obstaculo) {
     puxao += Math.sign(dy) * jogo.gravidade * .3 * (1 - distancia / alcance);
   });
   return puxao;
+}
+
+// Quanto a mascote está sendo sugada (0 a 1) e para onde fica o buraco negro mais forte.
+export function succaoSobreAMascote() {
+  let melhor = { forca: 0, dx: 0, dy: 0 };
+  jogo.obstaculos.forEach((obstaculo) => obstaculo.corpos.forEach((corpo) => {
+    if (corpo.tipo !== "buraco-negro") return;
+    const c = centro(obstaculo, corpo);
+    const dx = c.x - jogo.x;
+    const dy = c.y - jogo.y;
+    const forca = Math.max(0, 1 - Math.hypot(dx, dy) / (corpo.raio * ALCANCE_DO_PUXAO));
+    if (forca > melhor.forca) melhor = { forca, dx, dy };
+  }));
+  return melhor;
 }
 
 // O buraco branco é a saída: quem o atravessa reaparece mais adiante, sem obstáculos pela frente.
@@ -213,22 +227,36 @@ function desenharLua(ctx, corpo, cx, cy) {
 
 function desenharBuracoNegro(ctx, corpo, cx, cy) {
   const r = corpo.raio;
-  const halo = ctx.createRadialGradient(cx, cy, r * .8, cx, cy, r * 3);
-  halo.addColorStop(0, `rgba(${VIOLETA},.45)`); halo.addColorStop(1, `rgba(${VIOLETA},0)`);
+  const disco = (fundo) => {
+    const g = ctx.createLinearGradient(cx - r * 2.3, 0, cx + r * 2.3, 0);
+    g.addColorStop(0, "rgba(255,120,40,0)"); g.addColorStop(.25, "rgba(255,150,60,.9)"); g.addColorStop(.5, "rgba(255,235,200,1)"); g.addColorStop(.75, "rgba(255,150,60,.9)"); g.addColorStop(1, "rgba(255,120,40,0)");
+    ctx.save();
+    ctx.beginPath(); ctx.rect(cx - r * 3, fundo ? cy - r * 3 : cy, r * 6, r * 3); ctx.clip();
+    ctx.strokeStyle = g; ctx.lineWidth = r * .32;
+    ctx.beginPath(); ctx.ellipse(cx, cy, r * 1.9, r * .5, 0, 0, VOLTA); ctx.stroke();
+    ctx.restore();
+  };
+  const halo = ctx.createRadialGradient(cx, cy, r * .9, cx, cy, r * 2.6);
+  halo.addColorStop(0, "rgba(255,160,80,.35)"); halo.addColorStop(1, "rgba(255,160,80,0)");
   ctx.fillStyle = halo;
-  ctx.beginPath(); ctx.arc(cx, cy, r * 3, 0, VOLTA); ctx.fill();
-  // pontos que giram em espiral para dentro, como matéria sendo sugada
-  for (let i = 0; i < 14; i++) {
-    const t = (jogo.relogio * .55 + i / 14) % 1;
-    const angulo = corpo.fase + i * 2.4 + t * 5;
-    const distancia = r * (3 - 2.1 * t);
-    ctx.fillStyle = `rgba(${i % 2 ? AZUL : ROSA},${(.9 * (1 - t * .5)).toFixed(2)})`;
-    ctx.beginPath(); ctx.arc(cx + Math.cos(angulo) * distancia, cy + Math.sin(angulo) * distancia * .55, 1.4 + (1 - t) * 1.8, 0, VOLTA); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r * 2.6, 0, VOLTA); ctx.fill();
+  disco(true);
+  ctx.fillStyle = "#000";
+  ctx.beginPath(); ctx.arc(cx, cy, r * .9, 0, VOLTA); ctx.fill();
+  // luz do disco entortada pela gravidade, passando por cima e por baixo do horizonte
+  ctx.strokeStyle = "rgba(255,225,180,.9)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 1.02, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,170,90,.7)";
+  ctx.beginPath(); ctx.arc(cx, cy, r * 1.02, Math.PI * .15, Math.PI * .85); ctx.stroke();
+  disco(false);
+  // fios de matéria girando para dentro
+  for (let i = 0; i < 10; i++) {
+    const t = (jogo.relogio * .7 + i / 10) % 1;
+    const angulo = corpo.fase + i * 2.2 + t * 4;
+    const distancia = r * (3.3 - 2.3 * t);
+    ctx.fillStyle = `rgba(255,${180 + i * 6},120,${(.8 * (1 - t)).toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(angulo) * distancia, cy + Math.sin(angulo) * distancia * .6, 1.2 + (1 - t) * 1.6, 0, VOLTA); ctx.fill();
   }
-  ctx.fillStyle = "#02030a";
-  ctx.beginPath(); ctx.arc(cx, cy, r * .85, 0, VOLTA); ctx.fill();
-  ctx.strokeStyle = "rgba(255,190,130,.95)"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(cx, cy, r * .85, 0, VOLTA); ctx.stroke();
 }
 
 function desenharBuracoBranco(ctx, corpo, cx, cy) {
