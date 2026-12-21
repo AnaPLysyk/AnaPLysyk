@@ -1,3 +1,13 @@
+const CHAVE_DO_RECORDE = "jogo-recorde";
+
+function lerRecorde() {
+  try { return Number(localStorage.getItem(CHAVE_DO_RECORDE)) || 0; } catch { return 0; }
+}
+
+export function guardarRecorde(metros) {
+  try { localStorage.setItem(CHAVE_DO_RECORDE, String(metros)); } catch { /* sem armazenamento: o recorde vale só até fechar a página */ }
+}
+
 export const jogo = {
   fase: "parado",
   largura: 0,
@@ -14,7 +24,7 @@ export const jogo = {
   velocidade: 0,
   distancia: 0,
   nivel: 1,
-  recorde: 0,
+  recorde: lerRecorde(),
   relogio: 0,
   explodiuEm: 0,
   clarao: -10,

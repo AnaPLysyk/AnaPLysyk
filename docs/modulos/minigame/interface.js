@@ -37,7 +37,12 @@ export function definirFase(fase) {
 
 export function anunciar(texto) { status.textContent = texto; }
 export function mostrarDica(texto) { dica.textContent = texto; dica.hidden = !texto; }
-export function mostrarDistancia() { placar.textContent = `Nível ${jogo.nivel} · ${Math.floor(jogo.distancia)} m`; }
+// O recorde mostrado é sempre o maior entre o guardado e a distância desta partida.
+export function mostrarDistancia() {
+  const metros = Math.floor(jogo.distancia);
+  const recorde = Math.max(jogo.recorde, metros);
+  placar.textContent = `${recorde > 0 ? `Recorde ${recorde} m · ` : ""}Nível ${jogo.nivel} · ${metros} m`;
+}
 
 export function avisarNivel() {
   const aviso = `Nível ${jogo.nivel}`;
@@ -57,3 +62,5 @@ export function mostrarFim(texto) {
   painelFim.hidden = false;
   botaoReiniciar.focus({ preventScroll: true });
 }
+
+mostrarDistancia();

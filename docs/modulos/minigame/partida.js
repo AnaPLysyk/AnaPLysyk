@@ -1,4 +1,4 @@
-import { jogo, reduzido } from "./estado.js";
+import { jogo, reduzido, guardarRecorde } from "./estado.js";
 import { novoObstaculo, precisaDeNovoObstaculo, colidiu, corpoQueColidiu, puxaoDoBuracoNegro, atravessouBuracoBranco } from "./obstaculos.js";
 import { limparExplosao, criarExplosao, atualizarExplosao } from "./explosao.js";
 import { desenhar } from "./desenho.js";
@@ -65,7 +65,7 @@ function terminar() {
   jogo.terminouEm = performance.now();
   const metros = Math.floor(jogo.distancia);
   const novoRecorde = metros > jogo.recorde;
-  if (novoRecorde) jogo.recorde = metros;
+  if (novoRecorde) { jogo.recorde = metros; guardarRecorde(metros); }
   mostrarFim(`Nível ${jogo.nivel} · ${metros} m${novoRecorde && metros > 0 ? " · novo recorde" : ""}`);
   anunciar(`Fim de jogo. Nível ${jogo.nivel}, distância: ${metros} metros.`);
   desenhar();

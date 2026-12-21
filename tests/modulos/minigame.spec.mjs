@@ -177,6 +177,24 @@ test.describe("minigame espacial", () => {
     await aguardarFase(page, "fim", 3000);
   });
 
+  test("o recorde aparece no placar, sobe junto com uma partida melhor e fica guardado", async ({ page }) => {
+    await page.addInitScript(() => { if (!localStorage.getItem("jogo-recorde")) localStorage.setItem("jogo-recorde", "50"); });
+    await abrir(page);
+    const placar = page.locator("#jogo-placar");
+    await expect(placar).toContainText("Recorde 50 m");
+    await page.locator("#jogo-area").click({ position: { x: 200, y: 60 } });
+    await page.evaluate(async () => { const { jogo } = await import("/modulos/minigame/estado.js"); jogo.distancia = 120; });
+    await expect(placar).toContainText("Recorde 120 m");
+    await page.evaluate(async () => {
+      const { jogo } = await import("/modulos/minigame/estado.js");
+      const raio = jogo.altura * .06;
+      jogo.y = jogo.chao - jogo.tam / 2 - jogo.salto * .4; jogo.vy = 0; jogo.noChao = false;
+      jogo.obstaculos = [{ x: jogo.x - raio, largura: raio * 2, corpos: [{ tipo: "cometa", deslocamento: 0, raio, altura: jogo.tam / 2 + jogo.salto * .4, voando: true, fase: 0, pontos: [1], giro: 0, cor: "140,196,255" }] }];
+    });
+    await aguardarFase(page, "fim", 5000);
+    expect(await page.evaluate(() => localStorage.getItem("jogo-recorde"))).toBe("120");
+  });
+
   test("Enter inicia e salta, sem foco na faixa, enquanto ela está na tela", async ({ page }) => {
     await abrir(page);
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
