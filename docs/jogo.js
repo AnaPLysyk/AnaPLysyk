@@ -220,7 +220,7 @@
   var projetos = {
     qa: {
       moldura: "Prumo QA",
-      resumo: "Aplicativo desktop que reúne casos, planos, execuções e evidências de teste, com integração a Jira, Qase e GitHub.",
+      resumo: "Aplicativo desktop que reúne casos, planos, execuções e evidências de teste. Importa dados do Jira, do Qase e do GitHub.",
       imagens: [
         { id: "qa-inicio", titulo: "Início" },
         { id: "qa-testes", titulo: "Testes" },
@@ -246,7 +246,7 @@
       facetas: {
         desafio: "<p>Qualquer pessoa montar e publicar o próprio site, com conta, dados e endereço só dela.</p>",
         construcao: "<p>React e TypeScript no front, Fastify na API e PostgreSQL. Código dividido em plataforma, sites gerados e compartilhado.</p>",
-        testes: "<div class=\"numeros\"><div><b>828</b><span>cenários<br>@CT-</span></div><div><b>112</b><span>arquivos de<br>feature</span></div><div><b>11</b><span>já executam<br>em Gherkin</span></div></div><p class=\"nota-num\">Contagem do repositório, não de uma rodada. As demais features documentam specs que seguem em código.</p>",
+        testes: "<p>Cenários em Gherkin identificados por @CT-, separados por tipo (API, interface, segurança, carga). Alguns já executam como Gherkin no Playwright; os demais documentam testes que ainda são escritos em código.</p>",
         tecnologias: ["React", "TypeScript", "Fastify", "PostgreSQL", "Playwright", "Gherkin / BDD", "OpenAPI"]
       },
       links: [["Abrir o Prumo G3", "https://prumog3.onrender.com"]]

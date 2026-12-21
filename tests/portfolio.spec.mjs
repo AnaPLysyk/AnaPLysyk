@@ -217,7 +217,7 @@ test.describe("layout responsivo", () => {
   test("<details> abertos ≥900px e recolhidos abaixo, inclusive ao redimensionar", async ({ page }) => {
     const abertos = () => page.evaluate(() => [...document.querySelectorAll("details.recolhe")].map((d) => d.open));
     await abrir(page, 899);
-    expect(await page.locator("details.recolhe").count()).toBe(3); // 3 fichas do Prumo G3
+    expect(await page.locator("details.recolhe").count()).toBe(1); // o estudo de caso do Prumo G3
     expect((await abertos()).every((x) => x === false)).toBe(true);
     await page.setViewportSize({ width: 900, height: 800 });
     await page.waitForTimeout(150);
