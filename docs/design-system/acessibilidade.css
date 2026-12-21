@@ -1,0 +1,4 @@
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:absolute;left:-999px;top:0;background:var(--rosa);color:#000;padding:.6rem 1rem;z-index:var(--camada-pular);font-weight:700}
+.pular:focus{left:0}
+.pular+.pular{top:2.8rem}

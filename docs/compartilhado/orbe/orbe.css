@@ -1,0 +1,20 @@
+:root{--orbe-largura:min(40vw,36rem)}
+.palco-orbe{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;width:var(--orbe-largura);aspect-ratio:600/470;opacity:var(--orbe-op,.35);transform:translate3d(var(--orbe-x,calc(100vw - var(--orbe-largura) - 3vw)),var(--orbe-y,calc(50vh - var(--orbe-largura)*.39)),0) scale(var(--orbe-esc,1))}
+.orbe-camada{position:absolute;inset:0}
+.orbe{width:100%;height:100%;overflow:visible;animation:flutua 9s ease-in-out infinite}
+.trilha-o{stroke-width:1.4;opacity:.3}
+.arco{stroke-width:2.6;stroke-dasharray:15 85;animation:giro 14s linear infinite}
+.azul{stroke:var(--azul-2)}
+.branca{stroke:#aab4cc}
+.vermelha{stroke:var(--vermelho)}
+.arco.branca{animation-duration:19s;stroke-dasharray:13 87}
+.arco.vermelha{animation-duration:24s;animation-direction:reverse}
+.trilha-o.branca{stroke-dasharray:3 6;opacity:.38}
+.particula{animation:pulso 4.5s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.2}}
+@keyframes giro{to{stroke-dashoffset:-100}}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+@media (max-width:1100px){:root{--orbe-largura:min(70vw,24rem)}}
+@media (max-width:720px){:root{--orbe-largura:min(64vw,15rem)}}
+@media (max-width:720px) and (max-height:760px){:root{--orbe-largura:min(40vw,8rem)}}
+@media (max-width:360px) and (max-height:600px){:root{--orbe-largura:5rem}}

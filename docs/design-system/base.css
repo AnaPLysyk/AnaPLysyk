@@ -1,0 +1,12 @@
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:5.5rem;color-scheme:dark}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 var(--t-corpo)/1.65 var(--corpo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{position:relative}
+main:focus{outline:none}
+img{max-width:100%;display:block}
+a{color:var(--azul-2);text-underline-offset:.2em}
+a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+p{margin:0 0 1rem}
+em{font-style:normal}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:6px}

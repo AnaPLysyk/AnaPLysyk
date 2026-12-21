@@ -1,0 +1,25 @@
+.topo{position:fixed;inset:0 0 auto;z-index:var(--camada-topo);display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem var(--lado);background:rgba(5,7,13,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.marca{display:flex;align-items:center;gap:.6rem;min-height:44px;color:var(--texto);text-decoration:none;font:600 1rem var(--titulo);letter-spacing:-.01em;white-space:nowrap}
+.marca-foto{width:2rem;height:2rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--linha-forte)}
+.menu{display:flex;align-items:center;gap:.25rem}
+.menu a{position:relative;padding:.55rem .8rem;color:var(--suave);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.3rem;height:1px;background:var(--azul-2);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:hover,.menu a:focus-visible{color:#fff}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+.menu-botao{display:none;position:relative;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--texto)}
+.menu-botao:hover{background:var(--hover-fundo)}
+.menu-barras,.menu-barras::before{position:absolute;left:13px;width:18px;height:1.5px;border-radius:1px;background:currentColor;transition:transform .25s,top .25s}
+.menu-barras{top:19px}
+.menu-barras::before{content:"";left:0;top:7px}
+.menu-botao[aria-expanded="true"] .menu-barras{transform:rotate(45deg)}
+.menu-botao[aria-expanded="true"] .menu-barras::before{top:0;transform:rotate(-90deg)}
+@media (max-width:1100px){.marca{min-width:44px;justify-content:center}}
+@media (max-width:899px){
+.menu-botao{display:block}
+.menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.25rem var(--lado) .75rem;background:rgba(5,7,13,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.menu.aberto{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
+.menu a{display:flex;align-items:center;min-height:48px;padding:0 .25rem;font-size:1rem;border-top:1px solid var(--linha)}
+.menu a:first-child{border-top:0}
+.menu a::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.menu,.menu a::after,.menu-barras,.menu-barras::before{transition:none}}

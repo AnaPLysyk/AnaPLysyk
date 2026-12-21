@@ -5,29 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070d">
-<title>Ana Paula Lysyk, QA Engineer · Explore o universo da Ana</title>
-<meta name="description" content="Ana Paula Lysyk, QA Engineer: quatro missões curtas para conhecer como ela pensa. Encontre o bug, explore o Prumo QA e o Prumo G3, veja o método de trabalho e a trajetória.">
+<title>Ana Paula Lysyk · Analista de Testes e QA Automation</title>
+<meta name="description" content="Ana Paula Lysyk, Analista de Testes e QA Automation. Playwright, TypeScript e testes de API. Experiência, projetos e contato.">
 <link rel="canonical" href="https://anaplysyk.github.io/AnaPLysyk/">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Ana Paula Lysyk, QA Engineer">
-<meta property="og:description" content="Quatro missões curtas para conhecer como a Ana testa, automatiza e investiga. Marca Prumo.">
+<meta property="og:title" content="Ana Paula Lysyk · Analista de Testes e QA Automation">
+<meta property="og:description" content="Playwright, TypeScript e testes de API. Experiência, projetos e contato.">
 <meta property="og:url" content="https://anaplysyk.github.io/AnaPLysyk/">
 <meta property="og:image" content="https://anaplysyk.github.io/AnaPLysyk/img/og.png">
+<meta property="og:image:alt" content="Mascote do Prumo, com o nome Ana Paula Lysyk">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=20270101">
+<link rel="preload" href="design-system/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design-system/fontes.css?v=20270107">
+<link rel="stylesheet" href="design-system/tokens.css?v=20270107">
+<link rel="stylesheet" href="design-system/base.css?v=20270107">
+<link rel="stylesheet" href="design-system/tipografia.css?v=20270107">
+<link rel="stylesheet" href="design-system/botoes.css?v=20270107">
+<link rel="stylesheet" href="design-system/acessibilidade.css?v=20270107">
+<link rel="stylesheet" href="design-system/movimento.css?v=20270107">
+<link rel="stylesheet" href="design-system/secao.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/fundo-espacial/fundo-espacial.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/orbe/orbe.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/topo/topo.css?v=20270107">
+<link rel="stylesheet" href="compartilhado/rodape/rodape.css?v=20270107">
+<link rel="stylesheet" href="modulos/abertura/abertura.css?v=20270107">
+<link rel="stylesheet" href="modulos/minigame/minigame.css?v=20270107">
+<link rel="stylesheet" href="modulos/sobre/sobre.css?v=20270107">
+<link rel="stylesheet" href="modulos/competencias/competencias.css?v=20270107">
+<link rel="stylesheet" href="modulos/experiencia/experiencia.css?v=20270107">
+<link rel="stylesheet" href="modulos/projetos/projetos.css?v=20270107">
+<link rel="stylesheet" href="modulos/contato/contato.css?v=20270107">
+<link rel="stylesheet" href="design-system/impressao.css?v=20270107" media="print">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Ana Paula Lysyk","jobTitle":"QA Engineer","url":"https://anaplysyk.github.io/AnaPLysyk/","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}
+{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-21","mainEntity":{"@type":"Person","name":"Ana Paula Lysyk","jobTitle":"Analista de Testes (QA Automation)","url":"https://anaplysyk.github.io/AnaPLysyk/","image":"https://anaplysyk.github.io/AnaPLysyk/img/ana-perfil.webp","sameAs":["https://www.linkedin.com/in/ana-lysyk/","https://github.com/AnaPLysyk"],"knowsAbout":["Testes de software","Automação de testes","Playwright","TypeScript","PostgreSQL","Testes de API"]}}
 </script>
-<link rel="stylesheet" href="arena-tc.css?v=20270101">
 </head>
 <body>
 <canvas id="ceu" aria-hidden="true"></canvas>
 <div class="nebulosa" aria-hidden="true"></div>
 
-<!-- Símbolos reutilizados: a esfera do Prumo -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="g-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4d9bff" stop-opacity=".24"/><stop offset=".5" stop-color="#8a4dff" stop-opacity=".08"/><stop offset="1" stop-color="#4d9bff" stop-opacity="0"/></radialGradient>
@@ -36,43 +54,33 @@
 </svg>
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<a class="pular" href="#perfil">Pular para contato e perfil</a>
+<a class="pular" href="#contato">Pular para o contato</a>
 
 <header class="topo" id="topo">
-  <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><img class="marca-esfera" src="img/mascote-64.png" alt="" width="29" height="29"><span>Ana Lysyk</span></a>
-  <nav class="secoes-topo" aria-label="Seções do portfólio">
-    <a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#reconhecimento">Reconhecimento</a><a href="#arena-tc">Arena TC</a><a href="#publicacoes">Publicações</a><a href="#projetos">Projetos</a><a href="#g3">Prumo G3</a><a href="#missoes">Missões</a><a href="#contato">Contato</a>
-  </nav>
-  <nav class="progresso" aria-label="Missões e progresso">
-    <ol class="trilha" id="trilha" style="--pct:0">
-      <li><a href="#missao-1" data-passo="1" aria-label="Missão 01: Bug"><i aria-hidden="true">01</i><span>Bug</span></a></li>
-      <li><a href="#missao-2" data-passo="2" aria-label="Missão 02: Projetos"><i aria-hidden="true">02</i><span>Projetos</span></a></li>
-      <li><a href="#missao-3" data-passo="3" aria-label="Missão 03: Método"><i aria-hidden="true">03</i><span>Método</span></a></li>
-      <li><a href="#missao-4" data-passo="4" aria-label="Missão 04: Trajetória"><i aria-hidden="true">04</i><span>Trajetória</span></a></li>
-    </ol>
-    <span class="contador" id="contador" aria-live="polite"><b>0</b>/4</span>
-  </nav>
-  <a class="botao-fantasma" href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a>
-  <nav class="secoes-faixa" aria-label="Seções do portfólio (atalhos)">
-    <a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#reconhecimento">Reconhecimento</a><a href="#arena-tc">Arena TC</a><a href="#publicacoes">Publicações</a><a href="#projetos">Projetos</a><a href="#g3">Prumo G3</a><a href="#missoes">Missões</a><a href="#contato">Contato</a>
+  <a class="marca" href="#inicio" aria-label="Ana Lysyk, voltar ao início"><img class="marca-foto" src="img/ana-perfil.webp" alt="" width="32" height="32" decoding="async"><span>Ana Lysyk</span></a>
+  <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu-secoes"><span class="menu-barras" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  <nav class="menu" id="menu-secoes" aria-label="Seções do portfólio">
+    <a href="#sobre">Sobre</a><a href="#competencias">Competências</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
 <main id="conteudo" tabindex="-1">
-<!-- ============ ABERTURA ============ -->
 <section class="heroi" id="inicio" aria-labelledby="titulo-nome">
   <div class="heroi-texto">
-    <p class="rotulo">QA Engineer · Automação de Testes · Quality Engineering</p>
-    <h1 id="titulo-nome"><span class="nome-1">Ana Paula</span> <span class="nome-2">Lysyk</span></h1>
-    <p class="apresentacao">Sou analista de testes. Automatizo em Playwright e TypeScript, valido APIs e confiro dados no PostgreSQL. Procuro vaga de <strong>QA Pleno / QA Automation</strong>, inclusive remota.</p>
-    <div class="acoes">
-      <a class="botao" href="#missao-1" id="iniciar">Começar as missões</a>
-      <a class="botao-fantasma" href="#sobre">Ir direto ao perfil técnico</a>
+    <div class="heroi-nome">
+      <figure class="heroi-foto">
+        <img id="foto-ana" src="img/ana-perfil.webp" alt="Ana Paula Lysyk sorrindo, de cabelo castanho ondulado e blazer bege." width="400" height="400" fetchpriority="high" decoding="async">
+      </figure>
+      <h1 id="titulo-nome"><span class="nome-1">Ana Paula</span> <span class="nome-2">Lysyk</span></h1>
     </div>
-    <p class="nota-heroi"><span>4 missões</span><span>cerca de 2 minutos</span><span>o progresso fica só no seu navegador</span></p>
-    <noscript><p class="aviso">As missões precisam de JavaScript. Sem ele, o perfil completo está no <a href="https://github.com/AnaPLysyk/AnaPLysyk#readme" rel="noopener noreferrer">README</a>.</p></noscript>
+    <p class="apresentacao"><strong>Analista de Testes · QA · Automação de Testes.</strong> Atuo com qualidade de software, combinando testes funcionais, exploratórios, de regressão e de API com investigação técnica de defeitos. Trabalho com automação em Playwright e TypeScript para ampliar a cobertura e tornar a validação mais confiável.</p>
+    <p class="so-impressao"><a href="mailto:lysykana@gmail.com">lysykana@gmail.com</a> · <a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">linkedin.com/in/ana-lysyk</a> · <a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">github.com/AnaPLysyk</a> · Portfólio: <a href="https://anaplysyk.github.io/AnaPLysyk/" rel="noopener noreferrer">anaplysyk.github.io/AnaPLysyk</a></p>
+    <div class="acoes">
+      <a class="botao" href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">Ver perfil no LinkedIn</a>
+      <a class="botao-fantasma" href="https://github.com/AnaPLysyk" rel="noopener noreferrer">Ver projetos no GitHub</a>
+      <a class="botao-fantasma baixar-pdf" href="ana-paula-lysyk-portfolio.pdf" download>Baixar em PDF</a>
+    </div>
   </div>
-
   <div class="palco-orbe" aria-hidden="true">
     <div class="orbe-camada">
       <svg class="orbe" viewBox="0 0 600 470" focusable="false">
@@ -86,534 +94,192 @@
       </svg>
     </div>
   </div>
-  <a class="rolar" href="#missao-1" aria-label="Rolar para a missão 01"><span></span></a>
+  <a class="rolar" href="#sobre" aria-label="Rolar para a próxima seção"><span></span></a>
 </section>
 
-<!-- ============ RESUMO RÁPIDO ============ -->
-<section class="resumo-rh" id="conheca" aria-labelledby="t-rh">
-  <h2 id="t-rh">Resumo rápido</h2>
-  <dl>
-    <div><dt>Procuro</dt><dd>QA Pleno / QA Automation, inclusive remoto</dd></div>
-    <div><dt>Faço</dt><dd>Automação com Playwright e TypeScript, testes de API, validação de dados no PostgreSQL</dd></div>
-    <div><dt>Conversar</dt><dd><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a></dd></div>
-    <div><dt>Código público</dt><dd><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">GitHub</a></dd></div>
-  </dl>
-</section>
-
-<!-- ============ SOBRE ============ -->
-<section class="secao-pf sobre" id="sobre" aria-labelledby="t-sobre" tabindex="-1">
-  <figure class="retrato" id="retrato">
-    <img id="retrato-img" src="img/ana-perfil.webp" alt="Ana Paula Lysyk sorrindo, de cabelo castanho ondulado e blazer bege, em frente a um painel colorido." width="320" height="400" loading="lazy" decoding="async">
-    <figcaption>Ana Paula Lysyk · QA Engineer</figcaption>
-  </figure>
-  <div class="sobre-corpo">
-    <p class="rotulo">Sobre mim</p>
-    <h2 id="t-sobre">Qualidade que começa <em>antes do código</em></h2>
-    <p class="lead">Sou analista de testes. Faço testes funcionais, regressivos, de API e de automação, e gosto de investigar o que acontece além da tela: da interface às APIs e ao banco de dados.</p>
-    <p class="lead">No dia a dia uso Playwright e TypeScript, SQL e PostgreSQL, e registro tudo no Jira e no Qase. Também desenvolvo projetos próprios para aplicar o que sei na prática, e apresento o que aprendo: participei da Arena TC com uma palestra sobre computação quântica e fui parte da equipe que conquistou o 1º lugar no TC Awards 2025.</p>
-    <ul class="trio" aria-label="Como atuo em qualidade">
-      <li><b>Teste na camada certa</b><span>Regra de negócio se valida na API ou no banco; a interface fica com o fluxo do usuário.</span></li>
-      <li><b>Tudo rastreável</b><span>Requisito, cenário, teste e evidência, com o resultado do relatório real.</span></li>
-      <li><b>Falha intermitente é defeito</b><span>Corrijo a espera e o isolamento do teste; não escondo com retry.</span></li>
-    </ul>
-    <ul class="ferramentas" aria-label="Ferramentas e técnicas">
-      <li>Playwright</li><li>TypeScript</li><li>Page Object Model</li><li>Gherkin (BDD)</li><li>OpenAPI/Swagger</li><li>SQL e PostgreSQL</li><li>GitHub Actions</li><li>Docker</li><li>SonarCloud</li><li>Jira e Qase</li>
-    </ul>
+<section class="faixa-jogo" aria-label="Minigame opcional">
+  <div class="jogo" id="jogo-area" tabindex="0" role="group" aria-label="Minigame opcional: o mascote do Prumo corre pelo espaço. Toque, clique ou pressione a barra de espaço, a seta para cima ou Enter para saltar os asteroides.">
+    <canvas id="jogo-tela" aria-hidden="true"></canvas>
+    <p class="jogo-dica" id="jogo-dica"></p>
+    <p class="jogo-placar" id="jogo-placar" aria-hidden="true">Nível 1 · 0 m</p>
+    <button type="button" class="jogo-pausa" id="jogo-pausa" aria-label="Pausar" hidden></button>
+    <div class="jogo-fim" id="jogo-fim" hidden>
+      <p>Fim de jogo · <b id="jogo-resultado"></b></p>
+      <button type="button" class="botao" id="jogo-reiniciar">Jogar de novo</button>
+    </div>
+    <p class="sr" id="jogo-status" role="status"></p>
   </div>
 </section>
 
-<!-- ============ EXPERIÊNCIA PROFISSIONAL ============ -->
+<section class="secao-pf sobre" id="sobre" aria-labelledby="t-sobre" tabindex="-1">
+  <div class="sobre-corpo">
+    <p class="rotulo">Sobre</p>
+    <h2 id="t-sobre">Qualidade de software, <em>da interface aos dados</em></h2>
+    <p class="lead">Minha atuação em QA envolve compreender o comportamento esperado do sistema, analisar regras de negócio e validar se cada etapa do fluxo funciona corretamente.</p>
+    <p>Além dos testes na interface, investigo o comportamento das APIs, integrações e banco de dados para identificar a origem dos defeitos. Registro ocorrências com cenários de reprodução, evidências e informações técnicas que facilitam o diagnóstico e a correção pelo time de desenvolvimento.</p>
+    <p>Também desenvolvo projetos próprios para aprofundar minha experiência em arquitetura de software, automação e processos de qualidade.</p>
+    <p><strong>Minha abordagem.</strong> Trabalho com análise crítica, investigação e atenção aos detalhes. Procuro compreender o impacto de cada falha, avaliar cenários além do fluxo principal e transformar requisitos em validações objetivas. Tenho facilidade para aprender novas tecnologias e autonomia para investigar problemas, documentar descobertas e propor melhorias.</p>
+  </div>
+</section>
+
+<section class="secao-pf" id="competencias" aria-labelledby="t-comp" tabindex="-1">
+  <div class="cabeca">
+    <p class="rotulo">No que eu trabalho</p>
+    <h2 id="t-comp"><em>Competências</em></h2>
+  </div>
+  <ul class="competencias">
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><div><b>Automação de testes</b><span>Desenvolvimento de testes automatizados com Playwright e TypeScript, utilizando Page Object Model (POM), organização modular e cenários orientados a comportamento (BDD).</span></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12m0 0l-3-3m3 3l-3 3M20 16H8m0 0l3-3m-3 3l3 3"/></svg><div><b>Testes de API</b><span>Validação de APIs REST com Postman, análise de requisições e respostas, verificação de regras de negócio e conformidade com contratos OpenAPI/Swagger.</span></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><div><b>Banco de dados</b><span>Consultas SQL e validação de dados em PostgreSQL, incluindo integridade, relacionamentos, persistência e consistência das informações entre as camadas do sistema.</span></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><div><b>Testes funcionais e exploratórios</b><span>Planejamento, elaboração e execução de casos de teste, testes exploratórios, regressivos e de ponta a ponta (E2E), considerando requisitos, fluxos críticos e regras de negócio.</span></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9a3 3 0 016 0v1H9zM7 13H4m16 0h-3M7 17l-3 2m16 0l-3-2M12 10v10M9 20a3 3 0 006 0v-8H9z"/></svg><div><b>Gestão de qualidade</b><span>Organização de cenários, planos, execuções e defeitos com Jira e Qase. Utilização do Git e GitHub para versionamento, colaboração e acompanhamento das alterações.</span></li>
+    <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3M18 3v4h-4M6 21v-4h4"/></svg><div><b>CI/CD</b><span>Integração de testes automatizados aos pipelines do GitHub Actions, permitindo executar validações continuamente e identificar regressões durante o desenvolvimento.</span></li>
+  </ul>
+  <p class="competencia-ia"><b>Inteligência artificial aplicada ao desenvolvimento.</b> Utilizo ferramentas de IA como apoio à análise de requisitos, investigação de defeitos, desenvolvimento, refatoração e documentação técnica. A utilização dessas ferramentas é acompanhada de revisão de código, execução de testes e validação dos resultados.</p>
+</section>
+
 <section class="secao-pf" id="experiencia" aria-labelledby="t-exp" tabindex="-1">
   <div class="cabeca">
-    <p class="rotulo">Experiência profissional</p>
-    <h2 id="t-exp">De testes manuais a <em>QA Pleno</em></h2>
+    <p class="rotulo">Trajetória</p>
+    <h2 id="t-exp">Experiência <em>profissional</em></h2>
   </div>
   <ol class="linha-tempo">
     <li class="marco destaque">
-      <div class="marco-topo"><span class="marco-periodo">Jan 2025 — out 2026</span><span class="marco-selo">Experiência em destaque</span></div>
-      <h3>QA Analyst Pleno · <span>Testing Company</span></h3>
-      <p>Entrei trabalhando mais focada em testes manuais. No dia a dia, passei por projetos diferentes, desde documentação voltada para usuários até validação de produtos internos e sistemas de clientes.</p>
-      <p>Com o tempo, assumi cenários mais técnicos, envolvendo API, banco, integrações, logs, regressão e investigação de falhas. Um dos projetos que mais marcou meu crescimento foi o de emissão de identidade, com vários sistemas e integrações trabalhando juntos para atender fluxos dos estados de Santa Catarina, Bahia e Tocantins. Nesse período amadureci como QA e comecei a desenvolver minha prática de automação com Playwright e TypeScript.</p>
-      <ul class="evolucao" aria-label="Evolução em QA">
-        <li><b>Testes</b>manuais, funcionais e exploratórios</li>
-        <li><b>Investigação</b>API, banco, logs, integrações e regressão</li>
-        <li><b>Automação</b>Playwright e TypeScript</li>
-        <li><b>Soluções internas</b>projeto de curso premiado no <a href="#reconhecimento">TC Awards 2025</a> e palestra na <a href="#arena-tc">Arena TC</a></li>
+      <p class="marco-periodo">Jan 2025 — out 2026</p>
+      <div class="marco-corpo">
+      <h3>QA Analyst · <span>Testing Company</span></h3>
+      <p class="marco-resumo">Atuação em diferentes projetos de software, predominantemente aplicações web, envolvendo testes funcionais, exploratórios e de regressão, análise de requisitos, validação de regras de negócio e investigação de defeitos.</p>
+      <h4>Principais atividades e contribuições</h4>
+      <ul class="resp">
+        <li>Planejamento e execução de testes funcionais, exploratórios e regressivos, considerando requisitos, fluxos de negócio e comportamentos esperados.</li>
+        <li>Investigação de defeitos envolvendo interface, APIs, integrações e persistência de dados.</li>
+        <li>Documentação de ocorrências com cenários de reprodução, evidências e informações técnicas para apoiar o diagnóstico e a correção.</li>
+        <li>Elaboração de documentação técnica e manuais operacionais para diferentes públicos, incluindo gestão, equipes técnicas, clientes e representantes, considerando as particularidades de cada perfil de usuário.</li>
+        <li>Atuação em projeto de emissão de documentos de identificação, com fluxos integrados a órgãos públicos federais, exigindo análise das regras de negócio e das dependências entre sistemas.</li>
+        <li>Participação no desenvolvimento de automações de testes com Playwright e TypeScript.</li>
       </ul>
+      <div class="no-periodo">
+        <h4>Reconhecimento e participação técnica</h4>
+        <ul>
+          <li><b>1º lugar no TC Awards 2025:</b> integrante da equipe vencedora do projeto Testing Courses. Responsável pelo desenvolvimento do protótipo demonstrativo e pela documentação para implementação.</li>
+          <li><b>Arena TC:</b> palestrante sobre o tema “Do corpo negro ao computador quântico”. <a href="https://www.youtube.com/watch?v=h5PbhC7EE7s" target="_blank" rel="noopener noreferrer">Assistir à apresentação<span class="sr"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+      </div>
     </li>
     <li class="marco">
-      <h3>Tester manual freelance · <span>uTest (remoto)</span></h3>
-      <p>Projetos pontuais de teste manual: explorava os fluxos, observava a experiência de uso e registrava os problemas encontrados com contexto, passos e evidências. Esse trabalho treinou meu olhar para detalhes e a escrita de bugs reproduzíveis.</p>
+      <p class="marco-periodo">Freelance · remoto</p>
+      <div class="marco-corpo">
+      <h3>Tester Manual · <span>uTest</span></h3>
+      <ul class="resp">
+        <li>Execução de testes manuais e exploratórios em aplicações.</li>
+        <li>Identificação e documentação de comportamentos inesperados.</li>
+        <li>Registro de defeitos com passos de reprodução, contexto e evidências.</li>
+      </ul>
+      </div>
     </li>
     <li class="marco">
-      <h3>Suporte técnico · <span>A9 Tecnologia</span></h3>
-      <p>Suporte a um sistema para o setor de gastronomia: atendimento, treinamento de clientes, instalação e configuração. Ao notar um comportamento incorreto, eu o testava, registrava e repassava ao time responsável. Foi ali que juntei atendimento, investigação e teste, uma base para a transição para QA.</p>
+      <p class="marco-periodo">Atendimento e suporte</p>
+      <div class="marco-corpo">
+      <h3>Suporte Técnico · <span>A9 Tecnologia</span></h3>
+      <ul class="resp">
+        <li>Atendimento e treinamento de clientes na utilização de sistemas.</li>
+        <li>Instalação, configuração e suporte técnico de software para o setor de gastronomia.</li>
+        <li>Reprodução, análise inicial e encaminhamento de falhas para as equipes responsáveis.</li>
+      </ul>
+      </div>
     </li>
     <li class="marco">
-      <h3>Vendedora → Subgerente · <span>Sunglass Hut</span></h3>
-      <p>Comecei como vendedora e fui promovida a subgerente, apoiando a operação da loja e a parte administrativa: fechamento, relatórios e comunicação com a gerência.</p>
+      <p class="marco-periodo">Varejo</p>
+      <div class="marco-corpo">
+      <h3>Vendedora e Subgerente · <span>Sunglass Hut</span></h3>
+      <ul class="resp">
+        <li>Atendimento ao cliente, vendas e relacionamento.</li>
+        <li>Promoção a subgerente, com participação na organização e operação da loja.</li>
+        <li>Apoio a fechamento, relatórios e comunicação com a gerência.</li>
+      </ul>
+      </div>
     </li>
   </ol>
-  <div class="formacao">
-    <h3>Formação e aprendizado</h3>
-    <ul>
-      <li><b>Análise e Desenvolvimento de Sistemas</b><span>ETEP EAD · 1º semestre</span></li>
-      <li><b>Inteligência Artificial</b><span>ETEP EAD · extensão em andamento</span></li>
-      <li><b>Cursos e treinamentos internos</b><span>Testing Company</span></li>
-    </ul>
-  </div>
 </section>
 
-<!-- ============ TC AWARDS 2025 ============ -->
-<section class="premio" id="reconhecimento" aria-labelledby="t-tc" tabindex="-1">
-  <div class="premio-capa">
-    <svg class="trofeu" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true" focusable="false"><path d="M20 8h24v14c0 7-5 12-12 12S20 29 20 22V8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 12H10c0 9 4 13 11 14M44 12h10c0 9-4 13-11 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 34v10M22 54h20M26 44h12v10H26z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <p class="premio-lugar"><b>1º</b> lugar</p>
-    <p class="premio-evento">TC Awards 2025</p>
-    <p class="premio-projeto">Projeto <strong>Testing Courses</strong></p>
-    <p class="premio-aviso">Resultado de <strong>equipe</strong>, com contribuição individual descrita abaixo.</p>
-  </div>
-  <div class="premio-corpo">
-    <p class="rotulo">Reconhecimento · estudo de caso</p>
-    <h2 id="t-tc">Testing Courses: <em>plataforma gamificada</em> de formação em QA</h2>
-    <p class="lead">Categoria: projeto de curso. Plataforma gamificada voltada à formação em Quality Assurance, concebida para apoiar o aprendizado e o desenvolvimento de conhecimentos em testes de software. O projeto foi desenvolvido em equipe, conquistou o primeiro lugar no TC Awards 2025 e, depois, foi adquirido pela Testing Company.</p>
-
-    <div class="premio-divisao">
-      <div class="coletivo">
-        <h3>Resultado da equipe</h3>
-        <ul>
-          <li>1º lugar no TC Awards 2025</li>
-          <li>Aquisição do projeto pela Testing Company</li>
-        </ul>
-      </div>
-      <div class="individual">
-        <h3>Minha participação individual</h3>
-        <ul>
-          <li>Desenvolvimento do <strong>protótipo funcional</strong> para demonstrar a proposta</li>
-          <li>Elaboração da <strong>documentação do projeto</strong>, para orientar a implementação</li>
-          <li>Estruturação e <strong>apresentação da solução</strong> demonstrativa</li>
-        </ul>
-      </div>
-    </div>
-
-    <details class="recolhe" open>
-    <summary>Ver o estudo de caso em 8 partes</summary>
-    <ol class="caso" aria-label="Estudo de caso em oito partes">
-      <li><b>Contexto</b><span>Projeto de curso inscrito na categoria de plataformas gamificadas de formação em QA, no TC Awards 2025, desenvolvido em equipe.</span></li>
-      <li><b>Problema identificado</b><span class="pendente">A detalhar.</span></li>
-      <li><b>Proposta da solução</b><span>Uma plataforma gamificada para apoiar o aprendizado e o desenvolvimento de conhecimentos em testes de software.</span></li>
-      <li><b>Protótipo demonstrativo</b><span>Protótipo funcional desenvolvido por mim para demonstrar a proposta.</span></li>
-      <li><b>Minha contribuição</b><span>Protótipo funcional, documentação do projeto e apresentação da solução demonstrativa.</span></li>
-      <li><b>Documentação produzida</b><span>Documentação do projeto para orientar a implementação.</span></li>
-      <li><b>Reconhecimento</b><span>1º lugar no TC Awards 2025.</span></li>
-      <li><b>Resultado e aquisição</b><span>Projeto adquirido posteriormente pela Testing Company.</span></li>
-    </ol>
-    </details>
-  </div>
-</section>
-
-<!-- ============ ARENA TC ============ -->
-<section class="secao-pf arena" id="arena-tc" aria-labelledby="t-arena" tabindex="-1">
-  <div class="arena-video">
-    <div class="video" data-yt="h5PbhC7EE7s" data-titulo="Do corpo negro ao computador quântico: a física que está mudando a computação">
-        <img class="video-miniatura" src="https://i.ytimg.com/vi/h5PbhC7EE7s/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Miniatura do vídeo: Do corpo negro ao computador quântico: a física que está mudando a computação">
-        <button class="video-play" type="button" aria-label="Assistir aqui: Do corpo negro ao computador quântico: a física que está mudando a computação"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Assistir aqui</span></button>
-      </div>
-      <p class="video-legenda">Vídeo oficial do canal da Testing Company no YouTube, publicado em 02/07/2025 (19 min).</p>
-  </div>
-  <div class="arena-texto">
-    <p class="rotulo">Participação em evento técnico · comunicação de conhecimento</p>
-    <h2 id="t-arena">Arena TC: do corpo negro ao <em>computador quântico</em></h2>
-    <p class="meta-evento"><b>Evento</b> Arena TC, Testing Company <b>Minha participação</b> palestrante, apresentação técnica</p>
-    <p class="lead">Do corpo negro ao computador quântico: a física que está mudando a computação. Apresentação técnica que conecta conceitos da física, fótons, qubits e computação quântica, traduzindo conceitos científicos complexos em uma abordagem acessível.</p>
-    <p class="acoes">
-      <a class="botao" href="https://www.youtube.com/watch?v=h5PbhC7EE7s" target="_blank" rel="noopener noreferrer">Assistir no YouTube<span class="sr"> (abre em nova aba)</span></a>
-    </p>
-  </div>
-
-  <div class="arena-registros" aria-label="Registros da participação na Testing Company">
-    <div class="arena-registros-intro">
-      <p class="rotulo">Registro da participação</p>
-      <h3>Depoimento na Testing Company</h3>
-      <p>A Testing Company também publicou, no perfil oficial, um depoimento em vídeo com o relato da minha trajetória profissional.</p>
-    </div>
-    <figure class="arena-registro">
-      <button class="registro-video" type="button" data-instagram="DMXw4iyOtz7" data-titulo="Depoimento da Ana Paula na Testing Company, publicado no Instagram" aria-label="Assistir aqui: depoimento da Ana Paula na Testing Company, publicado no Instagram">
-        <img src="img/arena-tc-depoimento-ana-paula.webp" width="240" height="423" loading="lazy" decoding="async" alt="">
-        <span class="registro-video-rotulo"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Assistir aqui</span></span>
-      </button>
-      <figcaption><strong>Trajetória na Testing Company</strong><span>Depoimento publicado no perfil oficial da empresa em julho de 2025.</span><a href="https://www.instagram.com/p/DMXw4iyOtz7/" target="_blank" rel="noopener noreferrer">Ver publicação original</a></figcaption>
-    </figure>
-    
-  </div>
-</section>
-
-<!-- ============ PUBLICAÇÕES E PRESENÇA PROFISSIONAL ============ -->
-<section class="secao-pf publicacoes" id="publicacoes" aria-labelledby="t-publicacoes" tabindex="-1">
+<section class="secao-pf" id="formacao" aria-labelledby="t-form" tabindex="-1">
   <div class="cabeca">
-    <p class="rotulo">Conteúdo público · comunicação técnica</p>
-    <h2 id="t-publicacoes">Além dos projetos: <em>o que compartilho</em></h2>
-    <p class="lead">Um espaço para acompanhar minhas publicações, apresentações e participações na comunidade de tecnologia e qualidade.</p>
+    <p class="rotulo">Estudos</p>
+    <h2 id="t-form">Formação <em>acadêmica</em></h2>
   </div>
-  <div class="publicacoes-grade">
-    <article class="publicacao-card">
-      <span class="publicacao-tipo">LinkedIn · perfil pessoal</span>
-      <h3>Publicações e vídeos</h3>
-      <p>Artigos, vídeos e registros profissionais publicados no meu perfil. A lista abre diretamente minha atividade pública no LinkedIn.</p>
-      <a href="https://www.linkedin.com/in/ana-lysyk/recent-activity/all/" target="_blank" rel="noopener noreferrer">Ver minhas publicações no LinkedIn</a>
-    </article>
-    <article class="publicacao-card">
-      <span class="publicacao-tipo">Arena TC · apresentação técnica</span>
-      <h3>Do corpo negro ao computador quântico</h3>
-      <p>Apresentação sobre física e computação quântica, publicada no canal oficial da Testing Company no YouTube.</p>
-      <a href="https://www.youtube.com/watch?v=h5PbhC7EE7s" target="_blank" rel="noopener noreferrer">Assistir à apresentação</a>
-    </article>
-    <article class="publicacao-card">
-      <span class="publicacao-tipo">Testing Company · depoimento</span>
-      <h3>Minha trajetória em QA</h3>
-      <p>Depoimento em vídeo publicado no perfil oficial da Testing Company, com relato da minha trajetória profissional.</p>
-      <a href="https://www.instagram.com/p/DMXw4iyOtz7/" target="_blank" rel="noopener noreferrer">Ver publicação original</a>
-    </article>
-  </div>
-  <p class="publicacoes-nota">Os links levam às publicações originais. Novos vídeos e posts poderão ser adicionados individualmente quando suas URLs públicas forem identificadas.</p>
+  <ol class="linha-tempo">
+    <li class="marco">
+      <p class="marco-periodo">out 2026 — nov 2028</p>
+      <div class="marco-corpo">
+        <h3>Análise e Desenvolvimento de Sistemas · <span>Etep Centro Universitário</span></h3>
+      </div>
+    </li>
+    <li class="marco">
+      <p class="marco-periodo">out 2026 — nov 2028</p>
+      <div class="marco-corpo">
+        <h3>Inteligência Artificial · <span>Etep Centro Universitário</span></h3>
+      </div>
+    </li>
+  </ol>
 </section>
 
-<!-- ============ PROJETOS DE ENGENHARIA E QA ============ -->
 <section class="secao-pf" id="projetos" aria-labelledby="t-proj" tabindex="-1">
   <div class="cabeca">
-    <p class="rotulo">Projetos autorais · engenharia e QA</p>
-    <h2 id="t-proj">O que eu <em>construo e testo</em></h2>
-    <p class="lead">O código dos produtos é privado; cada um tem apresentação pública. O único código aberto é a API de demonstração.</p>
+    <p class="rotulo">Projetos autorais</p>
+    <h2 id="t-proj">Projetos que <em>estou construindo</em></h2>
+    <p class="cabeca-texto">Projetos próprios nos quais aplico conhecimentos de desenvolvimento de software, arquitetura, integração de sistemas e engenharia de qualidade. As soluções estão em desenvolvimento e contam com documentação técnica e estratégias próprias de validação.</p>
   </div>
-  <article class="projeto-destaque">
-    <div>
-      <p class="etiqueta em-dev">Em desenvolvimento</p>
+  <div class="projetos-lista">
+    <article class="projeto">
       <h3>Prumo QA</h3>
-      <p>Aplicativo desktop para gestão local de testes, do ticket à evidência: projetos, casos, planos, runs, evidências e agendamentos, com integração a Jira, Qase e GitHub.</p>
-      <p class="tec">Electron · TypeScript · MCP</p>
-    </div>
-    <p class="links-cartao">
-      <a href="https://prumo-qa-docs.onrender.com/manual.html" rel="noopener noreferrer">Documentação técnica (manual)</a>
-      <a href="https://prumo-qa-docs.onrender.com/" rel="noopener noreferrer">Site do produto e instaladores</a>
-    </p>
-  </article>
-  <div class="projetos-menores">
-    <article>
-      <p class="etiqueta demo">Projeto demonstrativo</p>
-      <h3>API Node.js + Playwright</h3>
-      <p>API de agendamentos com regras de negócio, contrato OpenAPI e testes em Playwright + Gherkin, rodando no GitHub Actions.</p>
-      <p class="tec">Fastify · TypeScript · Gherkin</p>
-      <p class="links-cartao"><a href="#api">Como é testada</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright" rel="noopener noreferrer">Código</a></p>
-    </article>
-    <article>
-      <p class="etiqueta">Agente de QA</p>
-      <h3>QA Orchestrator</h3>
-      <p>Agente de QA em Docker que executa só o que cada projeto declarou e guarda a evidência.</p>
-      <p class="tec">Docker</p>
-      <p class="links-cartao"><a href="https://github.com/AnaPLysyk/AnaPLysyk/blob/main/projetos/qa-orchestrator.md" rel="noopener noreferrer">Apresentação</a></p>
-    </article>
-    <article>
-      <p class="etiqueta">Laboratório</p>
-      <h3>Prumo QA Lab</h3>
-      <p>Sistema fictício com defeitos conhecidos, usado para medir, com evidência, o que o Prumo QA acerta e onde falha.</p>
-      <p class="tec">Node.js · mutantes · relatórios</p>
-    </article>
-  </div>
-</section>
-
-<!-- ============ PROJETOS COM PRUMO G3 ============ -->
-<section class="secao-pf g3" id="g3" aria-labelledby="t-g3" tabindex="-1">
-  <div class="cabeca">
-    <p class="rotulo">Desenvolvidos com o Prumo G3</p>
-    <h2 id="t-g3">Sites reais, criados na <em>minha plataforma</em></h2>
-    <p class="lead">O Prumo G3 é uma plataforma, em desenvolvimento, para criar e publicar sites de negócios sem escrever código. Estes são os projetos construídos com ela, com o status real de cada um.</p>
-    <p><a class="botao-fantasma" href="https://prumog3.onrender.com" rel="noopener noreferrer">Abrir o Prumo G3</a></p>
-  </div>
-  <div class="g3-grade">
-    <article class="g3-ficha">
-      <header><p class="etiqueta">Site institucional · demonstrativo</p><h3>Site institucional e projetos demonstrativos</h3></header>
-      <details class="recolhe" open>
-      <summary>Ver ficha completa</summary>
+      <p class="projeto-status">Em desenvolvimento · não finalizado</p>
       <dl>
-        <div><dt>Objetivo</dt><dd>Apresentar a própria plataforma e servir de modelo de site institucional.</dd></div>
-        <div><dt>Tipo de solução</dt><dd>Site institucional publicado pelo Prumo G3.</dd></div>
-        <div><dt>Componentes</dt><dd>17 componentes no modelo, conforme o inventário de 05/12/2026.</dd></div>
-        <div><dt>Minha participação</dt><dd>Desenvolvimento do modelo e dos testes automatizados (histórico de commits no repositório privado).</dd></div>
-        <div><dt>Status real</dt><dd>Demonstrativo, em homologação.</dd></div>
-        <div><dt>Tecnologias</dt><dd>React, TypeScript, Fastify, PostgreSQL, Playwright.</dd></div>
+        <div><dt>Contexto</dt><dd>Processos de QA frequentemente envolvem ferramentas distintas para gerenciar projetos, casos de teste, execuções, defeitos e integrações. O Prumo QA busca centralizar essas atividades em um único ambiente.</dd></div>
+        <div><dt>Solução</dt><dd>Aplicação desktop que reúne gestão de testes, projetos, planos, execuções e agendamentos, com integração planejada e implementada em diferentes módulos para Jira, Qase e GitHub.</dd></div>
+        <div><dt>Arquitetura</dt><dd>Aplicativo desktop em Electron, com uma pasta por tela. A interface (em JavaScript) pede cada ação por uma ponte segura; o processo principal, em TypeScript, valida o canal com Zod e passa a chamada ao controlador, ao serviço e à persistência da mesma tela. Os dados ficam em arquivos e bancos locais do computador; só o login e a administração usam um pequeno serviço remoto com PostgreSQL. Jira, Qase e GitHub entram por integrações, e a CLI e o servidor MCP rodam fora da janela.</dd></div>
+        <div><dt>Minha atuação</dt><dd>Concepção do produto, desenvolvimento da aplicação, definição da estratégia de qualidade, implementação e execução dos testes. Utilizo IA como ferramenta de apoio, mantendo a revisão técnica e a responsabilidade pelas validações.</dd></div>
+        <div><dt>Estratégia de testes</dt><dd>Testes unitários, integração contínua com GitHub Actions e laboratório de testes com cenários e defeitos previamente conhecidos para avaliar o comportamento da aplicação.</dd></div>
+        <div><dt>Tecnologias</dt><dd>Electron · TypeScript · JavaScript · Zod · MCP · GitHub Actions.</dd></div>
+        <div><dt>Documentação</dt><dd><a href="https://prumo-qa-docs.onrender.com/" target="_blank" rel="noopener noreferrer">Documentação do Prumo QA<span class="sr"> (abre em nova aba)</span></a> · <a href="https://prumo-qa-docs.onrender.com/versoes.html" target="_blank" rel="noopener noreferrer">Baixar instalador<span class="sr"> (abre em nova aba)</span></a>. Código-fonte em repositório privado.</dd></div>
       </dl>
-      </details>
-      <figure class="evidencia-g3"><img src="img/g3-inicio.webp" width="640" height="400" loading="lazy" alt="Tela inicial do Prumo G3"><figcaption>Captura real da plataforma.</figcaption></figure>
     </article>
-    <article class="g3-ficha">
-      <header><p class="etiqueta em-dev">MVP · empresa familiar</p><h3>MVP de cardápio e pedidos (açaí)</h3></header>
-      <details class="recolhe" open>
-      <summary>Ver ficha completa</summary>
+    <article class="projeto">
+      <h3>Prumo G3</h3>
+      <p class="projeto-status">Em desenvolvimento · não finalizado</p>
       <dl>
-        <div><dt>Objetivo</dt><dd>Cardápio online com pedido pelo WhatsApp para uma empresa da minha família.</dd></div>
-        <div><dt>Tipo de solução</dt><dd>Site de cardápio com pedido, pagamento e comprovante.</dd></div>
-        <div><dt>Funcionalidades comprovadas</dt><dd>Acesso sem login em desktop (1440 px) e celular (390 px, em emulação de tela); cálculo do total com complementos; link do WhatsApp só liberado com endereço ou retirada; o pedido do site vira venda com itens, pagamento e comprovante.</dd></div>
-        <div><dt>Ainda não comprovado</dt><dd>Baixa de estoque e vínculo do item do cardápio com produto: não implementados hoje.</dd></div>
-        <div><dt>Minha participação</dt><dd>Desenvolvimento e testes automatizados do fluxo.</dd></div>
-        <div><dt>Status real</dt><dd>MVP em homologação.</dd></div>
+        <div><dt>Contexto</dt><dd>Pequenos negócios precisam de presença digital e recursos como agendamento, cardápio e pedidos, mas nem sempre dispõem de conhecimento técnico para desenvolver e manter um site.</dd></div>
+        <div><dt>Solução</dt><dd>Plataforma que permite criar, personalizar e publicar sites por meio de um editor visual, modelos e componentes configuráveis, com recursos específicos para diferentes tipos de negócio.</dd></div>
+        <div><dt>Arquitetura</dt><dd>Frontend em React e TypeScript (Vite) que conversa por HTTP com uma API em Node.js e Fastify. Na API, a rota cuida da requisição e da autenticação (JWT), o serviço aplica as regras de negócio e o repositório grava no PostgreSQL; nos testes, o repositório é em memória. O código é dividido em plataforma (o produto), sites-gerados (o que ele publica) e compartilhado, e a API é documentada em OpenAPI.</dd></div>
+        <div><dt>Minha atuação</dt><dd>Concepção do produto, desenvolvimento de funcionalidades, organização da arquitetura, definição de cenários de validação e implementação dos testes automatizados.</dd></div>
+        <div><dt>Estratégia de testes</dt><dd>Testes E2E com Playwright e cenários em Gherkin, testes de API e validação de regras de negócio, testes de segurança e carga, e execução das validações por meio do GitHub Actions.</dd></div>
+        <div><dt>Tecnologias</dt><dd>React · TypeScript · Vite · Node.js · Fastify · PostgreSQL · Playwright · GitHub Actions.</dd></div>
+        <div><dt>Código e acesso</dt><dd><a href="https://github.com/AnaPLysyk/Prumo-G3" target="_blank" rel="noopener noreferrer">Código no GitHub<span class="sr"> (abre em nova aba)</span></a> · <a href="https://prumog3.onrender.com" target="_blank" rel="noopener noreferrer">Tela de login do Prumo G3<span class="sr"> (abre em nova aba)</span></a></dd></div>
       </dl>
-      </details>
-    </article>
-    <article class="g3-ficha">
-      <header><p class="etiqueta demo">Projeto demonstrativo</p><h3>Site de barbearia</h3></header>
-      <details class="recolhe" open>
-      <summary>Ver ficha completa</summary>
-      <dl>
-        <div><dt>Objetivo</dt><dd>Demonstrar agendamento, fidelidade e painel do dono em um site de barbearia.</dd></div>
-        <div><dt>Tipo de solução</dt><dd>Site público com painel do dono e agenda.</dd></div>
-        <div><dt>Componentes</dt><dd>Serviços e preços, equipe, galeria, agendamento, atendimento imediato, avaliações, cupons e fidelidade, parte deles simulada no navegador.</dd></div>
-        <div><dt>Minha participação</dt><dd>Desenvolvimento e testes de integração da jornada da barbearia.</dd></div>
-        <div><dt>Status real</dt><dd>Demonstrativo, <strong>não totalmente funcional</strong>.</dd></div>
-        <div><dt>Pendência técnica</dt><dd class="alerta">Pendência técnica registrada: no ambiente DEV, o login ainda não localiza o usuário; a autenticação não é apresentada como funcional.</dd></div>
-      </dl>
-      </details>
     </article>
   </div>
 </section>
 
-<!-- ============ FAIXA DAS MISSÕES ============ -->
-<div class="faixa-missoes" id="missoes" tabindex="-1">
-  <p class="rotulo">Laboratório técnico · jeito interativo de me conhecer</p>
-  <p class="lead">Quatro desafios curtos, de cerca de dois minutos, mostram como eu penso: investigar um bug, apresentar projetos, trabalhar com método e contar a trajetória.</p>
-</div>
-
-<!-- ============ MISSÃO 01 ============ -->
-<section class="missao" id="missao-1" data-num="01" aria-labelledby="t1">
-  <div class="cabeca">
-    <p class="rotulo">Missão 01 · investigação</p>
-    <h2 id="t1">Encontre o <em>bug</em></h2>
-    <p class="lead">Um requisito, três evidências. Marque a que mostra o defeito.</p>
-  </div>
-  <div class="casos" id="casos" role="tablist" aria-label="Casos da investigação"></div>
-  <div id="rodadas" class="rodadas"></div>
-  <p class="proxima"><a href="#missao-2">Próxima missão: projetos <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ MISSÃO 02 ============ -->
-<section class="missao" id="missao-2" data-num="02" aria-labelledby="t2">
-  <div class="cabeca">
-    <p class="rotulo">Missão 02 · produtos</p>
-    <h2 id="t2">Conheça meus <em>projetos</em></h2>
-    <p class="lead">Código privado: só material público e dados fictícios.</p>
-  </div>
-
-  <div class="vitrine" id="vitrine">
-    <div class="palco" id="palco">
-      <div class="moldura" id="moldura" data-tipo="app">
-        <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i><span id="moldura-titulo">Prumo QA</span></div>
-        <div class="moldura-tela">
-          <img id="vitrine-img" alt="" width="1280" height="800" decoding="async">
-        </div>
-      </div>
-      <div class="miniaturas" id="miniaturas" role="group" aria-label="Telas do projeto"></div>
-    </div>
-
-    <div class="info">
-      <div class="projetos" id="lista-projetos" role="tablist" aria-label="Projetos" aria-orientation="vertical">
-        <button role="tab" id="aba-qa" aria-controls="painel-info" aria-selected="true" data-projeto="qa"><b>Prumo QA</b><span>gestão e automação de testes</span></button>
-        <button role="tab" id="aba-g3" aria-controls="painel-info" aria-selected="false" tabindex="-1" data-projeto="g3"><b>Prumo G3</b><span>criação e publicação de sites</span></button>
-      </div>
-      <div class="painel-info" id="painel-info" role="tabpanel" aria-labelledby="aba-qa">
-        <p class="resumo" id="resumo"></p>
-        <div class="facetas" id="facetas" role="tablist" aria-label="Aspecto do projeto">
-          <button role="tab" aria-selected="true" id="faceta-desafio" aria-controls="faceta-texto" data-faceta="desafio">Problema</button>
-          <button role="tab" aria-selected="false" tabindex="-1" id="faceta-construcao" aria-controls="faceta-texto" data-faceta="construcao">O que fiz</button>
-          <button role="tab" aria-selected="false" tabindex="-1" id="faceta-testes" aria-controls="faceta-texto" data-faceta="testes">Como testei</button>
-          <button role="tab" aria-selected="false" tabindex="-1" id="faceta-tecnologias" aria-controls="faceta-texto" data-faceta="tecnologias">Ferramentas</button>
-        </div>
-        <div class="faceta-texto" id="faceta-texto" role="tabpanel" aria-live="polite"></div>
-        <p class="links" id="links-projeto"></p>
-      </div>
-    </div>
-  </div>
-  <p class="proxima"><a href="#missao-3">Próxima missão: método <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ MISSÃO 03 ============ -->
-<section class="missao" id="missao-3" data-num="03" aria-labelledby="t3">
-  <div class="cabeca">
-    <p class="rotulo">Missão 03 · método</p>
-    <h2 id="t3">Como eu <em>trabalho</em></h2>
-    <p class="lead">Do requisito à validação, em oito etapas, com o cupom BEMVINDO.</p>
-  </div>
-  <div class="rota" id="rota">
-    <svg class="rota-fio" id="rota-fio" aria-hidden="true" focusable="false"></svg>
-    <ol class="rota-nos" id="fluxo"></ol>
-  </div>
-  <div class="etapa" id="etapa" aria-live="polite"><div class="etapa-vazio"><img src="img/mascote.webp" alt="" width="56" height="56"><p>Escolha uma etapa para ver o exemplo.</p></div></div>
-  <p class="status" id="status-3" aria-live="polite"></p>
-  <p class="proxima"><a href="#missao-4">Próxima missão: trajetória <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ MISSÃO 04 ============ -->
-<section class="missao" id="missao-4" data-num="04" aria-labelledby="t4">
-  <div class="cabeca">
-    <p class="rotulo">Missão 04 · trajetória</p>
-    <h2 id="t4">Minha <em>trajetória</em></h2>
-  </div>
-  <div class="trajetoria">
-    <div class="historia">
-      <p class="destaque">Do atendimento ao cliente ao <em>QA Pleno</em>: uma trajetória que passou por vendas, suporte e testes.</p>
-      <ol class="trajeto" aria-label="Trajetória de trabalho, da mais recente para a mais antiga">
-        <li><span class="trajeto-quando">Jan 2025 — out 2026</span><b>QA Analyst Pleno</b><span class="trajeto-onde">Testing Company</span><span>Testes manuais, depois API, banco, integrações, logs, regressão e automação com Playwright e TypeScript. Projeto de emissão de identidade (SC, BA e TO).</span></li>
-        <li><b>Tester manual freelance</b><span class="trajeto-onde">uTest · remoto</span><span>Teste manual de fluxos e registro de bugs com contexto, passos e evidências.</span></li>
-        <li><b>Suporte técnico</b><span class="trajeto-onde">A9 Tecnologia</span><span>Suporte e treinamento em sistema de gastronomia; ao notar um comportamento incorreto, testava, registrava e repassava ao time.</span></li>
-        <li><b>Vendedora → Subgerente</b><span class="trajeto-onde">Sunglass Hut</span><span>Atendimento, rotina comercial, fechamento, relatórios e comunicação com a gerência.</span></li>
-      </ol>
-      <p class="links">
-        <a href="#experiencia">Ver a experiência completa</a>
-        <a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a>
-      </p>
-    </div>
-    <div class="pilha" id="pilha">
-      <p class="pilha-dica">Toque em 3 competências para concluir a missão</p>
-      <div class="faixas">
-        <div class="faixa" style="--i:0"><span class="faixa-nome">Interface</span>
-          <button type="button" class="comp" data-comp="0">Automação E2E e de interface</button></div>
-        <div class="faixa" style="--i:1"><span class="faixa-nome">API</span>
-          <button type="button" class="comp" data-comp="1">Testes de API e contratos</button></div>
-        <div class="faixa" style="--i:2"><span class="faixa-nome">Banco de dados</span>
-          <button type="button" class="comp" data-comp="2">Dados</button></div>
-        <div class="atravessa" role="group" aria-label="Práticas que atravessam todas as camadas">
-          <span class="faixa-nome">Em todas as camadas</span>
-          <button type="button" class="comp" data-comp="3">Funcionais, regressivos e E2E</button>
-          <button type="button" class="comp" data-comp="4">CI/CD</button>
-          <button type="button" class="comp" data-comp="5">Rastreabilidade e defeitos</button>
-        </div>
-      </div>
-      <div class="leitura" id="leitura" aria-live="polite"></div>
-    </div>
-  </div>
-  <p class="status" id="status-4" aria-live="polite"></p>
-  <p class="proxima"><a href="#api">Extra: por trás dos testes, minha API <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ EXTRA: API ============ -->
-<section class="missao extra-api" id="api" data-num="API" aria-labelledby="t-api">
-  <div class="cabeca">
-    <p class="rotulo">Código público · API Node.js e testes Playwright</p>
-    <h2 id="t-api">Por trás dos testes: <em>explore minha API</em></h2>
-    <p class="lead">Uma API Node.js pública e os testes Playwright + Gherkin que a validam. O resultado abaixo vem da última execução real do GitHub Actions.</p>
-  </div>
-
-  <div class="api-grade">
-    <div class="api-bloco">
-      <h3>O que a API faz</h3>
-      <p>API REST <strong>fictícia</strong> de agendamentos (Node.js, TypeScript, Fastify), com dados em memória e sem login. Regra central: o mesmo profissional não pode ter dois agendamentos confirmados no mesmo horário.</p>
-      <ul class="api-endpoints" aria-label="Endpoints">
-        <li><code><b>POST</b> /api/v1/agendamentos</code><span>cria · 201, 400, 409, 415, 422</span></li>
-        <li><code><b>GET</b> /api/v1/agendamentos/{id}</code><span>consulta · 200, 400, 404</span></li>
-        <li><code><b>POST</b> /api/v1/agendamentos/{id}/cancelamento</code><span>cancela · 200, 400, 404, 409</span></li>
-        <li><code><b>GET</b> /api/v1/saude</code><span>API no ar · 200</span></li>
-      </ul>
-    </div>
-    <div class="api-bloco" id="ci-bloco">
-      <h3>Última execução no GitHub Actions</h3>
-      <p class="ci-estado" id="ci-estado" role="status">Carregando o resultado…</p>
-      <dl class="ci-dados" id="ci-dados" hidden>
-        <div><dt>Resultado</dt><dd id="ci-resultado"></dd></div>
-        <div><dt>Testes</dt><dd id="ci-totais"></dd></div>
-        <div><dt>Commit</dt><dd id="ci-commit"></dd></div>
-        <div><dt>Data</dt><dd id="ci-data"></dd></div>
-      </dl>
-      <ul class="ci-cenarios" id="ci-cenarios" aria-label="Cenários da última execução"></ul>
-      <p class="ci-link"><a id="ci-link" href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml" rel="noopener noreferrer">Ver no GitHub Actions</a></p>
-      <noscript><p class="api-nota">Sem JavaScript o resultado não carrega aqui; ele está no link acima.</p></noscript>
-    </div>
-  </div>
-
-  <div class="api-trilha" id="trilha-teste">
-    <h3>Do requisito à evidência</h3>
-    <p class="api-aviso">Exemplo real do repositório público: o cenário <strong>CT-002</strong>. Os trechos de código são do repositório; a requisição, a resposta e a evidência vêm da última execução do CI.</p>
-    <div class="api-passos" role="tablist" aria-label="Etapas do teste CT-002" id="api-passos">
-      <button type="button" role="tab" id="passo-1" aria-controls="passo-painel" aria-selected="true" data-passo="requisito"><i aria-hidden="true">1</i>Requisito</button>
-      <button type="button" role="tab" id="passo-2" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="feature"><i aria-hidden="true">2</i>Feature</button>
-      <button type="button" role="tab" id="passo-3" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="steps"><i aria-hidden="true">3</i>Steps</button>
-      <button type="button" role="tab" id="passo-4" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="requisicao"><i aria-hidden="true">4</i>Requisição HTTP</button>
-      <button type="button" role="tab" id="passo-5" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="resposta"><i aria-hidden="true">5</i>Resposta</button>
-      <button type="button" role="tab" id="passo-6" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="asserção"><i aria-hidden="true">6</i>Asserção</button>
-      <button type="button" role="tab" id="passo-7" aria-controls="passo-painel" aria-selected="false" tabindex="-1" data-passo="evidencia"><i aria-hidden="true">7</i>Evidência</button>
-    </div>
-    <div class="api-passo-painel" id="passo-painel" role="tabpanel" aria-labelledby="passo-1" tabindex="0">
-      <p class="api-legenda" id="passo-legenda"></p>
-      <pre class="api-saida" id="passo-codigo" tabindex="0" aria-label="Trecho de código ou resposta da etapa"></pre>
-      <p class="api-fonte" id="passo-fonte"></p>
-    </div>
-  </div>
-
-  <div class="api-simulador">
-    <h3>Simule os cenários no navegador</h3>
-    <p class="api-aviso"><strong>Simulação no navegador.</strong> Os botões abaixo não chamam a API real: as mesmas regras foram reescritas em JavaScript nesta página para você ver cada passo. Os testes de verdade rodam no GitHub Actions.</p>
-    <div class="api-botoes" role="group" aria-label="Escolha um cenário para simular">
-      <button type="button" class="botao-fantasma" data-cenario="CT-001" aria-pressed="false">CT-001 · Criar agendamento</button>
-      <button type="button" class="botao-fantasma" data-cenario="CT-002" aria-pressed="false">CT-002 · Impedir conflito de horário</button>
-      <button type="button" class="botao-fantasma" data-cenario="CT-003" aria-pressed="false">CT-003 · Cancelar agendamento</button>
-    </div>
-    <pre class="api-saida" id="api-saida" aria-live="polite" tabindex="0" aria-label="Passos da simulação">Escolha um cenário para ver o passo a passo.</pre>
-  </div>
-
-  <p class="links">
-    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright" rel="noopener noreferrer">Código no GitHub</a>
-    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/actions/workflows/testes.yml" rel="noopener noreferrer">Execuções do GitHub Actions</a>
-    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/APRENDENDO-API-E-TESTES.md" rel="noopener noreferrer">Guia de aprendizado</a>
-    <a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json" rel="noopener noreferrer">Contrato OpenAPI</a>
-  </p>
-  <p class="api-nota">O relatório HTML completo fica como artefato de cada execução no GitHub Actions. O Swagger abre localmente em <code>/docs</code>. O teste de concorrência (CT-008) vale para esta API em memória; ele não prova segurança com várias instâncias nem com banco real.</p>
-  <p class="proxima"><a href="#perfil">Ver conquistas e contatos <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ============ DOCUMENTAÇÃO E APRENDIZADO ============ -->
-<section class="secao-pf" id="documentacao" aria-labelledby="t-doc" tabindex="-1">
-  <div class="cabeca">
-    <p class="rotulo">Documentação e aprendizado</p>
-    <h2 id="t-doc">Onde ler <em>o que eu escrevo</em></h2>
-  </div>
-  <ul class="docs-lista">
-    <li><a href="https://prumo-qa-docs.onrender.com/manual.html" rel="noopener noreferrer"><b>Manual do Prumo QA</b><span>Documentação técnica pública do produto.</span></a></li>
-    <li><a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/APRENDENDO-API-E-TESTES.md" rel="noopener noreferrer"><b>Guia da API e dos testes</b><span>Como a API funciona e como cada teste a valida.</span></a></li>
-    <li><a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/estrategia-de-qualidade.md" rel="noopener noreferrer"><b>Estratégia de qualidade</b><span>Riscos, técnicas e matriz de rastreabilidade.</span></a></li>
-    <li><a href="https://github.com/AnaPLysyk/qa-api-node-playwright/blob/main/docs/openapi.json" rel="noopener noreferrer"><b>Contrato OpenAPI</b><span>O contrato da API, conferido pelo CI.</span></a></li>
+<section class="contato" id="contato" aria-labelledby="t-contato" tabindex="-1">
+  <h2 id="t-contato">Vamos conversar sobre qualidade de software?</h2>
+  <p class="contato-chamada">Estou aberta a oportunidades em QA, análise de testes e automação de testes.</p>
+  <ul class="contato-lista">
+    <li><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b>linkedin.com/in/ana-lysyk</span></a></li>
+    <li><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span><b>GitHub</b>github.com/AnaPLysyk</span></a></li>
+    <li><a href="mailto:lysykana@gmail.com"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><b>E-mail</b>lysykana@gmail.com</span></a></li>
   </ul>
-</section>
-
-<!-- ============ PERFIL ============ -->
-<section class="perfil" id="perfil" aria-label="Contato e perfil técnico" tabindex="-1">
-  <span id="contato"></span>
-  <div class="perfil-corpo">
-    <p class="rotulo">Contato</p>
-    <h2 id="t5">Ana Paula Lysyk</h2>
-    <p class="perfil-cargo">QA Engineer · Automação de Testes · Quality Engineering</p>
-    <p class="links grande">
-      <a class="botao" href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a>
-      <a class="botao-fantasma" href="mailto:lysykana@gmail.com">lysykana@gmail.com</a>
-      <a class="botao-fantasma" href="https://github.com/AnaPLysyk/AnaPLysyk#readme" rel="noopener noreferrer">README no GitHub</a>
-      <a class="botao-fantasma" href="https://prumog3.onrender.com" rel="noopener noreferrer">Prumo G3</a>
-      <a class="botao-fantasma" href="https://prumo-qa-docs.onrender.com/manual.html" rel="noopener noreferrer">Prumo QA</a>
-    </p>
-  </div>
-  <div class="conquistas-bloco">
-    <h3 class="rotulo">Conquistas <span id="resumo-conquistas" aria-live="polite"></span></h3>
-    <ul class="conquistas" id="conquistas"></ul>
-    <button class="botao-fantasma" id="reiniciar" type="button">Reiniciar missões</button>
-  </div>
 </section>
 </main>
 
-<div class="aviso-missao" id="aviso-missao" role="status" aria-live="polite" hidden></div>
 <footer class="rodape">
-  <p><span>© Ana Paula Lysyk</span><span>Exemplos fictícios</span></p>
-  <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">GitHub</a><a href="https://prumo-qa-docs.onrender.com/manual.html" rel="noopener noreferrer">Prumo QA (documentação)</a><a href="https://prumog3.onrender.com" rel="noopener noreferrer">Prumo G3</a><a href="https://github.com/AnaPLysyk/qa-api-node-playwright" rel="noopener noreferrer">API de testes</a></p>
+  <p><span>© Ana Paula Lysyk</span></p>
+  <p class="rodape-links"><a href="https://www.linkedin.com/in/ana-lysyk/" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/AnaPLysyk" rel="noopener noreferrer">GitHub</a></p>
 </footer>
-<script src="ceu.js?v=20270101"></script>
-<script src="jogo.js?v=20270101"></script>
-<script src="api-simulada.js?v=20270101"></script>
-<script src="api-evidencias.js?v=20270101"></script>
-<script src="portfolio.js?v=20270101"></script>
-<script src="orbe-na-rolagem.js?v=20270101"></script>
+<script type="module" src="compartilhado/fundo-espacial/ceu.js?v=20270107"></script>
+<script type="module" src="compartilhado/orbe/particulas-da-orbe.js?v=20270107"></script>
+<script type="module" src="compartilhado/orbe/orbe-na-rolagem.js?v=20270107"></script>
+<script type="module" src="compartilhado/revelacao/revelacao.js?v=20270107"></script>
+<script type="module" src="compartilhado/topo/menu.js?v=20270107"></script>
+<script type="module" src="modulos/minigame/minigame.js?v=20270107"></script>
 </body>
 </html>

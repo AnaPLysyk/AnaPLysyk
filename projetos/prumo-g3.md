@@ -1,6 +1,6 @@
 # Prumo G3
 
-Plataforma multiusuário para criar, editar e publicar sites de negócios. No ar em <https://prumog3.onrender.com>. Repositório de código privado.
+Plataforma multiusuário para criar, editar e publicar sites de negócios. Código em [Prumo-G3](https://github.com/AnaPLysyk/Prumo-G3) e tela de login em <https://prumog3.onrender.com>.
 
 ## O que resolve
 
@@ -8,18 +8,22 @@ Cada conta tem os próprios sites, sessão e endereço público. A pessoa escolh
 
 ## Arquitetura
 
+Frontend em React que conversa por HTTP com uma API em Node.js e Fastify. A API tem quatro camadas, cada uma com uma responsabilidade.
+
 ```mermaid
 flowchart LR
-  F["React + TypeScript + Vite"] --> R["routes (Fastify)<br/>HTTP, auth, Swagger"]
+  F["React + TypeScript + Vite"] -->|HTTP| R["routes<br/>requisição, autenticação (JWT), Swagger"]
   R --> S["services<br/>regras de negócio"]
   S --> Rep["repositories<br/>persistência"]
   Rep --> DB[("PostgreSQL (Neon)<br/>em memória nos testes")]
 ```
 
-- Mesma divisão no front e no back: `plataforma/` (o produto), `sites-gerados/` (o que ele produz) e `compartilhado/`.
-- Route não concentra regra; repository não decide regra; SQL só nos repositories.
-- Autenticação com JWT, sessões, MFA administrativa, recuperação de senha e login por código ou Google.
-- Migrations versionadas; contrato OpenAPI gerado do código e conferido no build.
+- **Routes:** recebem a requisição, conferem a autenticação e respondem com o status certo. Não têm regra de negócio.
+- **Services:** aplicam as regras do negócio.
+- **Repositories:** são os únicos que gravam e leem dados, e o SQL fica só neles. Em produção usam PostgreSQL; nos testes, memória.
+- **Mesma divisão no front e no back:** `plataforma/` (o produto: entrar, editar, assinar, administrar), `sites-gerados/` (o que ele publica: renderizador, agendamento, cardápio, assistente) e `compartilhado/`.
+- **Banco e contrato:** migrations versionadas, e o contrato OpenAPI é gerado do código e conferido no build.
+- **Autenticação:** JWT, sessões, MFA administrativa, recuperação de senha e login por código ou Google.
 
 ## Testes
 
