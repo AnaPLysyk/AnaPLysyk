@@ -8,20 +8,27 @@ Quem faz QA costuma espalhar o trabalho entre Jira, planilhas, Qase, repositóri
 
 ## Arquitetura
 
+Aplicativo desktop em Electron, organizado por tela: cada tela tem uma pasta no front e outra no back.
+
 ```mermaid
 flowchart LR
-  UI["frontend por tela<br/>interface"] -->|window.prumo.*| P["preload (ponte)"]
-  P --> IPC["canais IPC<br/>valida remetente e argumentos (Zod)"]
+  UI["interface (JavaScript)<br/>uma pasta por tela"] -->|"window.prumo.*"| P["preload<br/>ponte segura"]
+  P --> IPC["canal IPC<br/>confere remetente e valida com Zod"]
   IPC --> C["controlador da tela"]
-  C --> S["serviço<br/>regras · banco local · integrações"]
-  S -->|"resultado ok ou erro"| UI
+  C --> S["serviço<br/>regras de negócio"]
+  S --> L[("dados locais<br/>arquivos e SQLite")]
   S --> EXT["Jira · Qase · GitHub"]
-  MCP["servidor MCP / CLI"] --> S
+  S --> A["serviço de login<br/>PostgreSQL (Neon)"]
+  MCP["CLI e servidor MCP<br/>fora da janela"] --> S
 ```
 
-- Uma pasta por tela, no front e no back (`frontend/<tela>/`, `backend/<tela>/`), para localizar a origem de uma regressão sem atravessar o sistema.
-- Contrato de cada canal IPC catalogado e visível no próprio app.
-- CLI e servidor MCP fora da janela; a ponte MCP remota é somente leitura.
+- **Interface:** JavaScript, uma pasta por tela. Ela nunca acessa dados nem arquivos: só pede ações pela ponte.
+- **Processo principal:** TypeScript. O canal valida os argumentos com Zod, o controlador entrega ao serviço e o serviço usa as regras, a persistência e as integrações da mesma tela.
+- **Dados:** ficam no computador da pessoa, em arquivos locais com gravação atômica e, para conhecimento e skills, SQLite. Os projetos vinculados continuam nas pastas originais; o Prumo não copia o código.
+- **Serviço remoto:** só login, contas e administração, em um serviço no Render com PostgreSQL (Neon). O app fala com ele por HTTPS.
+- **Integrações:** Jira, Qase e GitHub.
+- **Fora da janela:** CLI e servidor MCP usam os mesmos serviços; a ponte MCP remota é somente leitura.
+- **Contratos:** o contrato de cada canal IPC é catalogado e aparece no próprio app.
 
 ## Automação e testes
 
