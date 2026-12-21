@@ -5,10 +5,5 @@
 .competencias span{display:block;color:var(--suave);font-size:var(--t-pequeno);line-height:1.55}
 @media (max-width:1100px){.competencias{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.competencias{grid-template-columns:1fr}}
-.competencia-ia{margin-top:var(--esp-8);padding:var(--esp-6);max-width:var(--conteudo);border-radius:12px;background:var(--painel);box-shadow:inset 0 0 0 1px var(--linha-suave)}
-.competencia-ia h3{font:650 var(--t-h3)/1.3 var(--titulo);letter-spacing:-.01em;margin-bottom:var(--esp-3)}
-.competencia-ia p{max-width:var(--leitura);color:var(--suave);font-size:var(--t-pequeno);line-height:1.6}
-.competencia-ia .competencia-ia-uso{margin:var(--esp-4) 0 0;color:var(--azul-2);font:600 var(--t-mini) var(--corpo)}
-.competencia-ia ul{list-style:none;margin:var(--esp-2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--esp-2)}
-.competencia-ia li{padding:.3rem .75rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha);color:var(--texto);font-size:var(--t-mini)}
-@media (max-width:720px){.competencia-ia{padding:var(--esp-4)}}
+.competencia-ia{max-width:var(--leitura);margin:var(--esp-6) 0 0;color:var(--mudo);font-size:var(--t-pequeno);line-height:1.6}
+.competencia-ia b{color:var(--suave);font-weight:600}

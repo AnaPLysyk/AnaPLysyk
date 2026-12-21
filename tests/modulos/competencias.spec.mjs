@@ -12,12 +12,13 @@ test("competências: seis itens, cada um com ícone, título e descrição", asy
   }
 });
 
-test("competências: seis categorias técnicas e o bloco de desenvolvimento assistido por IA com validação humana", async ({ page }) => {
+test("competências: seis categorias técnicas e a IA como apoio, de forma discreta e com validação humana", async ({ page }) => {
   await abrir(page);
   await expect(page.locator("#competencias .competencias li b")).toHaveText(["Automação", "API", "Banco de dados", "Qualidade", "Ferramentas", "CI/CD"]);
   const ia = page.locator("#competencias .competencia-ia");
-  await expect(ia.locator("h3")).toHaveText("Desenvolvimento assistido por IA e engenharia de qualidade");
-  await expect(ia.locator("li")).toHaveCount(8);
+  await expect(ia).toContainText("IA como apoio");
+  await expect(ia.locator("h3, li")).toHaveCount(0);
+  expect(await ia.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
   await expect(ia).toContainText("a responsabilidade técnica continua sendo minha");
   await expect(ia).not.toContainText("programo com IA");
 });
