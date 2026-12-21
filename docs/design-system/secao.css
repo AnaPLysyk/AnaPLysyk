@@ -4,3 +4,4 @@
 .cabeca{max-width:52rem;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
 .secao-pf,.contato,.rodape{position:relative}
 .secao-pf::before,.contato::before,.rodape::before{content:"";position:absolute;top:0;left:var(--lado);right:var(--lado);height:1px;background:linear-gradient(90deg,var(--linha),transparent 85%)}
+.cabeca-texto{max-width:var(--leitura);margin:var(--esp-3) 0 0;color:var(--suave)}

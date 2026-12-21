@@ -18,6 +18,6 @@ test("competências: seis categorias técnicas e o bloco de desenvolvimento assi
   const ia = page.locator("#competencias .competencia-ia");
   await expect(ia.locator("h3")).toHaveText("Desenvolvimento assistido por IA e engenharia de qualidade");
   await expect(ia.locator("li")).toHaveCount(8);
-  await expect(ia).toContainText("a validação técnica continua comigo");
+  await expect(ia).toContainText("a responsabilidade técnica continua sendo minha");
   await expect(ia).not.toContainText("programo com IA");
 });
