@@ -90,7 +90,8 @@ for (const perfil of PERFIS) {
     });
 
     test("cada atalho do menu leva a uma seção que não fica sob o header fixo", async ({ page }) => {
-      const seletorMenu = perfil.viewport.width >= 1100 ? ".secoes-topo a" : ".secoes-faixa a";
+      const seletorMenu = ".menu a";
+      const menuEmPainel = perfil.viewport.width < 900;
       await page.goto("/index.html");
       await page.waitForLoadState("load");
       const hrefs = await page.locator(seletorMenu).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
@@ -98,7 +99,7 @@ for (const perfil of PERFIS) {
       for (const href of SECOES) {
         await page.goto("/index.html");
         await page.waitForLoadState("load");
-        await page.locator(`${seletorMenu}[href="${href}"]`).evaluate((a) => a.scrollIntoView({ inline: "center", block: "nearest" }));
+        if (menuEmPainel) await page.locator("#menu-botao").click();
         await page.locator(`${seletorMenu}[href="${href}"]`).click();
         // espera a rolagem suave parar (tempo fixo falhava em runner lento)
         await page.waitForFunction(() => {
@@ -120,7 +121,7 @@ for (const perfil of PERFIS) {
         await page.goto("/index.html");
         await rolarAteOFim(page);
         const pequenos = await page.evaluate(() =>
-          [...document.querySelectorAll(".secoes-faixa a, .botao, button, summary")]
+          [...document.querySelectorAll(".menu-botao, .botao, button, summary")]
             .filter((e) => e.getBoundingClientRect().width > 0 && !e.closest("[hidden]"))
             .map((e) => ({ alvo: `${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 30)}"`, altura: Math.round(e.getBoundingClientRect().height) }))
             .filter((e) => e.altura < 44));

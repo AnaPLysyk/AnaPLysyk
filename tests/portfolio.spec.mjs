@@ -120,7 +120,7 @@ test.describe("estrutura e conteúdo", () => {
 
   test("navegação principal tem 5 itens, sem Missões, Evidências nem progresso", async ({ page }) => {
     await abrir(page);
-    expect(await page.locator(".secoes-faixa a").count()).toBe(5);
+    expect(await page.locator(".menu a").count()).toBe(5);
     expect(await page.locator("header.topo nav.progresso, header.topo .contador, header.topo .trilha").count()).toBe(0);
     expect(((await page.locator("header.topo").innerText()).toLowerCase())).not.toContain("miss");
     const ordem = await page.evaluate(() => ["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY));
@@ -213,37 +213,61 @@ test.describe("layout responsivo", () => {
     });
   }
 
-  for (const w of [1101, 1150, 1199, 1284, 1440]) {
-    test(`header desktop em uma linha em ${w}px (menu + LinkedIn)`, async ({ page }) => {
+  for (const w of [900, 1024, 1284, 1440]) {
+    test(`topo em uma linha com menu de texto e sem LinkedIn em ${w}px`, async ({ page }) => {
       await abrir(page, w);
-      expect(await page.locator(".secoes-topo").isVisible()).toBe(true);
-      expect(await page.locator(".secoes-faixa").isVisible()).toBe(false);
-      expect(await alturaTopo(page)).toBeLessThanOrEqual(80);
+      await expect(page.locator(".menu")).toBeVisible();
+      await expect(page.locator("#menu-botao")).toBeHidden();
+      expect(await page.locator("header.topo a[href*=linkedin]").count()).toBe(0);
+      expect(await alturaTopo(page)).toBeLessThanOrEqual(72);
     });
   }
 
-  for (const w of [320, 375, 768, 1024]) {
-    test(`faixa de pílulas rolável com alvos de 44px em ${w}px`, async ({ page }) => {
+  for (const w of [320, 375, 768, 899]) {
+    test(`topo com botão de menu e painel com alvos de 44px em ${w}px`, async ({ page }) => {
       await abrir(page, w);
-      expect(await page.locator(".secoes-topo").isVisible()).toBe(false);
-      const alturas = await page.locator(".secoes-faixa a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
+      const botao = page.locator("#menu-botao");
+      await expect(botao).toBeVisible();
+      await expect(page.locator(".menu")).toBeHidden();
+      expect(await alturaTopo(page)).toBeLessThanOrEqual(72);
+      const caixa = await botao.boundingBox();
+      expect(caixa.width).toBeGreaterThanOrEqual(44);
+      expect(caixa.height).toBeGreaterThanOrEqual(44);
+      await botao.click();
+      await expect(botao).toHaveAttribute("aria-expanded", "true");
+      const alturas = await page.locator(".menu a").evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height)));
       expect(alturas).toHaveLength(5);
       alturas.forEach((h) => expect(h).toBeGreaterThanOrEqual(44));
+      await page.keyboard.press("Escape");
+      await expect(botao).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator(".menu")).toBeHidden();
     });
   }
+
+  test("painel do menu fecha ao tocar fora e ao escolher uma seção", async ({ page }) => {
+    await abrir(page, 375);
+    await page.locator("#menu-botao").click();
+    await page.mouse.click(3, 650); // margem da página: fora do painel e sem link
+    await expect(page.locator(".menu")).toBeHidden();
+    await page.locator("#menu-botao").click();
+    await page.locator('.menu a[href="#projetos"]').click();
+    await expect(page.locator(".menu")).toBeHidden();
+    await expect(page.locator("#menu-botao")).toHaveAttribute("aria-expanded", "false");
+  });
 
 });
 
 async function alturaTop(page) { return alturaTopo(page); }
 
 test.describe("âncoras", () => {
-  for (const [w, seletor] of [[375, ".secoes-faixa a"], [1284, ".secoes-topo a"]]) {
+  for (const [w, seletor] of [[375, ".menu a"], [1284, ".menu a"]]) {
     test(`cada atalho do menu leva a uma seção visível abaixo do header (${w}px)`, { tag: "@webkit" }, async ({ page }) => {
       await abrir(page, w);
       const hrefs = await page.locator(seletor).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       expect(hrefs).toEqual(["#sobre", "#competencias", "#experiencia", "#projetos", "#contato"]);
       for (const h of hrefs) {
         await abrir(page, w);
+        if (w < 900) await page.locator("#menu-botao").click();
         await page.locator(`${seletor}[href="${h}"]`).click();
         // espera a rolagem suave parar e os blocos da seção terminarem o fade (tempo fixo falhava em runner lento)
         await page.waitForFunction((h) => {
@@ -289,11 +313,11 @@ test("contraste de texto ≥ 4,5:1", async ({ page }) => {
 });
 
 test.describe("rodada 2", () => {
-  test("alvos de toque ≥44px em 375px (marca, rodapé, faixa, botões)", async ({ page }) => {
+  test("alvos de toque ≥44px em 375px (marca, rodapé, menu, botões)", async ({ page }) => {
     await abrir(page, 375);
     const pequenos = await page.evaluate(() => {
       const out = [];
-      document.querySelectorAll(".marca, .rodape a, .secoes-faixa a, summary, .topo > .botao-fantasma, .botao, .video-play").forEach((e) => {
+      document.querySelectorAll(".marca, .rodape a, .menu-botao, summary, .botao, .video-play").forEach((e) => {
         const r = e.getBoundingClientRect(); if (!r.width) return;
         if (r.width < 43.5 || r.height < 43.5) out.push(`${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 15)}" ${r.width.toFixed(0)}x${r.height.toFixed(0)}`);
       });

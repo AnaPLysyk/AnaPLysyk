@@ -25,4 +25,21 @@
   });
   window.addEventListener("hashchange", function () { revelarAlvo(decodeURIComponent(location.hash.slice(1))); });
   revelarAlvo(decodeURIComponent(location.hash.slice(1)));
+
+  // Menu do topo: abaixo de 900px os atalhos ficam num painel aberto pelo botão
+  var botaoMenu = document.getElementById("menu-botao");
+  var painelMenu = document.getElementById("menu-secoes");
+  function alternarMenu(abrir) {
+    botaoMenu.setAttribute("aria-expanded", String(abrir));
+    painelMenu.classList.toggle("aberto", abrir);
+  }
+  if (botaoMenu && painelMenu) {
+    botaoMenu.addEventListener("click", function () { alternarMenu(botaoMenu.getAttribute("aria-expanded") !== "true"); });
+    painelMenu.addEventListener("click", function (e) { if (e.target.closest("a")) alternarMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && painelMenu.classList.contains("aberto")) { alternarMenu(false); botaoMenu.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".topo")) alternarMenu(false); });
+    window.matchMedia("(min-width: 900px)").addEventListener("change", function () { alternarMenu(false); });
+  }
 })();
