@@ -304,3 +304,21 @@ main:focus{outline:none}
 /* Divisórias de seção: um fio que se apaga à direita, em vez de uma linha cheia de ponta a ponta */
 .secao-pf,.contato,.rodape{position:relative}
 .secao-pf::before,.contato::before,.rodape::before{content:"";position:absolute;top:0;left:var(--lado);right:var(--lado);height:1px;background:linear-gradient(90deg,var(--linha),transparent 85%)}
+
+@media (max-width:720px){.retrato{max-width:min(15rem,30svh)}}
+@media (max-width:720px) and (orientation:landscape){
+.sobre:has(.retrato:not([hidden])){grid-template-columns:minmax(0,10rem) minmax(0,1fr)}
+.retrato{max-width:none}
+}
+@media (max-width:720px) and (max-height:760px){
+:root{--orbe-largura:min(40vw,8rem)}
+.heroi{padding-top:calc(4.6rem + var(--orbe-largura)*.7833)}
+h1{font-size:2.5rem;margin:.2rem 0 .8rem}
+.rotulo{margin-bottom:.5rem}
+.apresentacao{font-size:1rem;line-height:1.5;margin-bottom:.6rem}
+.acoes{margin:1rem 0 .8rem;gap:.6rem}
+}
+@media (max-width:360px) and (max-height:600px){
+:root{--orbe-largura:6.5rem}
+h1{font-size:2.3rem}
+}
