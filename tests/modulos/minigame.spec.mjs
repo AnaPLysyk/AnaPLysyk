@@ -119,14 +119,20 @@ test.describe("minigame espacial", () => {
     expect(await fase(page)).toBe("jogando");
   });
 
-  test("a barra de espaço fora da faixa continua rolando a página", async ({ page }) => {
+  test("a barra de espaço com a faixa fora da tela continua rolando a página", async ({ page }) => {
     await page.setViewportSize({ width: 1284, height: 800 });
     await page.goto("/index.html");
     await page.waitForLoadState("load");
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = "auto";
+      document.getElementById("competencias").scrollIntoView();
+    });
+    await page.waitForTimeout(400);
+    const antes = await page.evaluate(() => scrollY);
     await page.keyboard.press("Space");
     await page.waitForTimeout(500);
     expect(await fase(page)).toBe("parado");
-    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(antes);
   });
 
   test("responde ao toque no celular", { tag: "@webkit" }, async ({ browser }) => {
