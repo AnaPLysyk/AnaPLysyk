@@ -1,6 +1,6 @@
 # Prumo G3
 
-Plataforma multiusuário para criar, editar e publicar sites de negócios. Código em [Prumo-G3](https://github.com/AnaPLysyk/Prumo-G3) e tela de login em <https://prumog3.onrender.com>.
+Plataforma multiusuário para criar, editar e publicar sites de negócios. O código-fonte é privado; a tela de login está em <https://prumog3.onrender.com>.
 
 ## O que resolve
 
