@@ -1,4 +1,4 @@
-.heroi{position:relative;min-height:calc(100svh - 11rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:2rem;padding:7.5rem var(--lado) 4rem}
+.heroi{position:relative;min-height:calc(100svh - 11rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:2rem;padding:calc(7.5rem + var(--seguro-topo)) var(--lado) 4rem}
 .nome-1{color:#fff}
 .nome-2{color:var(--azul-2)}
 h1 span{display:block}
