@@ -1,5 +1,5 @@
 .faixa-jogo{padding:var(--esp-4) var(--lado) var(--esp-8)}
-.jogo{position:relative;max-width:var(--conteudo);height:clamp(250px,24vw,310px);overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.jogo{position:relative;max-width:var(--conteudo);height:clamp(250px,24vw,310px);overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .jogo [hidden]{display:none}
 .jogo canvas{display:block}
 .jogo-dica{position:absolute;left:var(--esp-4);bottom:var(--esp-2);margin:0;font:500 var(--t-mini) var(--corpo);color:var(--suave);pointer-events:none}
